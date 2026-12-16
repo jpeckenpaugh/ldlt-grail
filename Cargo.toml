@@ -7,6 +7,9 @@ version = "0.2.0"
 edition = "2021"
 license = "MIT"
 description = "GRAIL — Git Repository Anchor Index Layer"
+repository = "https://github.com/jpeckenpaugh/ldlt-grail"
+homepage = "https://grail.lodolite.net"
+documentation = "https://docs.rs/grail"
 
 [workspace.dependencies]
-grail-core = { path = "crates/grail-core" }
+grail-core = { path = "crates/grail-core", version = "0.2.0" }
