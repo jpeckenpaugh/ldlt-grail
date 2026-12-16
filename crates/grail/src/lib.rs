@@ -3,6 +3,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod gfy;
 pub mod git;
 pub mod hash;
 pub mod json;

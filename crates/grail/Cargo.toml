@@ -11,3 +11,5 @@ path = "src/main.rs"
 
 [dependencies]
 grail-core.workspace = true
+gfy-core = "0.2.1"
+gfy-parse = "0.2.1"

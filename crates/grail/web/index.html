@@ -115,6 +115,64 @@
       </div>
       <div id="detail-error" class="error-box" hidden></div>
     </section>
+
+    <section class="panel graph-panel" aria-labelledby="graph-heading">
+      <div class="panel-head">
+        <h2 id="graph-heading">Structural graph</h2>
+        <span class="mode-tag" id="graph-source">—</span>
+      </div>
+      <div id="graph-loading" class="empty-state">Select an anchor to inspect its structural graph.</div>
+      <div id="graph-body" hidden>
+        <dl class="meta-grid graph-stats">
+          <div><dt>Nodes</dt><dd id="g-nodes">—</dd></div>
+          <div><dt>Edges</dt><dd id="g-edges">—</dd></div>
+          <div><dt>Communities</dt><dd id="g-communities">—</dd></div>
+          <div><dt>Bridges</dt><dd id="g-bridges">—</dd></div>
+          <div><dt>Files</dt><dd id="g-files">—</dd></div>
+          <div><dt>Languages</dt><dd id="g-languages">—</dd></div>
+          <div><dt>LOC</dt><dd id="g-loc">—</dd></div>
+        </dl>
+        <div class="graph-wrap">
+          <svg id="graph-svg" viewBox="0 0 800 480" role="img" aria-label="Structural network graph"></svg>
+          <div id="graph-communities" class="community-list"></div>
+        </div>
+        <p class="hint" id="graph-provenance"></p>
+      </div>
+      <div id="graph-gap" class="gap-indicator" hidden>
+        <strong id="graph-gap-title">Measurement gap</strong>
+        <span id="graph-gap-text">No structural measurement is recorded for this anchor.</span>
+      </div>
+      <div id="graph-error" class="error-box" hidden></div>
+    </section>
+
+    <section class="panel compare-panel" aria-labelledby="compare-heading">
+      <div class="panel-head">
+        <h2 id="compare-heading">Measurement comparison</h2>
+        <div class="controls">
+          <label class="field">
+            <span>Base measurement</span>
+            <select id="compare-base"></select>
+          </label>
+          <label class="field">
+            <span>Target measurement</span>
+            <select id="compare-target"></select>
+          </label>
+          <button type="button" id="compare-run" class="btn">Compare</button>
+        </div>
+      </div>
+      <p class="hint" id="compare-note">Comparison requires two compatible measurements.</p>
+      <div id="compare-error" class="error-box" hidden></div>
+      <div id="compare-body" hidden>
+        <p class="hint" id="compare-identity"></p>
+        <table class="delta-table">
+          <thead>
+            <tr><th>Metric</th><th>Base</th><th>Target</th><th>Change</th></tr>
+          </thead>
+          <tbody id="compare-rows"></tbody>
+        </table>
+        <p class="hint" id="compare-language-note"></p>
+      </div>
+    </section>
   </main>
 
   <script src="/app.js"></script>

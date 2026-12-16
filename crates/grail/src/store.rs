@@ -828,6 +828,50 @@ impl RepositoryIndex {
         self.measurement_for(cache_key).filter(|m| m.is_available())
     }
 
+    /// Finds the best available measurement for an immutable commit SHA.
+    ///
+    /// Verified publisher artifacts are preferred over local builds; ties are
+    /// broken deterministically by digest and cache key.
+    pub fn available_measurement_for_commit(&self, sha: &str) -> Option<&MeasurementProvenance> {
+        let mut candidates: Vec<&MeasurementProvenance> = self
+            .measurements
+            .iter()
+            .filter(|m| m.is_available() && m.cache_key.commit_sha.eq_ignore_ascii_case(sha))
+            .collect();
+        candidates.sort_by(|a, b| {
+            let rank = |m: &MeasurementProvenance| match m.source {
+                MeasurementSource::VerifiedPublisher => 0u8,
+                MeasurementSource::LocalBuild => 1,
+                MeasurementSource::Quarantined => 2,
+                MeasurementSource::Missing => 3,
+            };
+            rank(a)
+                .cmp(&rank(b))
+                .then_with(|| a.cache_key.cmp(&b.cache_key))
+                .then_with(|| a.artifact_digest.cmp(&b.artifact_digest))
+        });
+        candidates.into_iter().next()
+    }
+
+    /// Finds any recorded measurement provenance (including quarantined or
+    /// missing evidence) for an immutable commit SHA.
+    pub fn measurement_status_for_commit(&self, sha: &str) -> Option<&MeasurementProvenance> {
+        self.measurements
+            .iter()
+            .filter(|m| m.cache_key.commit_sha.eq_ignore_ascii_case(sha))
+            .min_by(|a, b| {
+                let rank = |m: &MeasurementProvenance| match m.source {
+                    MeasurementSource::VerifiedPublisher => 0u8,
+                    MeasurementSource::LocalBuild => 1,
+                    MeasurementSource::Quarantined => 2,
+                    MeasurementSource::Missing => 3,
+                };
+                rank(a)
+                    .cmp(&rank(b))
+                    .then_with(|| a.cache_key.cmp(&b.cache_key))
+            })
+    }
+
     /// Records or replaces measurement provenance for its cache key.
     pub fn record_measurement(&mut self, provenance: MeasurementProvenance) {
         if let Some(existing) = self
@@ -1262,15 +1306,73 @@ pub fn find_index_path(start: &Path) -> Result<PathBuf, String> {
     ))
 }
 
-/// Ingests `repo_path`, builds its temporal index, and writes it to the
-/// repository-local store.
+/// Returns the graph artifact store directory adjacent to an index file.
+pub fn graphs_dir_for_index_path(index_path: &Path) -> PathBuf {
+    index_path
+        .parent()
+        .unwrap_or_else(|| Path::new("."))
+        .join("graphs")
+}
+
+/// Mirrors graph artifacts from one index store to another so a combined
+/// viewer index retains the digests it references.
+pub fn sync_graph_store(source_index_path: &Path, dest_index_path: &Path) -> Result<(), String> {
+    let source = graphs_dir_for_index_path(source_index_path);
+    let dest = graphs_dir_for_index_path(dest_index_path);
+    if source == dest || !source.is_dir() {
+        return Ok(());
+    }
+    copy_dir_recursive(&source, &dest)
+}
+
+fn copy_dir_recursive(source: &Path, dest: &Path) -> Result<(), String> {
+    std::fs::create_dir_all(dest)
+        .map_err(|e| format!("failed to create {}: {e}", dest.display()))?;
+    let entries = std::fs::read_dir(source)
+        .map_err(|e| format!("failed to read {}: {e}", source.display()))?;
+    for entry in entries {
+        let entry = entry.map_err(|e| format!("failed to read directory entry: {e}"))?;
+        let path = entry.path();
+        let target = dest.join(entry.file_name());
+        if path.is_dir() {
+            copy_dir_recursive(&path, &target)?;
+        } else if path.is_file() {
+            std::fs::copy(&path, &target).map_err(|e| {
+                format!(
+                    "failed to copy {} to {}: {e}",
+                    path.display(),
+                    target.display()
+                )
+            })?;
+        }
+    }
+    Ok(())
+}
+
+/// Ingests `repo_path`, builds its temporal index, measures the current HEAD
+/// with gfy (reusing a compatible local snapshot/published artifact or falling
+/// back to a local pinned-commit build), and writes the repository-local store.
 pub fn build_and_save(
     repo_path: &Path,
     horizon_ts: i64,
 ) -> Result<(PathBuf, RepositoryIndex, GitHistory), String> {
     let history = git::ingest(repo_path)?;
-    let repository = RepositoryIndex::from_history(&history, horizon_ts);
+    let mut repository = RepositoryIndex::from_history(&history, horizon_ts);
     let index_path = index_path_for(&history.root);
+    if let Some(head_sha) = repository.head_sha.clone() {
+        let graphs_dir = graphs_dir_for_index_path(&index_path);
+        let config = crate::gfy::default_measurement_config();
+        let options = crate::gfy::MeasureOptions::from_config(
+            &repository.name,
+            &history.root,
+            &head_sha,
+            &graphs_dir,
+            &config,
+        )
+        .with_commit_count(Some(repository.revisions.len()));
+        let outcome = crate::gfy::measure_repository_commit(&options);
+        repository.record_measurement(outcome.provenance);
+    }
     Index::save_repository(&index_path, repository.clone())?;
     Ok((index_path, repository, history))
 }

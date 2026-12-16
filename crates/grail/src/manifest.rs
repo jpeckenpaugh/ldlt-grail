@@ -15,7 +15,7 @@ use std::process::Command;
 use crate::git;
 use crate::hash::sha256_hex;
 use crate::json::{self, Value};
-use crate::store::{Index, RepositoryIndex};
+use crate::store::{Index, MeasurementProvenance, RepositoryIndex};
 use crate::time::{epoch_to_iso, now_ts, parse_time};
 
 pub const MANIFEST_SCHEMA: &str = "grail-manifest-v1";
@@ -102,6 +102,8 @@ pub struct ManifestRepo {
     pub release_line: Option<String>,
     pub revision_policy: Option<String>,
     pub allow_fallback: bool,
+    /// Optional path to a published gfy artifact (`graph.bin` or descriptor).
+    pub published_graph: Option<String>,
 }
 
 /// A parsed cohort manifest.
@@ -330,6 +332,8 @@ pub struct LockedRepository {
     pub commit_count: Option<usize>,
     pub shallow: Option<bool>,
     pub empty: Option<bool>,
+    /// Measurement provenance recorded for the selected commit.
+    pub measurements: Vec<MeasurementProvenance>,
 }
 
 impl LockedRepository {
@@ -413,6 +417,24 @@ impl LockedRepository {
                     Some(v) => json::b(v),
                     None => json::null(),
                 },
+            ),
+            (
+                "measurement",
+                self.measurements
+                    .iter()
+                    .find(|m| m.is_available())
+                    .or_else(|| self.measurements.first())
+                    .map(MeasurementProvenance::to_json)
+                    .unwrap_or(Value::Null),
+            ),
+            (
+                "measurements",
+                json::arr(
+                    self.measurements
+                        .iter()
+                        .map(MeasurementProvenance::to_json)
+                        .collect(),
+                ),
             ),
         ])
     }
@@ -524,6 +546,22 @@ impl LockedRepository {
             .map(|n| n.max(0) as usize);
         let shallow = obj.get("shallow").and_then(|v| v.as_bool());
         let empty = obj.get("empty").and_then(|v| v.as_bool());
+        let mut measurements = Vec::new();
+        if let Some(arr) = obj.get("measurements").and_then(|v| v.as_array()) {
+            for (i, item) in arr.iter().enumerate() {
+                measurements.push(
+                    MeasurementProvenance::from_json(item)
+                        .map_err(|e| format!("repository.measurements[{i}]: {e}"))?,
+                );
+            }
+        } else if let Some(item) = obj.get("measurement") {
+            if !matches!(item, Value::Null) {
+                measurements.push(
+                    MeasurementProvenance::from_json(item)
+                        .map_err(|e| format!("repository.measurement: {e}"))?,
+                );
+            }
+        }
         Ok(Self {
             name,
             source,
@@ -534,6 +572,7 @@ impl LockedRepository {
             commit_count,
             shallow,
             empty,
+            measurements,
         })
     }
 }
@@ -933,6 +972,9 @@ impl Manifest {
                 .get("allow_fallback")
                 .and_then(toml_bool)
                 .unwrap_or(true);
+            let published_graph = opt_toml_string(table, "published_graph")
+                .or_else(|| opt_toml_string(table, "published_artifact"))
+                .or_else(|| opt_toml_string(table, "graph_artifact"));
             if repository.is_none() && path.is_none() {
                 return Err(format!(
                     "{ctx}: expected a `path` (local checkout) or `repository`/`url` entry"
@@ -952,6 +994,7 @@ impl Manifest {
                 revision_policy: opt_toml_string(table, "revision_policy")
                     .or_else(|| opt_toml_string(table, "policy")),
                 allow_fallback,
+                published_graph,
             });
         }
 
@@ -1046,6 +1089,9 @@ impl Manifest {
             if !repo.allow_fallback {
                 let _ = writeln!(out, "allow_fallback = false");
             }
+            if let Some(published) = &repo.published_graph {
+                let _ = writeln!(out, "published_graph = {}", toml_string(published));
+            }
         }
         out
     }
@@ -1126,6 +1172,7 @@ pub fn build_from_manifest(
                     commit_count: None,
                     shallow: None,
                     empty: None,
+                    measurements: Vec::new(),
                 });
             }
         }
@@ -1212,6 +1259,29 @@ pub fn replay_locked(lock_path: &Path) -> Result<LockedBuildOutcome, String> {
         };
         let mut repository = RepositoryIndex::from_history(&history, lock.horizon_ts);
         override_repository_identity(&mut repository, &locked.name);
+        let graphs_dir = crate::store::graphs_dir_for_index_path(&crate::store::index_path_for(
+            Path::new(&repository.path),
+        ));
+        let options = crate::gfy::MeasureOptions::from_config(
+            &locked.name,
+            &root,
+            &selected.sha,
+            &graphs_dir,
+            &lock.measurement,
+        )
+        .with_commit_count(Some(repository.revisions.len()));
+        let outcome = crate::gfy::measure_repository_commit(&options);
+        if let Some(quarantined) = &outcome.quarantined {
+            warnings.push(format!(
+                "{}: published measurement quarantined ({})",
+                locked.name,
+                quarantined
+                    .reason
+                    .as_deref()
+                    .unwrap_or("verification failed")
+            ));
+        }
+        repository.record_measurement(outcome.provenance);
         let built_digest = repository_digest(&repository);
         if let Some(expected) = &locked.digest {
             if !expected.eq_ignore_ascii_case(&built_digest) {
@@ -1261,9 +1331,39 @@ fn build_manifest_repo(
     };
     let mut repository = RepositoryIndex::from_history(&history, horizon_ts);
     override_repository_identity(&mut repository, &entry.name);
-    let digest = repository_digest(&repository);
+    let graphs_dir = crate::store::graphs_dir_for_index_path(&crate::store::index_path_for(&root));
+    let published_path = entry.published_graph.as_deref().map(|raw| {
+        let candidate = PathBuf::from(raw);
+        if candidate.is_absolute() {
+            candidate
+        } else {
+            manifest_dir.join(candidate)
+        }
+    });
+    let options = crate::gfy::MeasureOptions::from_config(
+        &entry.name,
+        &root,
+        &selected.sha,
+        &graphs_dir,
+        &manifest.measurement,
+    )
+    .with_published_path(published_path.as_deref())
+    .with_commit_count(Some(repository.revisions.len()));
+    let outcome = crate::gfy::measure_repository_commit(&options);
+    repository.record_measurement(outcome.provenance);
 
     let mut exceptions = Vec::new();
+    if let Some(quarantined) = &outcome.quarantined {
+        exceptions.push(LockException {
+            repo: Some(entry.name.clone()),
+            kind: "measurement_quarantined".to_string(),
+            message: quarantined
+                .reason
+                .clone()
+                .unwrap_or_else(|| "published artifact failed verification".to_string()),
+        });
+    }
+    let digest = repository_digest(&repository);
     if selected.publication_source == "commit_time" {
         // Record an explicit exception when a release policy fell back to an
         // untagged commit rather than silently substituting the default branch.
@@ -1292,6 +1392,7 @@ fn build_manifest_repo(
         commit_count: Some(repository.revisions.len()),
         shallow: Some(repository.shallow),
         empty: Some(repository.empty),
+        measurements: repository.measurements.clone(),
     };
     Ok((locked, repository, exceptions))
 }
@@ -2438,6 +2539,7 @@ name = "no-target"
                     commit_count: Some(12),
                     shallow: Some(false),
                     empty: Some(false),
+                    measurements: Vec::new(),
                 },
                 LockedRepository {
                     name: "ldlt-missing".to_string(),
@@ -2457,6 +2559,7 @@ name = "no-target"
                     commit_count: None,
                     shallow: None,
                     empty: None,
+                    measurements: Vec::new(),
                 },
             ],
             exceptions: vec![LockException {

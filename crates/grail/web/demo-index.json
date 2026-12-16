@@ -2,10 +2,32 @@
   "repositories": [
     {
       "empty": false,
-      "head_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-      "horizon": "2026-12-16T21:41:29Z",
-      "horizon_ts": 1797457289,
-      "measurements": [],
+      "head_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
+      "horizon": "2026-12-16T21:59:33Z",
+      "horizon_ts": 1797458373,
+      "measurements": [
+        {
+          "artifact_digest": "f70c0701bd8147d56a30f7f6349be1cb220c0475781a5e15691f9aea11cd05ef",
+          "cache_key": {
+            "commit_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
+            "extractor_version": "gfy-0.2.1",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-grail",
+            "repo_identity": "ldlt-grail",
+            "repository": "ldlt-grail",
+            "rules_hash": "default",
+            "sha": "26493a20ffe68d1493a5292478ac83305a647d2d"
+          },
+          "measured_at": "2026-12-16T21:59:33Z",
+          "measured_at_ts": 1797458373,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
       "name": "ldlt-grail",
       "path": "/Users/jarad/git/ldlt-grail",
       "ref": "HEAD",
@@ -15,26 +37,26 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:41:29Z",
-              "period_end_ts": 1797457289,
+              "period_end": "2026-12-16T21:59:33Z",
+              "period_end_ts": 1797458373,
               "period_start": "2026-12-16T21:27:53Z",
               "period_start_ts": 1797456473,
-              "revision_id": 1,
-              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "short": "a4215113",
-              "state": "2026-12-16T21:27:53Z",
-              "state_ts": 1797456473
+              "revision_id": 2,
+              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
+              "short": "26493a20",
+              "state": "2026-12-16T21:41:35Z",
+              "state_ts": 1797457295
             }
           ],
           "bursts": [
             {
-              "commit_count": 1,
-              "ended": "2026-12-16T21:27:53Z",
-              "ended_ts": 1797456473,
+              "commit_count": 2,
+              "ended": "2026-12-16T21:41:35Z",
+              "ended_ts": 1797457295,
               "first_revision": 1,
               "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 1,
-              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 2,
+              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
               "started": "2026-12-16T21:27:53Z",
               "started_ts": 1797456473
             }
@@ -47,26 +69,26 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:41:29Z",
-              "period_end_ts": 1797457289,
+              "period_end": "2026-12-16T21:59:33Z",
+              "period_end_ts": 1797458373,
               "period_start": "2026-12-16T21:27:53Z",
               "period_start_ts": 1797456473,
-              "revision_id": 1,
-              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "short": "a4215113",
-              "state": "2026-12-16T21:27:53Z",
-              "state_ts": 1797456473
+              "revision_id": 2,
+              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
+              "short": "26493a20",
+              "state": "2026-12-16T21:41:35Z",
+              "state_ts": 1797457295
             }
           ],
           "bursts": [
             {
-              "commit_count": 1,
-              "ended": "2026-12-16T21:27:53Z",
-              "ended_ts": 1797456473,
+              "commit_count": 2,
+              "ended": "2026-12-16T21:41:35Z",
+              "ended_ts": 1797457295,
               "first_revision": 1,
               "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 1,
-              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 2,
+              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
               "started": "2026-12-16T21:27:53Z",
               "started_ts": 1797456473
             }
@@ -79,26 +101,26 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:41:29Z",
-              "period_end_ts": 1797457289,
+              "period_end": "2026-12-16T21:59:33Z",
+              "period_end_ts": 1797458373,
               "period_start": "2026-12-16T21:27:53Z",
               "period_start_ts": 1797456473,
-              "revision_id": 1,
-              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "short": "a4215113",
-              "state": "2026-12-16T21:27:53Z",
-              "state_ts": 1797456473
+              "revision_id": 2,
+              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
+              "short": "26493a20",
+              "state": "2026-12-16T21:41:35Z",
+              "state_ts": 1797457295
             }
           ],
           "bursts": [
             {
-              "commit_count": 1,
-              "ended": "2026-12-16T21:27:53Z",
-              "ended_ts": 1797456473,
+              "commit_count": 2,
+              "ended": "2026-12-16T21:41:35Z",
+              "ended_ts": 1797457295,
               "first_revision": 1,
               "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 1,
-              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 2,
+              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
               "started": "2026-12-16T21:27:53Z",
               "started_ts": 1797456473
             }
@@ -111,26 +133,26 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:41:29Z",
-              "period_end_ts": 1797457289,
+              "period_end": "2026-12-16T21:59:33Z",
+              "period_end_ts": 1797458373,
               "period_start": "2026-12-16T21:27:53Z",
               "period_start_ts": 1797456473,
-              "revision_id": 1,
-              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "short": "a4215113",
-              "state": "2026-12-16T21:27:53Z",
-              "state_ts": 1797456473
+              "revision_id": 2,
+              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
+              "short": "26493a20",
+              "state": "2026-12-16T21:41:35Z",
+              "state_ts": 1797457295
             }
           ],
           "bursts": [
             {
-              "commit_count": 1,
-              "ended": "2026-12-16T21:27:53Z",
-              "ended_ts": 1797456473,
+              "commit_count": 2,
+              "ended": "2026-12-16T21:41:35Z",
+              "ended_ts": 1797457295,
               "first_revision": 1,
               "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 1,
-              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 2,
+              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
               "started": "2026-12-16T21:27:53Z",
               "started_ts": 1797456473
             }
@@ -143,26 +165,26 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:41:29Z",
-              "period_end_ts": 1797457289,
+              "period_end": "2026-12-16T21:59:33Z",
+              "period_end_ts": 1797458373,
               "period_start": "2026-12-16T21:27:53Z",
               "period_start_ts": 1797456473,
-              "revision_id": 1,
-              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "short": "a4215113",
-              "state": "2026-12-16T21:27:53Z",
-              "state_ts": 1797456473
+              "revision_id": 2,
+              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
+              "short": "26493a20",
+              "state": "2026-12-16T21:41:35Z",
+              "state_ts": 1797457295
             }
           ],
           "bursts": [
             {
-              "commit_count": 1,
-              "ended": "2026-12-16T21:27:53Z",
-              "ended_ts": 1797456473,
+              "commit_count": 2,
+              "ended": "2026-12-16T21:41:35Z",
+              "ended_ts": 1797457295,
               "first_revision": 1,
               "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 1,
-              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 2,
+              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
               "started": "2026-12-16T21:27:53Z",
               "started_ts": 1797456473
             }
@@ -175,26 +197,26 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:41:29Z",
-              "period_end_ts": 1797457289,
+              "period_end": "2026-12-16T21:59:33Z",
+              "period_end_ts": 1797458373,
               "period_start": "2026-12-16T21:27:53Z",
               "period_start_ts": 1797456473,
-              "revision_id": 1,
-              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "short": "a4215113",
-              "state": "2026-12-16T21:27:53Z",
-              "state_ts": 1797456473
+              "revision_id": 2,
+              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
+              "short": "26493a20",
+              "state": "2026-12-16T21:41:35Z",
+              "state_ts": 1797457295
             }
           ],
           "bursts": [
             {
-              "commit_count": 1,
-              "ended": "2026-12-16T21:27:53Z",
-              "ended_ts": 1797456473,
+              "commit_count": 2,
+              "ended": "2026-12-16T21:41:35Z",
+              "ended_ts": 1797457295,
               "first_revision": 1,
               "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 1,
-              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 2,
+              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
               "started": "2026-12-16T21:27:53Z",
               "started_ts": 1797456473
             }
@@ -214,6 +236,21 @@
           "parents": [],
           "revision_id": 1,
           "sha": "a4215113b912f790697e465253a2690584ffb9c8"
+        },
+        {
+          "author": "2026-12-16T21:41:35Z",
+          "author_ts": 1797457295,
+          "committer": "2026-12-16T21:41:35Z",
+          "committer_ts": 1797457295,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "a4215113b912f790697e465253a2690584ffb9c8"
+          ],
+          "revision_id": 2,
+          "sha": "26493a20ffe68d1493a5292478ac83305a647d2d"
         }
       ],
       "shallow": false,

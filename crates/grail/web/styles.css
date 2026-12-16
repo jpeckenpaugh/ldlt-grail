@@ -234,3 +234,57 @@ select {
 
 .empty-state { color: var(--muted); font-size: 0.88rem; padding: 0.5rem 0; }
 .error-box { color: var(--danger); border: 1px solid #6e2b27; background: rgba(248, 81, 73, 0.08); border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 0.85rem; }
+
+.graph-panel, .compare-panel { grid-column: 1 / -1; }
+.graph-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+  gap: 0.9rem;
+  margin-top: 0.85rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .graph-wrap { grid-template-columns: 1fr; }
+}
+#graph-svg {
+  width: 100%;
+  height: auto;
+  min-height: 260px;
+  max-height: 520px;
+  background: linear-gradient(180deg, #0d1117, #111821);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+#graph-svg .graph-edge { stroke: #39485a; stroke-width: 1; opacity: 0.55; }
+#graph-svg .graph-edge.bridge { stroke: var(--warn); opacity: 0.7; }
+#graph-svg .graph-node { stroke: #0d1117; stroke-width: 1; cursor: default; }
+#graph-svg .graph-node:hover { stroke: var(--text); stroke-width: 2; }
+#graph-svg text { fill: var(--muted); font-size: 11px; }
+.community-list { display: flex; flex-direction: column; gap: 0.3rem; max-height: 340px; overflow: auto; font-size: 0.78rem; }
+.community-item { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); }
+.community-swatch { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.graph-stats { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.btn {
+  align-self: flex-end;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.btn:hover { background: #17293f; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; border-color: var(--border); }
+.delta-table { width: 100%; border-collapse: collapse; margin-top: 0.65rem; font-size: 0.84rem; }
+.delta-table th, .delta-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.4rem 0.5rem;
+  text-align: right;
+}
+.delta-table th:first-child, .delta-table td:first-child { text-align: left; }
+.delta-table th { color: var(--muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.delta-table td.up { color: var(--ok); }
+.delta-table td.down { color: var(--danger); }
+.delta-table td.unknown { color: var(--muted); }

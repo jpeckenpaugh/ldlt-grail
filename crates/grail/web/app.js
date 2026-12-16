@@ -14,6 +14,11 @@
     maxTs: 1,
     staticMode: false,
     staticIndex: null,
+    measurements: [],
+    graph: null,
+    graphRequestId: 0,
+    compare: null,
+    compareRequestId: 0,
   };
 
   function $(id) {
@@ -110,6 +115,43 @@
     return null;
   }
 
+  function staticMeasurements(repo) {
+    var raw = (repo && repo.measurements) || [];
+    var out = [];
+    raw.forEach(function (item) {
+      if (!item) return;
+      var p = item.provenance || item.measurement || item;
+      var key = p.cache_key || item.cache_key || {};
+      var sha = item.sha || key.commit_sha || p.sha || "";
+      var source = p.source || item.source || "missing";
+      var available = item.available != null ? !!item.available :
+        (source === "local_build" || source === "verified_publisher");
+      var entry = {};
+      for (var k in item) {
+        if (Object.prototype.hasOwnProperty.call(item, k)) entry[k] = item[k];
+      }
+      entry.sha = sha;
+      entry.short = sha ? String(sha).slice(0, 8) : "";
+      entry.source = source;
+      entry.available = available;
+      entry.measurement_gap = !available;
+      entry.provenance = p;
+      out.push(entry);
+    });
+    return out;
+  }
+
+  function staticMeasurementForSha(repo, sha) {
+    var list = staticMeasurements(repo);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].available && sha && list[i].sha &&
+          String(list[i].sha).toLowerCase() === String(sha).toLowerCase()) {
+        return list[i];
+      }
+    }
+    return null;
+  }
+
   function staticIndexPayload(data, repoName) {
     var repos = staticRepositories(data);
     var repo = staticSelectRepo(data, repoName);
@@ -173,6 +215,7 @@
           empty: !!r.empty,
         };
       }),
+      measurements: staticMeasurements(repo),
       coverage: {
         status: "unmeasured",
         measured: false,
@@ -244,9 +287,9 @@
         committer: rev && rev.committer ? rev.committer : (rev ? isoFromTs(rev.committer_ts) : null),
         parents: (rev && rev.parents) || [],
         parent_ids: (rev && rev.parent_ids) || [],
-        measured: false,
-        measurement_gap: true,
-        measurement: null,
+        measured: !!staticMeasurementForSha(repo, a.sha || (rev && rev.sha)),
+        measurement_gap: !staticMeasurementForSha(repo, a.sha || (rev && rev.sha)),
+        measurement: staticMeasurementForSha(repo, a.sha || (rev && rev.sha)),
       };
     });
     return {
@@ -367,9 +410,154 @@
       period_end_ts: periodEnd,
       is_genesis: isGenesis,
       commits: commits,
-      measured: false,
-      measurement_gap: true,
-      measurement: null,
+      measured: !!staticMeasurementForSha(repo, sha),
+      measurement_gap: !staticMeasurementForSha(repo, sha),
+      measurement: staticMeasurementForSha(repo, sha),
+    };
+  }
+
+  function staticGraphPayload(data, repoName, sha, resolution, mode, asOf) {
+    var repo = staticSelectRepo(data, repoName);
+    if (!repo) throw new Error("demo-index.json contains no repositories");
+    var measurement = staticMeasurementForSha(repo, sha);
+    if (!measurement) {
+      return {
+        schema: "gfy-graph-v1",
+        repo: repoLabel(repo),
+        sha: sha || "",
+        short: shortSha(sha),
+        measured: false,
+        measurement_gap: true,
+        status: "missing",
+        digest: null,
+        artifact_digest: null,
+        reason: "No compatible structural measurement is recorded for this revision in the static demo index.",
+        provenance: null,
+        measurement: null,
+        counts: null,
+        stats: null,
+        metrics: null,
+        communities: [],
+        nodes: [],
+        edges: [],
+        graph: null,
+        resolution: resolution,
+        mode: mode,
+        as_of: asOf,
+        message: "No compatible structural measurement is recorded for this revision; counts are unknown, not zero.",
+      };
+    }
+    var graph = measurement.graph || (measurement.artifact && measurement.artifact.graph) || null;
+    if (!graph) {
+      return {
+        schema: "gfy-graph-v1",
+        repo: repoLabel(repo),
+        sha: sha || measurement.sha || "",
+        short: shortSha(sha || measurement.sha),
+        measured: false,
+        measurement_gap: true,
+        status: "artifact_unavailable",
+        digest: measurement.digest || null,
+        artifact_digest: measurement.digest || null,
+        reason: "The static demo index does not embed graph bytes for this measurement.",
+        provenance: measurement.provenance || measurement,
+        measurement: null,
+        counts: null,
+        stats: null,
+        metrics: null,
+        communities: [],
+        nodes: [],
+        edges: [],
+        graph: null,
+        resolution: resolution,
+        mode: mode,
+        as_of: asOf,
+        message: "Graph bytes are not embedded in the static demo index.",
+      };
+    }
+    var payload = {};
+    for (var k in graph) {
+      if (Object.prototype.hasOwnProperty.call(graph, k)) payload[k] = graph[k];
+    }
+    payload.schema = "gfy-graph-v1";
+    payload.repo = repoLabel(repo);
+    payload.sha = sha || measurement.sha || "";
+    payload.short = shortSha(payload.sha);
+    payload.measured = true;
+    payload.measurement_gap = false;
+    payload.digest = measurement.digest || measurement.artifact_digest || null;
+    payload.artifact_digest = payload.digest;
+    payload.source = measurement.source || "local_build";
+    payload.verified = !!(measurement.provenance && measurement.provenance.verified);
+    payload.provenance = measurement.provenance || measurement;
+    payload.metrics = measurement.metrics || null;
+    payload.stats = graph.counts || null;
+    payload.resolution = resolution;
+    payload.mode = mode;
+    payload.as_of = asOf;
+    return payload;
+  }
+
+  function staticComparePayload(data, repoName, baseToken, targetToken) {
+    var repo = staticSelectRepo(data, repoName);
+    if (!repo) throw new Error("demo-index.json contains no repositories");
+    var list = staticMeasurements(repo);
+    function find(token) {
+      for (var i = 0; i < list.length; i++) {
+        var m = list[i];
+        if (!m.available) continue;
+        if (m.sha && (m.sha === token || String(m.sha).indexOf(token) === 0)) return m;
+      }
+      return null;
+    }
+    var base = find(baseToken);
+    var target = find(targetToken);
+    if (!base || !target) {
+      throw new Error("Static demo index does not include both selected measurements.");
+    }
+    if (!base.counts || !target.counts) {
+      throw new Error("Static demo index does not embed structural metrics for comparison.");
+    }
+    function delta(field) {
+      var a = base.counts[field], b = target.counts[field];
+      return (a == null || b == null) ? null : (b - a);
+    }
+    var d = {
+      nodes: delta("nodes"),
+      edges: delta("edges"),
+      communities: delta("communities"),
+      bridges: delta("bridges"),
+      commits: null,
+      files: null,
+      loc: null,
+      languages: null,
+    };
+    return {
+      schema: "grail-compare-v1",
+      compatible: true,
+      base: {
+        repo: repoLabel(repo),
+        sha: base.sha,
+        short: base.short,
+        digest: base.digest || null,
+        source: base.source,
+        counts: base.counts,
+        metrics: base.metrics || {},
+        provenance: base.provenance,
+      },
+      target: {
+        repo: repoLabel(repo),
+        sha: target.sha,
+        short: target.short,
+        digest: target.digest || null,
+        source: target.source,
+        counts: target.counts,
+        metrics: target.metrics || {},
+        provenance: target.provenance,
+      },
+      delta: d,
+      deltas: d,
+      note: "Community IDs can change across runs; comparison uses aggregate counts.",
     };
   }
 
@@ -574,6 +762,450 @@
     });
   }
 
+  var GRAPH_PALETTE = [
+    "#58a6ff", "#3fb950", "#d29922", "#bc8cff", "#f778ba",
+    "#39c5cf", "#ff7b72", "#a5d6ff", "#7ee787", "#f2cc60",
+    "#d2a8ff", "#56d4dd", "#ffa657", "#8ddb8c"
+  ];
+
+  function fmtMetric(value) {
+    return value == null ? "—" : String(value);
+  }
+
+  function fmtDelta(value) {
+    if (value == null) return "unknown";
+    var num = Number(value);
+    if (!isFinite(num)) return "unknown";
+    return (num > 0 ? "+" : "") + String(num);
+  }
+
+  function graphColor(community) {
+    var n = Number(community) || 0;
+    return GRAPH_PALETTE[Math.abs(n) % GRAPH_PALETTE.length];
+  }
+
+  function languageText(languages) {
+    if (languages == null) return "—";
+    if (typeof languages !== "object") return String(languages);
+    var keys = Object.keys(languages);
+    if (!keys.length) return "0 languages";
+    keys.sort(function (a, b) { return (languages[b] || 0) - (languages[a] || 0) || a.localeCompare(b); });
+    var shown = keys.slice(0, 4).map(function (k) {
+      return k + " (" + languages[k] + ")";
+    });
+    if (keys.length > 4) shown.push("+" + (keys.length - 4) + " more");
+    return shown.join(", ");
+  }
+
+  function layoutGraphNodes(nodes) {
+    var width = 800, height = 480;
+    var cx = width / 2, cy = height / 2;
+    var groups = {};
+    nodes.forEach(function (node, index) {
+      var c = node.community != null ? node.community : 0;
+      if (!groups[c]) groups[c] = [];
+      groups[c].push(index);
+    });
+    var keys = Object.keys(groups).sort(function (a, b) { return Number(a) - Number(b); });
+    var positions = [];
+    nodes.forEach(function (_, i) { positions[i] = { x: cx, y: cy }; });
+
+    if (keys.length <= 1) {
+      var group = groups[keys[0]] || [];
+      var count = group.length;
+      var cols = Math.max(1, Math.ceil(Math.sqrt(count)));
+      group.forEach(function (nodeIndex, i) {
+        var col = i % cols;
+        var row = Math.floor(i / cols);
+        positions[nodeIndex] = {
+          x: 80 + (col + 0.5) * (640 / cols),
+          y: 60 + (row + 0.5) * (360 / Math.max(1, Math.ceil(count / cols)))
+        };
+      });
+      return positions;
+    }
+
+    var outerRx = 300;
+    var outerRy = 175;
+    keys.forEach(function (key, gi) {
+      var group = groups[key];
+      var angle = (2 * Math.PI * gi) / keys.length - Math.PI / 2;
+      var gx = cx + outerRx * Math.cos(angle);
+      var gy = cy + outerRy * Math.sin(angle);
+      var innerRadius = group.length === 1 ? 0 : Math.min(85, 20 + group.length * 2.4);
+      group.forEach(function (nodeIndex, i) {
+        var innerAngle = group.length === 1 ? 0 : (2 * Math.PI * i) / group.length;
+        var x = gx + innerRadius * Math.cos(innerAngle);
+        var y = gy + innerRadius * Math.sin(innerAngle);
+        positions[nodeIndex] = {
+          x: Math.max(24, Math.min(width - 24, x)),
+          y: Math.max(24, Math.min(height - 24, y))
+        };
+      });
+    });
+    return positions;
+  }
+
+  function renderGraph(data) {
+    state.graph = data;
+    $("graph-loading").hidden = true;
+    $("graph-error").hidden = true;
+    var gap = $("graph-gap");
+    var body = $("graph-body");
+
+    if (!data || !data.measured) {
+      body.hidden = true;
+      gap.hidden = false;
+      if (data && data.status === "quarantined") {
+        text("graph-gap-title", "Measurement quarantined");
+      } else if (data && data.status === "artifact_unavailable") {
+        text("graph-gap-title", "Measurement artifact unavailable");
+      } else {
+        text("graph-gap-title", "Measurement gap");
+      }
+      var reason = (data && (data.reason || data.message)) ||
+        "No compatible structural measurement is recorded for this anchor; its structure is unknown, not zero.";
+      text(
+        "graph-gap-text",
+        reason + " Select a measured anchor, or run `grail build` to measure this revision locally."
+      );
+      text("graph-source", (data && data.status) || "missing");
+      return;
+    }
+
+    gap.hidden = true;
+    body.hidden = false;
+    var graph = data.graph || data;
+    var counts = data.counts || data.stats || graph.counts || {};
+    var metrics = data.metrics || graph.metrics || {};
+    text("g-nodes", fmtMetric(counts.nodes));
+    text("g-edges", fmtMetric(counts.edges));
+    text("g-communities", fmtMetric(counts.communities));
+    text("g-bridges", fmtMetric(counts.bridges));
+    text("g-files", fmtMetric(metrics.files));
+    text("g-languages", languageText(metrics.languages));
+    text("g-loc", fmtMetric(metrics.loc));
+
+    var sourceLabel = data.source || (data.provenance && data.provenance.source) || "measured";
+    if (data.verified || (data.provenance && data.provenance.verified)) sourceLabel += " · verified";
+    text("graph-source", sourceLabel);
+    var provenanceBits = [];
+    provenanceBits.push("source: " + (data.source || "unknown"));
+    if (data.digest) provenanceBits.push("digest " + String(data.digest).slice(0, 12));
+    if (data.measured_at) provenanceBits.push("measured " + fmtIso(data.measured_at));
+    if (data.publisher) provenanceBits.push("publisher " + data.publisher);
+    if (data.origin) provenanceBits.push("origin " + data.origin);
+    if (data.reason) provenanceBits.push(String(data.reason));
+    text("graph-provenance", provenanceBits.join(" · "));
+
+    var allNodes = graph.nodes || [];
+    var allEdges = graph.edges || [];
+    var maxNodes = 320;
+    var nodes = allNodes.slice(0, maxNodes);
+    var truncated = allNodes.length > maxNodes;
+    var positions = layoutGraphNodes(nodes);
+    var idMap = {};
+    nodes.forEach(function (node, i) {
+      var key = node.id != null ? String(node.id) : String(i);
+      idMap[key] = i;
+    });
+
+    var svgParts = [];
+    if (!nodes.length) {
+      svgParts.push('<text x="400" y="240" text-anchor="middle">No symbols extracted for this graph.</text>');
+    } else {
+      allEdges.forEach(function (edge) {
+        var si = idMap[String(edge.source != null ? edge.source : edge.source_index)];
+        var ti = idMap[String(edge.target != null ? edge.target : edge.target_index)];
+        if (si == null || ti == null) return;
+        var a = positions[si], b = positions[ti];
+        var srcNode = nodes[si], dstNode = nodes[ti];
+        var cross = srcNode.community !== dstNode.community;
+        var title = (edge.relation || "edge") + " " + (edge.provenance || "");
+        svgParts.push(
+          '<line class="graph-edge' + (cross ? " bridge" : "") + '" x1="' + a.x.toFixed(1) +
+          '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) +
+          '"><title>' + esc(title) + "</title></line>"
+        );
+      });
+      nodes.forEach(function (node, i) {
+        var pos = positions[i];
+        var degree = (Number(node.degree_in) || 0) + (Number(node.degree_out) || 0);
+        var radius = Math.min(10, 2.5 + Math.sqrt(degree || 1) * 1.6);
+        var label = node.label || node.key || "";
+        var tip = label + " · " + (node.kind || "node") + " · " + (node.file_path || node.file || "") +
+          " · community " + (node.community != null ? node.community : 0);
+        svgParts.push(
+          '<circle class="graph-node" cx="' + pos.x.toFixed(1) + '" cy="' + pos.y.toFixed(1) +
+          '" r="' + radius.toFixed(1) + '" fill="' + graphColor(node.community) + '">' +
+          "<title>" + esc(tip) + "</title></circle>"
+        );
+      });
+    }
+    $("graph-svg").innerHTML = svgParts.join("");
+
+    var communities = graph.communities || [];
+    $("graph-communities").innerHTML = communities.length
+      ? communities.slice(0, 80).map(function (c) {
+          return (
+            '<div class="community-item"><span class="community-swatch" style="background:' +
+            graphColor(c.id) + '"></span><span>c' + esc(c.id) + " · " + esc(c.label || "") +
+            " · " + esc(c.size) + " nodes</span></div>"
+          );
+        }).join("") + (truncated ? '<div class="community-item muted">Rendering first ' + maxNodes + " of " + allNodes.length + " nodes.</div>" : "")
+      : '<div class="community-item muted">No communities recorded.</div>';
+  }
+
+  function renderGraphError(message) {
+    state.graph = null;
+    $("graph-loading").hidden = true;
+    $("graph-body").hidden = true;
+    $("graph-gap").hidden = true;
+    $("graph-error").hidden = false;
+    text("graph-error", message);
+  }
+
+  function fetchGraph() {
+    var current = state.current;
+    if (!current || !current.sha) return;
+    var id = ++state.graphRequestId;
+    $("graph-error").hidden = true;
+    if (!state.graph) {
+      $("graph-loading").hidden = false;
+    }
+    var request;
+    if (state.staticMode) {
+      request = Promise.resolve().then(function () {
+        return staticGraphPayload(
+          state.staticIndex,
+          state.repo,
+          current.sha,
+          state.resolution,
+          state.mode,
+          state.asOf
+        );
+      });
+    } else {
+      var url =
+        "/api/graph?sha=" + encodeURIComponent(current.sha) +
+        "&resolution=" + encodeURIComponent(state.resolution) +
+        "&mode=" + encodeURIComponent(state.mode) +
+        "&as_of=" + encodeURIComponent(current.as_of_ts != null ? String(current.as_of_ts) : String(state.asOf || "")) +
+        repoQuery();
+      request = getJson(url);
+    }
+    request
+      .then(function (data) {
+        if (id !== state.graphRequestId) return;
+        renderGraph(data);
+      })
+      .catch(function (err) {
+        if (id !== state.graphRequestId) return;
+        renderGraphError(err.message || String(err));
+      });
+  }
+
+  function measurementLabel(m) {
+    var sha = m.sha || "";
+    var source = m.source || "measurement";
+    var short = m.short || (sha ? String(sha).slice(0, 8) : "?");
+    return short + " · " + source;
+  }
+
+  function renderMeasurementOptions(index) {
+    var raw = (index && index.measurements) || [];
+    var seen = {};
+    var list = [];
+    raw.forEach(function (m) {
+      if (!m) return;
+      var p = m.provenance || m.measurement || m;
+      var key = p.cache_key || {};
+      var sha = m.sha || key.commit_sha || p.sha || "";
+      var source = m.source || p.source || "missing";
+      var available = m.available != null ? !!m.available :
+        (source === "local_build" || source === "verified_publisher");
+      if (!available || !sha) return;
+      if (seen[sha]) return;
+      seen[sha] = true;
+      m.sha = sha;
+      m.source = source;
+      m.short = m.short || String(sha).slice(0, 8);
+      list.push(m);
+    });
+    state.measurements = list;
+
+    var baseSelect = $("compare-base");
+    var targetSelect = $("compare-target");
+    var button = $("compare-run");
+    if (!baseSelect || !targetSelect) return;
+    var optionsHtml = list.map(function (m, i) {
+      return '<option value="' + esc(m.sha) + '" data-index="' + i + '">' +
+        esc(measurementLabel(m)) + "</option>";
+    }).join("");
+    baseSelect.innerHTML = optionsHtml;
+    targetSelect.innerHTML = optionsHtml;
+    var enough = list.length >= 2;
+    baseSelect.disabled = !enough;
+    targetSelect.disabled = !enough;
+    button.disabled = !enough;
+    if (!enough) {
+      $("compare-note").hidden = false;
+      text(
+        "compare-note",
+        list.length === 1
+          ? "One measurement is recorded; two compatible measurements are required for comparison."
+          : "No structural measurements are recorded yet; comparison requires two compatible measurements."
+      );
+      $("compare-body").hidden = true;
+      $("compare-error").hidden = true;
+      return;
+    }
+    $("compare-note").hidden = false;
+    text("compare-note", list.length + " measurements available. Select two to compare.");
+    var currentSha = state.current && state.current.sha;
+    var targetIndex = list.length - 1;
+    for (var i = 0; i < list.length; i++) {
+      if (currentSha && list[i].sha === currentSha) {
+        targetIndex = i;
+        break;
+      }
+    }
+    var baseIndex = targetIndex > 0 ? targetIndex - 1 : 0;
+    if (targetIndex === 0) targetIndex = 1;
+    baseSelect.value = list[baseIndex].sha;
+    targetSelect.value = list[targetIndex].sha;
+    fetchCompare();
+  }
+
+  function syncCompareTarget(sha) {
+    if (!state.measurements || state.measurements.length < 2 || !sha) return;
+    var found = false;
+    for (var i = 0; i < state.measurements.length; i++) {
+      if (state.measurements[i].sha === sha) {
+        found = true;
+        break;
+      }
+    }
+    if (!found) return;
+    var targetSelect = $("compare-target");
+    var baseSelect = $("compare-base");
+    if (!targetSelect || !baseSelect) return;
+    if (targetSelect.value !== sha) {
+      targetSelect.value = sha;
+      if (baseSelect.value === sha) {
+        var other = state.measurements.find(function (m) { return m.sha !== sha; });
+        if (other) baseSelect.value = other.sha;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function renderCompareError(message) {
+    state.compare = null;
+    $("compare-body").hidden = true;
+    $("compare-error").hidden = false;
+    text("compare-error", message);
+  }
+
+  function compareEntryValue(entry, key) {
+    if (!entry) return null;
+    if (key === "nodes" || key === "edges" || key === "communities" || key === "bridges") {
+      return entry.counts && entry.counts[key] != null ? entry.counts[key] : null;
+    }
+    if (key === "commits" || key === "files" || key === "loc") {
+      return entry.metrics && entry.metrics[key] != null ? entry.metrics[key] : null;
+    }
+    if (key === "languages") {
+      var langs = entry.metrics && entry.metrics.languages;
+      if (langs == null || typeof langs !== "object") return null;
+      return Object.keys(langs).length;
+    }
+    return null;
+  }
+
+  function renderCompare(data) {
+    state.compare = data;
+    $("compare-error").hidden = true;
+    $("compare-note").hidden = true;
+    $("compare-body").hidden = false;
+    var base = data.base || {};
+    var target = data.target || {};
+    text(
+      "compare-identity",
+      "Base " + (base.short || shortSha(base.sha)) + " (" + (base.source || "?") + ") → Target " +
+      (target.short || shortSha(target.sha)) + " (" + (target.source || "?") + ") · " +
+      (data.compatible ? "compatible" : "incompatible")
+    );
+    var delta = data.delta || data.deltas || {};
+    var rows = [
+      ["Nodes", "nodes"],
+      ["Edges", "edges"],
+      ["Communities", "communities"],
+      ["Bridges", "bridges"],
+      ["Commits", "commits"],
+      ["Files", "files"],
+      ["Languages", "languages"],
+      ["LOC", "loc"]
+    ];
+    $("compare-rows").innerHTML = rows.map(function (row) {
+      var label = row[0], key = row[1];
+      var bv = compareEntryValue(base, key);
+      var tv = compareEntryValue(target, key);
+      var dv = delta[key];
+      var cls = "unknown";
+      if (dv != null && Number(dv) > 0) cls = "up";
+      else if (dv != null && Number(dv) < 0) cls = "down";
+      return (
+        "<tr><td>" + esc(label) + "</td><td>" + esc(fmtMetric(bv)) + "</td><td>" +
+        esc(fmtMetric(tv)) + '</td><td class="' + cls + '">' + esc(fmtDelta(dv)) + "</td></tr>"
+      );
+    }).join("");
+    var langDelta = delta.languages;
+    var langNote = "Language changes unknown (not recorded for one or both measurements).";
+    if (langDelta && typeof langDelta === "object") {
+      var changed = Object.keys(langDelta).filter(function (k) { return Number(langDelta[k]) !== 0; });
+      langNote = changed.length
+        ? "Language file delta: " + changed.sort().map(function (k) {
+            return k + " " + fmtDelta(langDelta[k]);
+          }).join(", ")
+        : "Language file counts unchanged.";
+    }
+    text("compare-language-note", langNote + " · Missing data is unknown, never zero.");
+  }
+
+  function fetchCompare() {
+    if (!state.measurements || state.measurements.length < 2) return;
+    var baseSelect = $("compare-base");
+    var targetSelect = $("compare-target");
+    if (!baseSelect || !targetSelect) return;
+    var base = baseSelect.value;
+    var target = targetSelect.value;
+    if (!base || !target) return;
+    var id = ++state.compareRequestId;
+    var request;
+    if (state.staticMode) {
+      request = Promise.resolve().then(function () {
+        return staticComparePayload(state.staticIndex, state.repo, base, target);
+      });
+    } else {
+      var url =
+        "/api/compare?repo=" + encodeURIComponent(state.repo || "") +
+        "&base=" + encodeURIComponent(base) +
+        "&target=" + encodeURIComponent(target);
+      request = getJson(url);
+    }
+    request
+      .then(function (data) {
+        if (id !== state.compareRequestId) return;
+        renderCompare(data);
+      })
+      .catch(function (err) {
+        if (id !== state.compareRequestId) return;
+        renderCompareError(err.message || String(err));
+      });
+  }
+
   function renderDetail(data) {
     state.current = data;
     $("detail-empty").hidden = true;
@@ -609,6 +1241,9 @@
       text("d-gap-text", "No compatible structural measurement is recorded for this anchor; its structure is unknown, not zero.");
     }
     updateSelectionClasses();
+    fetchGraph();
+    var compareChanged = syncCompareTarget(data.sha);
+    if (compareChanged) fetchCompare();
   }
 
   function renderStateError(message) {
@@ -706,6 +1341,7 @@
       var index = staticIndexPayload(data, state.repo);
       state.repo = index.repo;
       renderOverview(index);
+      renderMeasurementOptions(index);
       return loadTimeline(false);
     });
   }
@@ -717,6 +1353,7 @@
         state.staticIndex = null;
         state.repo = index.repo;
         renderOverview(index);
+        renderMeasurementOptions(index);
         return loadTimeline(false);
       })
       .catch(function () {
@@ -747,8 +1384,13 @@
       state.repo = e.target.value;
       state.asOf = null;
       state.current = null;
+      state.graph = null;
+      state.compare = null;
       loadIndex();
     });
+    $("compare-run").addEventListener("click", fetchCompare);
+    $("compare-base").addEventListener("change", fetchCompare);
+    $("compare-target").addEventListener("change", fetchCompare);
   }
 
   bindEvents();

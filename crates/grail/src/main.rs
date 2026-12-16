@@ -232,7 +232,12 @@ fn save_combined_index(repositories: &[RepositoryIndex]) -> Result<(), String> {
     let mut index = Index::empty();
     index.repositories = repositories.to_vec();
     let path = store::index_path_for(&cwd);
-    index.save(&path)
+    index.save(&path)?;
+    for repo in repositories {
+        let repo_index = store::index_path_for(Path::new(&repo.path));
+        store::sync_graph_store(&repo_index, &path)?;
+    }
+    Ok(())
 }
 
 fn run_build(args: BuildArgs) -> Result<(), String> {
@@ -300,6 +305,11 @@ fn run_build(args: BuildArgs) -> Result<(), String> {
             if let Err(err) = Index::save_repository(&cwd_path, repository.clone()) {
                 eprintln!(
                     "warning: failed to update working-directory index {}: {err}",
+                    cwd_path.display()
+                );
+            } else if let Err(err) = store::sync_graph_store(&index_path, &cwd_path) {
+                eprintln!(
+                    "warning: failed to mirror graph artifacts into {}: {err}",
                     cwd_path.display()
                 );
             }
