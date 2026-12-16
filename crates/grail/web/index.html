@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRAIL — Viewer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>GRAIL</h1>
+      <p class="subtitle">Git Repository Anchor Index Layer</p>
+    </div>
+    <div class="badges" id="repo-badges"></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel overview" aria-labelledby="overview-heading">
+      <div class="panel-head">
+        <h2 id="overview-heading">Overview</h2>
+        <label class="field inline" id="repo-field" hidden>
+          <span>Repository</span>
+          <select id="repo-select"></select>
+        </label>
+      </div>
+      <dl class="meta-grid" id="overview-meta">
+        <div><dt>Repository</dt><dd id="ov-repo">—</dd></div>
+        <div><dt>Path</dt><dd id="ov-path">—</dd></div>
+        <div><dt>UTC horizon</dt><dd id="ov-horizon">—</dd></div>
+        <div><dt>Revision</dt><dd id="ov-ref">—</dd></div>
+        <div><dt>Commits</dt><dd id="ov-commits">—</dd></div>
+        <div><dt>History</dt><dd id="ov-flags">—</dd></div>
+      </dl>
+      <div class="coverage" id="coverage-box">
+        <div class="coverage-row">
+          <strong>Measurement coverage</strong>
+          <span id="coverage-summary">—</span>
+        </div>
+        <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="coverage-meter">
+          <div class="meter-fill" id="coverage-fill"></div>
+        </div>
+        <p class="hint" id="coverage-note"></p>
+      </div>
+    </section>
+
+    <section class="panel timeline" aria-labelledby="timeline-heading">
+      <div class="panel-head">
+        <h2 id="timeline-heading">Timeline</h2>
+        <div class="controls">
+          <label class="field">
+            <span>Resolution</span>
+            <select id="resolution-select">
+              <option value="1h">1h</option>
+              <option value="1d">1d</option>
+              <option value="2d">2d</option>
+              <option value="7d" selected>7d</option>
+              <option value="30d">30d</option>
+              <option value="90d">90d</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Mode</span>
+            <select id="mode-select">
+              <option value="settled" selected>settled</option>
+              <option value="exact">exact</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="scrubber-wrap">
+        <input type="range" id="scrubber" min="0" max="1" step="1" value="0" aria-label="Timeline scrubber">
+        <div class="scrubber-labels">
+          <span id="scrub-start">—</span>
+          <strong id="scrub-current">—</strong>
+          <span id="scrub-end">—</span>
+        </div>
+      </div>
+
+      <div class="timeline-track" id="timeline-track" aria-label="Anchor markers"></div>
+      <div class="legend">
+        <span><i class="dot anchor"></i> settled anchor</span>
+        <span><i class="dot gap"></i> measurement gap</span>
+        <span id="timeline-summary" class="muted"></span>
+      </div>
+
+      <div class="anchor-list" id="anchor-list"></div>
+    </section>
+
+    <section class="panel detail" aria-labelledby="detail-heading">
+      <div class="panel-head">
+        <h2 id="detail-heading">Selected anchor</h2>
+        <span class="mode-tag" id="detail-mode">—</span>
+      </div>
+      <div id="detail-empty" class="empty-state">Select a point on the timeline to inspect a revision.</div>
+      <div id="detail-body" hidden>
+        <dl class="meta-grid">
+          <div class="wide"><dt>SHA</dt><dd><code id="d-sha">—</code></dd></div>
+          <div><dt>Query time (UTC)</dt><dd id="d-asof">—</dd></div>
+          <div><dt>State / settle time (UTC)</dt><dd id="d-state">—</dd></div>
+          <div><dt>Committer time (UTC)</dt><dd id="d-committer">—</dd></div>
+          <div><dt>Author time (UTC)</dt><dd id="d-author">—</dd></div>
+          <div><dt>Period</dt><dd id="d-period">—</dd></div>
+          <div><dt>Burst commits</dt><dd id="d-commits">—</dd></div>
+        </dl>
+        <div class="parents-row">
+          <span class="label">Parents</span>
+          <div id="d-parents" class="parents"></div>
+        </div>
+        <div class="gap-indicator" id="d-gap">
+          <strong id="d-gap-title">Measurement gap</strong>
+          <span id="d-gap-text">No structural measurement is recorded for this anchor.</span>
+        </div>
+      </div>
+      <div id="detail-error" class="error-box" hidden></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

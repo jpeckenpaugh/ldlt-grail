@@ -1,0 +1,3 @@
+[submodule "grail-livive-net"]
+	path = grail-livive-net
+	url = git@github.com:jpeckenpaugh/grail-livive-net.git

@@ -1,0 +1,13 @@
+[package]
+name = "grail"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "GRAIL native host and CLI"
+
+[[bin]]
+name = "grail"
+path = "src/main.rs"
+
+[dependencies]
+grail-core.workspace = true

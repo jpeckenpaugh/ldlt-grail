@@ -1,0 +1,10 @@
+//! GRAIL native host library: local Git ingestion, temporal index persistence
+//! and query helpers built on the I/O-free `grail-core` crate.
+
+#![forbid(unsafe_code)]
+
+pub mod git;
+pub mod json;
+pub mod store;
+pub mod time;
+pub mod viewer;

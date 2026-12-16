@@ -1,0 +1,12 @@
+[package]
+name = "grail-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Portable temporal state machine for GRAIL (no Git I/O or networking)"
+
+[lib]
+name = "grail_core"
+path = "src/lib.rs"
+
+[dependencies]
