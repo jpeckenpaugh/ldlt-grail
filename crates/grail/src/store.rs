@@ -13,12 +13,608 @@ use std::str::FromStr;
 use grail_core::{Anchor, Burst, Resolution, Revision, RevisionId, TemporalIndex};
 
 use crate::git::{self, GitHistory};
+use crate::hash::sha256_hex;
 use crate::json::{self, Value};
 use crate::time::{epoch_to_iso, parse_time};
 
 pub const INDEX_SCHEMA: &str = "grail-index-v1";
 pub const INDEX_DIR: &str = ".grail";
 pub const INDEX_FILE: &str = "index.json";
+pub const MEASUREMENT_SCHEMA: &str = "grail-measurement-v1";
+
+/// Cache key for one structural measurement artifact.
+///
+/// A measurement is compatible only when repository identity, immutable commit
+/// SHA, extractor version, rules/configuration hash and graph format all agree.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct MeasurementCacheKey {
+    pub repository: String,
+    pub commit_sha: String,
+    pub extractor_version: String,
+    pub rules_hash: String,
+    pub graph_format: String,
+}
+
+impl MeasurementCacheKey {
+    pub fn new(
+        repository: impl Into<String>,
+        commit_sha: impl Into<String>,
+        extractor_version: impl Into<String>,
+        rules_hash: impl Into<String>,
+        graph_format: impl Into<String>,
+    ) -> Self {
+        Self {
+            repository: repository.into(),
+            commit_sha: commit_sha.into(),
+            extractor_version: extractor_version.into(),
+            rules_hash: rules_hash.into(),
+            graph_format: graph_format.into(),
+        }
+    }
+
+    /// Stable human-readable join of all key components.
+    pub fn canonical_string(&self) -> String {
+        format!(
+            "{}|{}|{}|{}|{}",
+            self.repository,
+            self.commit_sha,
+            self.extractor_version,
+            self.rules_hash,
+            self.graph_format
+        )
+    }
+
+    /// Hex SHA-256 of the canonical cache key string.
+    pub fn digest(&self) -> String {
+        sha256_hex(self.canonical_string().as_bytes())
+    }
+
+    pub fn to_json(&self) -> Value {
+        json::obj(vec![
+            ("repository", json::s(&self.repository)),
+            ("repo", json::s(&self.repository)),
+            ("repo_identity", json::s(&self.repository)),
+            ("commit_sha", json::s(&self.commit_sha)),
+            ("sha", json::s(&self.commit_sha)),
+            ("extractor_version", json::s(&self.extractor_version)),
+            ("rules_hash", json::s(&self.rules_hash)),
+            ("graph_format", json::s(&self.graph_format)),
+        ])
+    }
+
+    pub fn from_json(value: &Value) -> Result<Self, String> {
+        let obj = value
+            .as_object()
+            .ok_or_else(|| "cache_key: expected object".to_string())?;
+        let repository = key_string(obj, &["repository", "repo", "repo_identity", "identity"])
+            .ok_or_else(|| "cache_key.repository: expected string".to_string())?;
+        let commit_sha = key_string(obj, &["commit_sha", "sha", "commit", "revision"])
+            .ok_or_else(|| "cache_key.commit_sha: expected string".to_string())?;
+        let extractor_version = key_string(obj, &["extractor_version", "extractor"])
+            .ok_or_else(|| "cache_key.extractor_version: expected string".to_string())?;
+        let rules_hash = key_string(obj, &["rules_hash", "rules"])
+            .ok_or_else(|| "cache_key.rules_hash: expected string".to_string())?;
+        let graph_format = key_string(obj, &["graph_format", "format"])
+            .ok_or_else(|| "cache_key.graph_format: expected string".to_string())?;
+        Ok(Self {
+            repository,
+            commit_sha,
+            extractor_version,
+            rules_hash,
+            graph_format,
+        })
+    }
+}
+
+impl std::fmt::Display for MeasurementCacheKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.canonical_string())
+    }
+}
+
+/// Origin and verification status of a measurement artifact.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum MeasurementSource {
+    /// A publisher artifact whose digest, format, provenance, repository and
+    /// revision were verified before acceptance.
+    VerifiedPublisher,
+    /// A graph built locally from the pinned commit without running project code.
+    LocalBuild,
+    /// No compatible measurement is available.
+    Missing,
+    /// An artifact failed validation and is retained only as quarantined evidence.
+    Quarantined,
+}
+
+pub type MeasurementOrigin = MeasurementSource;
+pub type MeasurementStatus = MeasurementSource;
+
+impl MeasurementSource {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            MeasurementSource::VerifiedPublisher => "verified_publisher",
+            MeasurementSource::LocalBuild => "local_build",
+            MeasurementSource::Missing => "missing",
+            MeasurementSource::Quarantined => "quarantined",
+        }
+    }
+
+    pub fn is_available(self) -> bool {
+        matches!(
+            self,
+            MeasurementSource::VerifiedPublisher | MeasurementSource::LocalBuild
+        )
+    }
+
+    pub fn parse(value: &str) -> Result<Self, String> {
+        match value.trim().to_ascii_lowercase().as_str() {
+            "verified_publisher" | "verified-publisher" | "publisher" | "verified" => {
+                Ok(MeasurementSource::VerifiedPublisher)
+            }
+            "local_build" | "local-build" | "local" => Ok(MeasurementSource::LocalBuild),
+            "missing" | "absent" | "unmeasured" => Ok(MeasurementSource::Missing),
+            "quarantined" | "quarantine" | "rejected" => Ok(MeasurementSource::Quarantined),
+            other => Err(format!(
+                "unsupported measurement source {other:?}; expected verified_publisher, local_build, missing or quarantined"
+            )),
+        }
+    }
+}
+
+impl std::fmt::Display for MeasurementSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// Provenance record joining a measurement cache key to its origin, digest and
+/// verification outcome.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MeasurementProvenance {
+    pub cache_key: MeasurementCacheKey,
+    pub source: MeasurementSource,
+    pub artifact_digest: Option<String>,
+    pub publisher: Option<String>,
+    pub origin: Option<String>,
+    pub verified: bool,
+    pub measured_at_ts: Option<i64>,
+    pub reason: Option<String>,
+}
+
+impl MeasurementProvenance {
+    pub fn verified_publisher(
+        cache_key: MeasurementCacheKey,
+        artifact_digest: impl Into<String>,
+    ) -> Self {
+        Self {
+            cache_key,
+            source: MeasurementSource::VerifiedPublisher,
+            artifact_digest: Some(artifact_digest.into()),
+            publisher: None,
+            origin: None,
+            verified: true,
+            measured_at_ts: None,
+            reason: None,
+        }
+    }
+
+    pub fn local_build(cache_key: MeasurementCacheKey, artifact_digest: impl Into<String>) -> Self {
+        Self {
+            cache_key,
+            source: MeasurementSource::LocalBuild,
+            artifact_digest: Some(artifact_digest.into()),
+            publisher: None,
+            origin: None,
+            verified: false,
+            measured_at_ts: None,
+            reason: None,
+        }
+    }
+
+    pub fn missing(cache_key: MeasurementCacheKey) -> Self {
+        Self {
+            cache_key,
+            source: MeasurementSource::Missing,
+            artifact_digest: None,
+            publisher: None,
+            origin: None,
+            verified: false,
+            measured_at_ts: None,
+            reason: None,
+        }
+    }
+
+    pub fn quarantined(cache_key: MeasurementCacheKey, reason: impl Into<String>) -> Self {
+        Self {
+            cache_key,
+            source: MeasurementSource::Quarantined,
+            artifact_digest: None,
+            publisher: None,
+            origin: None,
+            verified: false,
+            measured_at_ts: None,
+            reason: Some(reason.into()),
+        }
+    }
+
+    pub fn with_publisher(mut self, publisher: impl Into<String>) -> Self {
+        self.publisher = Some(publisher.into());
+        self
+    }
+
+    pub fn with_origin(mut self, origin: impl Into<String>) -> Self {
+        self.origin = Some(origin.into());
+        self
+    }
+
+    pub fn with_measured_at(mut self, ts: i64) -> Self {
+        self.measured_at_ts = Some(ts);
+        self
+    }
+
+    pub fn with_reason(mut self, reason: impl Into<String>) -> Self {
+        self.reason = Some(reason.into());
+        self
+    }
+
+    pub fn is_available(&self) -> bool {
+        self.source.is_available() && self.artifact_digest.is_some()
+    }
+
+    pub fn is_verified_publisher(&self) -> bool {
+        self.source == MeasurementSource::VerifiedPublisher
+    }
+
+    pub fn is_local_build(&self) -> bool {
+        self.source == MeasurementSource::LocalBuild
+    }
+
+    pub fn is_missing(&self) -> bool {
+        self.source == MeasurementSource::Missing
+    }
+
+    pub fn is_quarantined(&self) -> bool {
+        self.source == MeasurementSource::Quarantined
+    }
+
+    /// Accepts a publisher artifact only after checking format, digest,
+    /// provenance origin, repository, revision and measurement configuration.
+    pub fn accept_publisher(
+        cache_key: MeasurementCacheKey,
+        artifact: &PublisherArtifact,
+        expected_digest: &str,
+    ) -> Self {
+        let mut problems = Vec::new();
+        if expected_digest.trim().is_empty() {
+            problems.push("missing expected digest".to_string());
+        }
+        if !artifact.digest.eq_ignore_ascii_case(expected_digest.trim()) {
+            problems.push(format!(
+                "digest mismatch (artifact {} != expected {})",
+                artifact.digest, expected_digest
+            ));
+        }
+        if !artifact.origin_verified || artifact.origin.as_deref().unwrap_or("").trim().is_empty() {
+            problems.push(
+                "unverified publisher provenance (a checksum alone does not establish origin)"
+                    .to_string(),
+            );
+        }
+        match artifact.repository.as_deref() {
+            Some(repo) if identities_match(repo, &cache_key.repository) => {}
+            Some(repo) => problems.push(format!(
+                "repository mismatch (artifact {repo} != expected {})",
+                cache_key.repository
+            )),
+            None => problems.push("artifact does not declare a repository".to_string()),
+        }
+        match artifact.commit_sha.as_deref() {
+            Some(sha) if sha.eq_ignore_ascii_case(&cache_key.commit_sha) => {}
+            Some(sha) => problems.push(format!(
+                "revision mismatch (artifact {sha} != expected {})",
+                cache_key.commit_sha
+            )),
+            None => problems.push("artifact does not declare a commit revision".to_string()),
+        }
+        match artifact.graph_format.as_deref() {
+            Some(format) if format == cache_key.graph_format => {}
+            Some(format) => problems.push(format!(
+                "graph format mismatch (artifact {format} != expected {})",
+                cache_key.graph_format
+            )),
+            None => problems.push("artifact does not declare a graph format".to_string()),
+        }
+        match artifact.extractor_version.as_deref() {
+            Some(version) if version == cache_key.extractor_version => {}
+            Some(version) => problems.push(format!(
+                "extractor version mismatch (artifact {version} != expected {})",
+                cache_key.extractor_version
+            )),
+            None => problems.push("artifact does not declare an extractor version".to_string()),
+        }
+        match artifact.rules_hash.as_deref() {
+            Some(rules) if rules == cache_key.rules_hash => {}
+            Some(rules) => problems.push(format!(
+                "rules hash mismatch (artifact {rules} != expected {})",
+                cache_key.rules_hash
+            )),
+            None => problems.push("artifact does not declare a rules hash".to_string()),
+        }
+
+        if problems.is_empty() {
+            MeasurementProvenance::verified_publisher(
+                cache_key,
+                artifact.digest.to_ascii_lowercase(),
+            )
+            .with_publisher(
+                artifact
+                    .publisher
+                    .clone()
+                    .unwrap_or_else(|| "publisher".to_string()),
+            )
+            .with_origin(artifact.origin.clone().unwrap_or_default())
+        } else {
+            let mut provenance = MeasurementProvenance::quarantined(cache_key, problems.join("; "))
+                .with_reason(problems.join("; "))
+                .with_origin_opt(artifact.origin.clone());
+            if !artifact.digest.is_empty() {
+                provenance.artifact_digest = Some(artifact.digest.to_ascii_lowercase());
+            }
+            provenance
+        }
+    }
+
+    fn with_origin_opt(mut self, origin: Option<String>) -> Self {
+        if let Some(origin) = origin {
+            self.origin = Some(origin);
+        }
+        self
+    }
+
+    pub fn to_json(&self) -> Value {
+        json::obj(vec![
+            ("schema", json::s(MEASUREMENT_SCHEMA)),
+            ("cache_key", self.cache_key.to_json()),
+            ("source", json::s(self.source.as_str())),
+            ("verified", json::b(self.verified)),
+            (
+                "artifact_digest",
+                match &self.artifact_digest {
+                    Some(v) => json::s(v),
+                    None => json::null(),
+                },
+            ),
+            (
+                "publisher",
+                match &self.publisher {
+                    Some(v) => json::s(v),
+                    None => json::null(),
+                },
+            ),
+            (
+                "origin",
+                match &self.origin {
+                    Some(v) => json::s(v),
+                    None => json::null(),
+                },
+            ),
+            (
+                "measured_at_ts",
+                match self.measured_at_ts {
+                    Some(ts) => json::i(ts),
+                    None => json::null(),
+                },
+            ),
+            (
+                "measured_at",
+                match self.measured_at_ts {
+                    Some(ts) => json::s(&epoch_to_iso(ts)),
+                    None => json::null(),
+                },
+            ),
+            (
+                "reason",
+                match &self.reason {
+                    Some(v) => json::s(v),
+                    None => json::null(),
+                },
+            ),
+        ])
+    }
+
+    pub fn from_json(value: &Value) -> Result<Self, String> {
+        let obj = value
+            .as_object()
+            .ok_or_else(|| "measurement provenance: expected object".to_string())?;
+        let cache_key = match obj.get("cache_key") {
+            Some(key_value) => MeasurementCacheKey::from_json(key_value)?,
+            None => MeasurementCacheKey::from_json(value)
+                .map_err(|_| "measurement provenance: missing cache_key".to_string())?,
+        };
+        let source_text = key_string(obj, &["source", "status", "origin_kind"])
+            .ok_or_else(|| "measurement provenance.source: expected string".to_string())?;
+        let source = MeasurementSource::parse(&source_text)?;
+        let artifact_digest = opt_key_string(obj, &["artifact_digest", "digest"]);
+        let publisher = opt_key_string(obj, &["publisher"]);
+        let origin = opt_key_string(obj, &["origin", "provenance"]);
+        let verified = obj
+            .get("verified")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(source == MeasurementSource::VerifiedPublisher);
+        let measured_at_ts = obj
+            .get("measured_at_ts")
+            .and_then(|v| v.as_i64())
+            .or_else(|| {
+                obj.get("measured_at")
+                    .and_then(|v| v.as_str())
+                    .and_then(|s| parse_time(s).ok())
+            });
+        let reason = opt_key_string(obj, &["reason", "quarantine_reason"]);
+        Ok(Self {
+            cache_key,
+            source,
+            artifact_digest,
+            publisher,
+            origin,
+            verified,
+            measured_at_ts,
+            reason,
+        })
+    }
+}
+
+/// Claimed publisher artifact metadata subject to verification.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct PublisherArtifact {
+    pub digest: String,
+    pub repository: Option<String>,
+    pub commit_sha: Option<String>,
+    pub extractor_version: Option<String>,
+    pub rules_hash: Option<String>,
+    pub graph_format: Option<String>,
+    pub publisher: Option<String>,
+    pub origin: Option<String>,
+    pub origin_verified: bool,
+}
+
+impl PublisherArtifact {
+    pub fn new(
+        digest: impl Into<String>,
+        origin: impl Into<String>,
+        origin_verified: bool,
+    ) -> Self {
+        Self {
+            digest: digest.into(),
+            origin: Some(origin.into()),
+            origin_verified,
+            ..Self::default()
+        }
+    }
+
+    pub fn with_repository(mut self, repository: impl Into<String>) -> Self {
+        self.repository = Some(repository.into());
+        self
+    }
+
+    pub fn with_commit(mut self, commit_sha: impl Into<String>) -> Self {
+        self.commit_sha = Some(commit_sha.into());
+        self
+    }
+
+    pub fn with_extractor_version(mut self, version: impl Into<String>) -> Self {
+        self.extractor_version = Some(version.into());
+        self
+    }
+
+    pub fn with_rules_hash(mut self, rules_hash: impl Into<String>) -> Self {
+        self.rules_hash = Some(rules_hash.into());
+        self
+    }
+
+    pub fn with_graph_format(mut self, graph_format: impl Into<String>) -> Self {
+        self.graph_format = Some(graph_format.into());
+        self
+    }
+
+    pub fn with_publisher(mut self, publisher: impl Into<String>) -> Self {
+        self.publisher = Some(publisher.into());
+        self
+    }
+
+    pub fn verify(
+        &self,
+        cache_key: &MeasurementCacheKey,
+        expected_digest: &str,
+    ) -> MeasurementProvenance {
+        MeasurementProvenance::accept_publisher(cache_key.clone(), self, expected_digest)
+    }
+}
+
+/// Verifies publisher artifact metadata against a cache key.
+pub fn verify_publisher_artifact(
+    cache_key: &MeasurementCacheKey,
+    artifact: &PublisherArtifact,
+    expected_digest: &str,
+) -> MeasurementProvenance {
+    MeasurementProvenance::accept_publisher(cache_key.clone(), artifact, expected_digest)
+}
+
+/// Chooses a compatible artifact: verified publisher first, then a local build.
+/// Otherwise reports missing or quarantined evidence explicitly.
+pub fn resolve_measurement(
+    cache_key: MeasurementCacheKey,
+    publisher: Option<(&PublisherArtifact, &str)>,
+    local_build_digest: Option<&str>,
+) -> MeasurementProvenance {
+    if let Some((artifact, expected_digest)) = publisher {
+        let provenance =
+            MeasurementProvenance::accept_publisher(cache_key.clone(), artifact, expected_digest);
+        if provenance.is_available() {
+            return provenance;
+        }
+        if let Some(digest) = local_build_digest {
+            let mut local = MeasurementProvenance::local_build(cache_key, digest);
+            local.reason = provenance
+                .reason
+                .map(|r| format!("publisher artifact quarantined: {r}; used local build"));
+            return local;
+        }
+        return provenance;
+    }
+    if let Some(digest) = local_build_digest {
+        return MeasurementProvenance::local_build(cache_key, digest);
+    }
+    MeasurementProvenance::missing(cache_key)
+}
+
+fn identities_match(a: &str, b: &str) -> bool {
+    let norm = |s: &str| {
+        let mut value = s.trim().to_ascii_lowercase();
+        for prefix in ["https://", "http://", "git@", "ssh://git@"] {
+            if let Some(rest) = value.strip_prefix(prefix) {
+                value = rest.to_string();
+                break;
+            }
+        }
+        if let Some(rest) = value.strip_prefix("github.com:") {
+            value = format!("github.com/{rest}");
+        }
+        if let Some(rest) = value.strip_suffix(".git") {
+            value = rest.to_string();
+        }
+        while let Some(rest) = value.strip_suffix('/') {
+            value = rest.to_string();
+        }
+        value
+    };
+    let (a, b) = (norm(a), norm(b));
+    if a == b {
+        return true;
+    }
+    a.ends_with(&format!("/{b}")) || b.ends_with(&format!("/{a}"))
+}
+
+fn key_string(obj: &BTreeMap<String, Value>, keys: &[&str]) -> Option<String> {
+    for key in keys {
+        if let Some(value) = obj.get(*key).and_then(|v| v.as_str()) {
+            if !value.is_empty() {
+                return Some(value.to_string());
+            }
+        }
+    }
+    None
+}
+
+fn opt_key_string(obj: &BTreeMap<String, Value>, keys: &[&str]) -> Option<String> {
+    for key in keys {
+        match obj.get(*key) {
+            Some(Value::String(s)) => return Some(s.clone()),
+            Some(Value::Null) | None => {}
+            Some(_) => {}
+        }
+    }
+    None
+}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PersistedRevision {
@@ -119,6 +715,7 @@ pub struct RepositoryIndex {
     pub horizon_ts: i64,
     pub revisions: Vec<PersistedRevision>,
     pub resolutions: Vec<PersistedResolution>,
+    pub measurements: Vec<MeasurementProvenance>,
 }
 
 impl RepositoryIndex {
@@ -194,6 +791,55 @@ impl RepositoryIndex {
             horizon_ts,
             revisions,
             resolutions,
+            measurements: Vec::new(),
+        }
+    }
+
+    /// Builds a measurement cache key bound to this repository identity.
+    pub fn measurement_key(
+        &self,
+        commit_sha: &str,
+        extractor_version: &str,
+        rules_hash: &str,
+        graph_format: &str,
+    ) -> MeasurementCacheKey {
+        MeasurementCacheKey::new(
+            self.name.clone(),
+            commit_sha.to_string(),
+            extractor_version.to_string(),
+            rules_hash.to_string(),
+            graph_format.to_string(),
+        )
+    }
+
+    /// Looks up a recorded measurement for an exact cache key.
+    pub fn measurement_for(
+        &self,
+        cache_key: &MeasurementCacheKey,
+    ) -> Option<&MeasurementProvenance> {
+        self.measurements.iter().find(|m| &m.cache_key == cache_key)
+    }
+
+    /// Looks up an available (verified publisher or local build) measurement.
+    pub fn available_measurement_for(
+        &self,
+        cache_key: &MeasurementCacheKey,
+    ) -> Option<&MeasurementProvenance> {
+        self.measurement_for(cache_key).filter(|m| m.is_available())
+    }
+
+    /// Records or replaces measurement provenance for its cache key.
+    pub fn record_measurement(&mut self, provenance: MeasurementProvenance) {
+        if let Some(existing) = self
+            .measurements
+            .iter_mut()
+            .find(|m| m.cache_key == provenance.cache_key)
+        {
+            *existing = provenance;
+        } else {
+            self.measurements.push(provenance);
+            self.measurements
+                .sort_by(|a, b| a.cache_key.cmp(&b.cache_key));
         }
     }
 
@@ -225,7 +871,7 @@ impl RepositoryIndex {
         self.resolutions.iter().find(|r| r.resolution == resolution)
     }
 
-    fn to_json(&self) -> Value {
+    pub fn to_json(&self) -> Value {
         let revisions = self
             .revisions
             .iter()
@@ -316,6 +962,10 @@ impl RepositoryIndex {
             ("horizon", json::s(&epoch_to_iso(self.horizon_ts))),
             ("revisions", json::arr(revisions)),
             ("resolutions", json::arr(resolutions)),
+            (
+                "measurements",
+                json::arr(self.measurements.iter().map(|m| m.to_json()).collect()),
+            ),
         ])
     }
 
@@ -400,6 +1050,16 @@ impl RepositoryIndex {
             });
         }
 
+        let mut measurements = Vec::new();
+        if let Some(measurements_arr) = obj.get("measurements").and_then(|v| v.as_array()) {
+            for (i, item) in measurements_arr.iter().enumerate() {
+                measurements.push(
+                    MeasurementProvenance::from_json(item)
+                        .map_err(|e| format!("{ctx}.measurements[{i}]: {e}"))?,
+                );
+            }
+        }
+
         Ok(Self {
             name,
             slug,
@@ -412,6 +1072,7 @@ impl RepositoryIndex {
             horizon_ts,
             revisions,
             resolutions,
+            measurements,
         })
     }
 }
@@ -792,5 +1453,201 @@ mod tests {
         let loaded = Index::load(&path).unwrap();
         assert_eq!(loaded, index);
         let _ = std::fs::remove_dir_all(path.parent().unwrap().parent().unwrap());
+    }
+
+    #[test]
+    fn measurement_cache_key_joins_identity_commit_extractor_rules_and_format() {
+        let key = MeasurementCacheKey::new(
+            "github.com/jpeckenpaugh/ldlt-gpu",
+            "a".repeat(40),
+            "gfy-0.4.0",
+            "rules-sha256",
+            "gfy-graph-v1",
+        );
+        assert_eq!(
+            key.canonical_string(),
+            format!(
+                "github.com/jpeckenpaugh/ldlt-gpu|{}|gfy-0.4.0|rules-sha256|gfy-graph-v1",
+                "a".repeat(40)
+            )
+        );
+        assert_eq!(key.digest().len(), 64);
+
+        let mut changed = key.clone();
+        changed.commit_sha = "b".repeat(40);
+        assert_ne!(changed.digest(), key.digest());
+        let mut changed_rules = key.clone();
+        changed_rules.rules_hash = "other-rules".to_string();
+        assert_ne!(changed_rules.digest(), key.digest());
+        let mut changed_format = key.clone();
+        changed_format.graph_format = "gfy-graph-v2".to_string();
+        assert_ne!(changed_format.digest(), key.digest());
+
+        let parsed = MeasurementCacheKey::from_json(&key.to_json()).unwrap();
+        assert_eq!(parsed, key);
+    }
+
+    #[test]
+    fn measurement_provenance_distinguishes_origins_and_persists() {
+        let key = MeasurementCacheKey::new(
+            "test-repo",
+            "a".repeat(40),
+            "0.4.0",
+            "rules-v1",
+            "gfy-graph-v1",
+        );
+
+        let verified = MeasurementProvenance::verified_publisher(key.clone(), "1".repeat(64))
+            .with_publisher("ldlt-gpu-graph-index")
+            .with_origin("https://github.com/jpeckenpaugh/ldlt-gpu/actions/runs/1")
+            .with_measured_at(1_700_000_000);
+        assert!(verified.is_available());
+        assert!(verified.is_verified_publisher());
+        assert!(verified.verified);
+        assert_eq!(
+            MeasurementProvenance::from_json(&verified.to_json()).unwrap(),
+            verified
+        );
+
+        let local = MeasurementProvenance::local_build(key.clone(), "2".repeat(64));
+        assert!(local.is_available());
+        assert!(local.is_local_build());
+        assert!(!local.verified);
+        assert_eq!(
+            MeasurementProvenance::from_json(&local.to_json()).unwrap(),
+            local
+        );
+
+        let missing = MeasurementProvenance::missing(key.clone());
+        assert!(!missing.is_available());
+        assert!(missing.is_missing());
+        assert_eq!(
+            MeasurementProvenance::from_json(&missing.to_json()).unwrap(),
+            missing
+        );
+
+        let quarantined = MeasurementProvenance::quarantined(key.clone(), "digest mismatch");
+        assert!(!quarantined.is_available());
+        assert!(quarantined.is_quarantined());
+        assert_eq!(
+            MeasurementProvenance::from_json(&quarantined.to_json()).unwrap(),
+            quarantined
+        );
+
+        // Recording provenance in the repository index round-trips with it.
+        let commits = vec![GitCommit {
+            sha: "a".repeat(40),
+            committer_ts: 1_000,
+            author_ts: 900,
+            parents: vec![],
+        }];
+        let mut repo = RepositoryIndex::from_history(&history(commits), 10_000);
+        let repo_key = repo.measurement_key(&"a".repeat(40), "0.4.0", "rules-v1", "gfy-graph-v1");
+        assert_eq!(repo_key.repository, "test-repo");
+        repo.record_measurement(verified.clone());
+        assert_eq!(repo.measurement_for(&repo_key), Some(&verified));
+        assert_eq!(repo.available_measurement_for(&repo_key), Some(&verified));
+        let index = Index::new(repo);
+        let parsed = Index::from_json(&index.to_json()).unwrap();
+        assert_eq!(parsed, index);
+        assert_eq!(parsed.repositories[0].measurements, vec![verified]);
+    }
+
+    #[test]
+    fn publisher_artifacts_are_verified_and_quarantined_on_failure() {
+        let sha = "a".repeat(40);
+        let key = MeasurementCacheKey::new(
+            "github.com/jpeckenpaugh/ldlt-gpu",
+            sha.clone(),
+            "gfy-0.4.0",
+            "rules-v1",
+            "gfy-graph-v1",
+        );
+        let expected_digest = "d".repeat(64);
+        let valid = PublisherArtifact::new(&expected_digest, "https://example.test/run/1", true)
+            .with_repository("jpeckenpaugh/ldlt-gpu")
+            .with_commit(&sha)
+            .with_extractor_version("gfy-0.4.0")
+            .with_rules_hash("rules-v1")
+            .with_graph_format("gfy-graph-v1")
+            .with_publisher("ldlt-gpu graph-index workflow");
+
+        let accepted = verify_publisher_artifact(&key, &valid, &expected_digest);
+        assert!(accepted.is_verified_publisher());
+        assert!(accepted.is_available());
+        assert!(accepted.verified);
+        assert_eq!(
+            accepted.artifact_digest.as_deref(),
+            Some(expected_digest.as_str())
+        );
+        assert_eq!(
+            accepted.publisher.as_deref(),
+            Some("ldlt-gpu graph-index workflow")
+        );
+        assert_eq!(
+            accepted.origin.as_deref(),
+            Some("https://example.test/run/1")
+        );
+
+        // A matching checksum without a verified origin is not sufficient.
+        let mut checksum_only = valid.clone();
+        checksum_only.origin_verified = false;
+        let rejected = checksum_only.verify(&key, &expected_digest);
+        assert!(rejected.is_quarantined());
+        assert!(!rejected.is_available());
+        assert!(rejected
+            .reason
+            .as_deref()
+            .unwrap_or("")
+            .contains("unverified publisher provenance"));
+
+        // Corrupt bytes (digest mismatch) are quarantined.
+        let corrupt = valid.verify(&key, &"e".repeat(64));
+        assert!(corrupt.is_quarantined());
+        assert!(corrupt
+            .reason
+            .as_deref()
+            .unwrap_or("")
+            .contains("digest mismatch"));
+
+        // Wrong repository or revision is quarantined.
+        let mut wrong_repo = valid.clone();
+        wrong_repo.repository = Some("github.com/jpeckenpaugh/other".to_string());
+        let rejected = wrong_repo.verify(&key, &expected_digest);
+        assert!(rejected.is_quarantined());
+        assert!(rejected
+            .reason
+            .as_deref()
+            .unwrap_or("")
+            .contains("repository mismatch"));
+
+        let mut wrong_rev = valid.clone();
+        wrong_rev.commit_sha = Some("b".repeat(40));
+        let rejected = wrong_rev.verify(&key, &expected_digest);
+        assert!(rejected.is_quarantined());
+        assert!(rejected
+            .reason
+            .as_deref()
+            .unwrap_or("")
+            .contains("revision mismatch"));
+
+        // Missing historical graph falls back explicitly to local build or missing.
+        let local = resolve_measurement(key.clone(), None, Some(&"f".repeat(64)));
+        assert!(local.is_local_build());
+        assert!(local.is_available());
+        let missing = resolve_measurement(key.clone(), None, None);
+        assert!(missing.is_missing());
+        assert!(!missing.is_available());
+        let recovered = resolve_measurement(
+            key,
+            Some((&checksum_only, &expected_digest)),
+            Some(&"f".repeat(64)),
+        );
+        assert!(recovered.is_local_build());
+        assert!(recovered
+            .reason
+            .as_deref()
+            .unwrap_or("")
+            .contains("quarantined"));
     }
 }

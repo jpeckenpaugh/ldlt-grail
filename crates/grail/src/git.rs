@@ -137,6 +137,14 @@ fn detect_shallow(dir: &Path) -> Result<bool, String> {
 /// [`GitHistory::shallow`]; callers can surface that the history is
 /// incomplete.
 pub fn ingest(path: &Path) -> Result<GitHistory, String> {
+    ingest_at(path, None)
+}
+
+/// Ingests a local Git repository rooted at `rev` (or `HEAD` when `None`).
+///
+/// Manifest builds use this to ingest the exact selected release commit so
+/// later commits on the branch cannot leak into the temporal index.
+pub fn ingest_at(path: &Path, rev: Option<&str>) -> Result<GitHistory, String> {
     if !path.exists() {
         return Err(format!(
             "repository path does not exist: {}",
@@ -160,10 +168,10 @@ pub fn ingest(path: &Path) -> Result<GitHistory, String> {
 
     let root = repo_root(path)?;
     let shallow = detect_shallow(path)?;
-    let ref_name = "HEAD".to_string();
-    let traversal = "git log HEAD (full ancestry)".to_string();
+    let ref_name = rev.unwrap_or("HEAD").to_string();
+    let traversal = format!("git log {ref_name} (full ancestry)");
 
-    let head_output = run_git(path, &["rev-parse", "--verify", "--quiet", "HEAD"])?;
+    let head_output = run_git(path, &["rev-parse", "--verify", "--quiet", &ref_name])?;
     let head_sha = if head_output.status.success() {
         let sha = String::from_utf8_lossy(&head_output.stdout)
             .trim()
@@ -199,7 +207,7 @@ pub fn ingest(path: &Path) -> Result<GitHistory, String> {
 
     // Fields: full SHA, committer unix seconds, author unix seconds, parents.
     let fmt = "--format=%H%x1f%ct%x1f%at%x1f%P";
-    let log = run_git(path, &["log", fmt, "HEAD"])?;
+    let log = run_git(path, &["log", fmt, &ref_name])?;
     if !log.status.success() {
         return Err(format!(
             "failed to read git history for {}: {}",
@@ -257,4 +265,76 @@ pub fn ingest(path: &Path) -> Result<GitHistory, String> {
         empty: commits.is_empty(),
         commits,
     })
+}
+
+/// Resolves a revision expression to a full commit SHA in `path`.
+pub fn resolve_commit(path: &Path, rev: &str) -> Result<String, String> {
+    let expression = format!("{rev}^{{commit}}");
+    let output = run_git(path, &["rev-parse", "--verify", "--quiet", &expression])?;
+    if !output.status.success() {
+        let detail = stderr_text(&output);
+        return Err(format!(
+            "cannot resolve revision {rev:?} in {}{}",
+            path.display(),
+            if detail.is_empty() {
+                String::new()
+            } else {
+                format!(" ({detail})")
+            }
+        ));
+    }
+    let sha = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    if sha.is_empty() {
+        return Err(format!(
+            "cannot resolve revision {rev:?} in {}",
+            path.display()
+        ));
+    }
+    Ok(sha)
+}
+
+/// Returns the canonical root of a local repository, if `path` is one.
+pub fn local_root(path: &Path) -> Result<PathBuf, String> {
+    if !path.exists() {
+        return Err(format!(
+            "repository path does not exist: {}",
+            path.display()
+        ));
+    }
+    let check = run_git(path, &["rev-parse", "--git-dir"])?;
+    if !check.status.success() {
+        let detail = stderr_text(&check);
+        return Err(format!(
+            "not a git repository: {}{}",
+            path.display(),
+            if detail.is_empty() {
+                String::new()
+            } else {
+                format!(" ({detail})")
+            }
+        ));
+    }
+    repo_root(path)
+}
+
+/// Runs a Git command in `dir`, returning stdout on success.
+pub fn run_git_text(dir: &Path, args: &[&str]) -> Result<String, String> {
+    let output = run_git(dir, args)?;
+    if !output.status.success() {
+        return Err(format!(
+            "git {} failed in {}: {}",
+            args.join(" "),
+            dir.display(),
+            stderr_text(&output)
+        ));
+    }
+    Ok(String::from_utf8_lossy(&output.stdout).to_string())
+}
+
+/// Returns the committer timestamp for a commit.
+pub fn commit_timestamp(path: &Path, rev: &str) -> Result<i64, String> {
+    let text = run_git_text(path, &["show", "-s", "--format=%ct", rev])?;
+    text.trim()
+        .parse::<i64>()
+        .map_err(|_| format!("invalid commit timestamp for {rev}: {text:?}"))
 }

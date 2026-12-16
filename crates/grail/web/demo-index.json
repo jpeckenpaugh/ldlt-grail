@@ -1,0 +1,225 @@
+{
+  "repositories": [
+    {
+      "empty": false,
+      "head_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+      "horizon": "2026-12-16T21:41:29Z",
+      "horizon_ts": 1797457289,
+      "measurements": [],
+      "name": "ldlt-grail",
+      "path": "/Users/jarad/git/ldlt-grail",
+      "ref": "HEAD",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T21:41:29Z",
+              "period_end_ts": 1797457289,
+              "period_start": "2026-12-16T21:27:53Z",
+              "period_start_ts": 1797456473,
+              "revision_id": 1,
+              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "short": "a4215113",
+              "state": "2026-12-16T21:27:53Z",
+              "state_ts": 1797456473
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-16T21:27:53Z",
+              "ended_ts": 1797456473,
+              "first_revision": 1,
+              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 1,
+              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "started": "2026-12-16T21:27:53Z",
+              "started_ts": 1797456473
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T21:41:29Z",
+              "period_end_ts": 1797457289,
+              "period_start": "2026-12-16T21:27:53Z",
+              "period_start_ts": 1797456473,
+              "revision_id": 1,
+              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "short": "a4215113",
+              "state": "2026-12-16T21:27:53Z",
+              "state_ts": 1797456473
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-16T21:27:53Z",
+              "ended_ts": 1797456473,
+              "first_revision": 1,
+              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 1,
+              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "started": "2026-12-16T21:27:53Z",
+              "started_ts": 1797456473
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T21:41:29Z",
+              "period_end_ts": 1797457289,
+              "period_start": "2026-12-16T21:27:53Z",
+              "period_start_ts": 1797456473,
+              "revision_id": 1,
+              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "short": "a4215113",
+              "state": "2026-12-16T21:27:53Z",
+              "state_ts": 1797456473
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-16T21:27:53Z",
+              "ended_ts": 1797456473,
+              "first_revision": 1,
+              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 1,
+              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "started": "2026-12-16T21:27:53Z",
+              "started_ts": 1797456473
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T21:41:29Z",
+              "period_end_ts": 1797457289,
+              "period_start": "2026-12-16T21:27:53Z",
+              "period_start_ts": 1797456473,
+              "revision_id": 1,
+              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "short": "a4215113",
+              "state": "2026-12-16T21:27:53Z",
+              "state_ts": 1797456473
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-16T21:27:53Z",
+              "ended_ts": 1797456473,
+              "first_revision": 1,
+              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 1,
+              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "started": "2026-12-16T21:27:53Z",
+              "started_ts": 1797456473
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T21:41:29Z",
+              "period_end_ts": 1797457289,
+              "period_start": "2026-12-16T21:27:53Z",
+              "period_start_ts": 1797456473,
+              "revision_id": 1,
+              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "short": "a4215113",
+              "state": "2026-12-16T21:27:53Z",
+              "state_ts": 1797456473
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-16T21:27:53Z",
+              "ended_ts": 1797456473,
+              "first_revision": 1,
+              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 1,
+              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "started": "2026-12-16T21:27:53Z",
+              "started_ts": 1797456473
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T21:41:29Z",
+              "period_end_ts": 1797457289,
+              "period_start": "2026-12-16T21:27:53Z",
+              "period_start_ts": 1797456473,
+              "revision_id": 1,
+              "sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "short": "a4215113",
+              "state": "2026-12-16T21:27:53Z",
+              "state_ts": 1797456473
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-16T21:27:53Z",
+              "ended_ts": 1797456473,
+              "first_revision": 1,
+              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "last_revision": 1,
+              "last_sha": "a4215113b912f790697e465253a2690584ffb9c8",
+              "started": "2026-12-16T21:27:53Z",
+              "started_ts": 1797456473
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-16T21:27:53Z",
+          "author_ts": 1797456473,
+          "committer": "2026-12-16T21:27:53Z",
+          "committer_ts": 1797456473,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "a4215113b912f790697e465253a2690584ffb9c8"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-grail",
+      "traversal": "git log HEAD (full ancestry)"
+    }
+  ],
+  "schema": "grail-index-v1"
+}

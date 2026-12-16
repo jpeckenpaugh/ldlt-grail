@@ -4,7 +4,9 @@
 #![forbid(unsafe_code)]
 
 pub mod git;
+pub mod hash;
 pub mod json;
+pub mod manifest;
 pub mod store;
 pub mod time;
 pub mod viewer;

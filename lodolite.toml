@@ -1,0 +1,85 @@
+# Lodolite v0.2.x reference cohort manifest.
+#
+# Build with an explicit UTC observation horizon:
+#   grail build --manifest lodolite.toml --horizon 2026-12-08T07:30:00Z
+# Then replay the frozen selection offline:
+#   grail build --locked lodolite.lock.json
+
+schema = "grail-manifest-v1"
+name = "lodolite-v0.2"
+cohort = "lodolite-v0.2"
+owner = "jpeckenpaugh"
+host = "github.com"
+release_line = "0.2"
+revision_policy = "highest-stable-release"
+
+[measurement]
+extractor = "gfy"
+extractor_version = "0.4.0"
+rules_hash = "lodolite-v0.2"
+graph_format = "gfy-graph-v1"
+
+[[repos]]
+name = "ldlt-arm"
+repository = "jpeckenpaugh/ldlt-arm"
+url = "https://github.com/jpeckenpaugh/ldlt-arm"
+
+[[repos]]
+name = "ldlt-brix"
+repository = "jpeckenpaugh/ldlt-brix"
+url = "https://github.com/jpeckenpaugh/ldlt-brix"
+
+[[repos]]
+name = "ldlt-fiveseven"
+repository = "jpeckenpaugh/ldlt-fiveseven"
+url = "https://github.com/jpeckenpaugh/ldlt-fiveseven"
+
+[[repos]]
+name = "ldlt-games"
+repository = "jpeckenpaugh/ldlt-games"
+url = "https://github.com/jpeckenpaugh/ldlt-games"
+
+[[repos]]
+name = "ldlt-gfy"
+repository = "jpeckenpaugh/ldlt-gfy"
+url = "https://github.com/jpeckenpaugh/ldlt-gfy"
+
+[[repos]]
+name = "ldlt-gkern"
+repository = "jpeckenpaugh/ldlt-gkern"
+url = "https://github.com/jpeckenpaugh/ldlt-gkern"
+
+[[repos]]
+name = "ldlt-gpu"
+repository = "jpeckenpaugh/ldlt-gpu"
+url = "https://github.com/jpeckenpaugh/ldlt-gpu"
+
+[[repos]]
+name = "ldlt-kiln"
+repository = "jpeckenpaugh/ldlt-kiln"
+url = "https://github.com/jpeckenpaugh/ldlt-kiln"
+
+[[repos]]
+name = "ldlt-limpia-rs"
+repository = "jpeckenpaugh/ldlt-limpia-rs"
+url = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+
+[[repos]]
+name = "ldlt-npu"
+repository = "jpeckenpaugh/ldlt-npu"
+url = "https://github.com/jpeckenpaugh/ldlt-npu"
+
+[[repos]]
+name = "ldlt-numrust"
+repository = "jpeckenpaugh/ldlt-numrust"
+url = "https://github.com/jpeckenpaugh/ldlt-numrust"
+
+[[repos]]
+name = "ldlt-pacn"
+repository = "jpeckenpaugh/ldlt-pacn"
+url = "https://github.com/jpeckenpaugh/ldlt-pacn"
+
+[[repos]]
+name = "ldlt-sql"
+repository = "jpeckenpaugh/ldlt-sql"
+url = "https://github.com/jpeckenpaugh/ldlt-sql"

@@ -23,7 +23,9 @@ Usage:
 Resolutions: 1h, 1d, 2d, 7d, 30d, 90d (default: 7d)
 Query modes: settled, exact (default: settled)
 
-Local builds write PATH/.grail/index.json. `timeline` and `state` read the
+Local builds write PATH/.grail/index.json. Manifest builds write a frozen
+lock manifest next to the cohort manifest (NAME.toml -> NAME.lock.json) and
+--locked replays the recorded selection. `timeline` and `state` read the
 nearest .grail/index.json from the current directory upward.
 ";
 
@@ -221,16 +223,69 @@ fn run(command: Command) -> Result<(), String> {
     }
 }
 
-fn run_build(args: BuildArgs) -> Result<(), String> {
-    if let Some(lock) = args.locked {
-        return Err(format!(
-            "manifest builds are not implemented for --locked {lock}; pass a local repository path"
-        ));
+fn save_combined_index(repositories: &[RepositoryIndex]) -> Result<(), String> {
+    if repositories.is_empty() {
+        return Ok(());
     }
-    if let Some(manifest) = args.manifest {
-        return Err(format!(
-            "manifest builds are not implemented for --manifest {manifest}; pass a local repository path"
-        ));
+    let cwd = env::current_dir().map_err(|e| format!("failed to get current directory: {e}"))?;
+    let cwd = cwd.canonicalize().unwrap_or(cwd);
+    let mut index = Index::empty();
+    index.repositories = repositories.to_vec();
+    let path = store::index_path_for(&cwd);
+    index.save(&path)
+}
+
+fn run_build(args: BuildArgs) -> Result<(), String> {
+    if args.locked.is_some() && (args.manifest.is_some() || args.path.is_some()) {
+        return Err(
+            "--locked cannot be combined with --manifest or a local repository path".to_string(),
+        );
+    }
+    if args.manifest.is_some() && args.path.is_some() {
+        return Err("--manifest cannot be combined with a local repository path".to_string());
+    }
+    if let Some(lock_path) = args.locked {
+        if args.horizon.is_some() {
+            return Err(
+                "--horizon cannot override the frozen horizon in --locked replay".to_string(),
+            );
+        }
+        let path = Path::new(&lock_path);
+        let outcome = grail::manifest::replay_locked(path)?;
+        for warning in &outcome.warnings {
+            eprintln!("warning: {warning}");
+        }
+        save_combined_index(&outcome.repositories)?;
+        println!(
+            "replayed locked cohort {}: {}/{} repositories available, horizon {} -> {}",
+            lock_path,
+            outcome.repositories.len(),
+            outcome.lock.repositories.len(),
+            epoch_to_iso(outcome.lock.horizon_ts),
+            path.display()
+        );
+        return Ok(());
+    }
+    if let Some(manifest_path) = args.manifest {
+        let horizon_override = match args.horizon.as_deref() {
+            Some(value) => Some(parse_time(value)?),
+            None => None,
+        };
+        let path = Path::new(&manifest_path);
+        let outcome = grail::manifest::build_from_manifest(path, horizon_override)?;
+        for warning in &outcome.warnings {
+            eprintln!("warning: {warning}");
+        }
+        save_combined_index(&outcome.repositories)?;
+        println!(
+            "built cohort manifest {}: {}/{} repositories available, horizon {} -> lock {}",
+            manifest_path,
+            outcome.repositories.len(),
+            outcome.lock.repositories.len(),
+            epoch_to_iso(outcome.lock.horizon_ts),
+            outcome.lock_path.display()
+        );
+        return Ok(());
     }
     let target = args.path.unwrap_or_else(|| ".".to_string());
     let horizon_ts = store::parse_horizon(args.horizon.as_deref(), grail::time::now_ts())?;
