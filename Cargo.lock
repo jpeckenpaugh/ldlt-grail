@@ -89,7 +89,7 @@ dependencies = [
 
 [[package]]
 name = "grail"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "gfy-core",
  "gfy-parse",
@@ -98,7 +98,7 @@ dependencies = [
 
 [[package]]
 name = "grail-core"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "hashbrown"
