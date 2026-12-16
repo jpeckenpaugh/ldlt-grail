@@ -2,24 +2,24 @@
   "repositories": [
     {
       "empty": false,
-      "head_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-      "horizon": "2026-12-16T21:59:33Z",
-      "horizon_ts": 1797458373,
+      "head_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
       "measurements": [
         {
-          "artifact_digest": "f70c0701bd8147d56a30f7f6349be1cb220c0475781a5e15691f9aea11cd05ef",
+          "artifact_digest": "b508ec15f6e5b0964b61409a5d6afa0b7849590ab3c8c8c1dae3595af591d30d",
           "cache_key": {
-            "commit_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-            "extractor_version": "gfy-0.2.1",
+            "commit_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+            "extractor_version": "0.4.0",
             "graph_format": "gfy-graph-v1",
-            "repo": "ldlt-grail",
-            "repo_identity": "ldlt-grail",
-            "repository": "ldlt-grail",
-            "rules_hash": "default",
-            "sha": "26493a20ffe68d1493a5292478ac83305a647d2d"
+            "repo": "ldlt-arm",
+            "repo_identity": "ldlt-arm",
+            "repository": "ldlt-arm",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "3d99d79f579bed4062f66adb73312926adbe0a14"
           },
-          "measured_at": "2026-12-16T21:59:33Z",
-          "measured_at_ts": 1797458373,
+          "measured_at": "2026-12-16T22:14:10Z",
+          "measured_at_ts": 1797459250,
           "origin": null,
           "publisher": null,
           "reason": null,
@@ -28,37 +28,61 @@
           "verified": false
         }
       ],
-      "name": "ldlt-grail",
-      "path": "/Users/jarad/git/ldlt-grail",
-      "ref": "HEAD",
+      "name": "ldlt-arm",
+      "path": "/Users/jarad/git/ldlt-arm",
+      "ref": "3d99d79f579bed4062f66adb73312926adbe0a14",
       "resolutions": [
         {
           "anchors": [
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:59:33Z",
-              "period_end_ts": 1797458373,
-              "period_start": "2026-12-16T21:27:53Z",
-              "period_start_ts": 1797456473,
-              "revision_id": 2,
-              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "short": "26493a20",
-              "state": "2026-12-16T21:41:35Z",
-              "state_ts": 1797457295
+              "period_end": "2026-12-14T12:18:00Z",
+              "period_end_ts": 1797250680,
+              "period_start": "2026-12-14T09:07:57Z",
+              "period_start_ts": 1797239277,
+              "revision_id": 21,
+              "sha": "3cef5f7a2f98a099862bf3029bf5c6edfb88aa36",
+              "short": "3cef5f7a",
+              "state": "2026-12-14T10:52:01Z",
+              "state_ts": 1797245521
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T12:18:00Z",
+              "period_start_ts": 1797250680,
+              "revision_id": 23,
+              "sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "short": "3d99d79f",
+              "state": "2026-12-14T12:18:00Z",
+              "state_ts": 1797250680
             }
           ],
           "bursts": [
             {
-              "commit_count": 2,
-              "ended": "2026-12-16T21:41:35Z",
-              "ended_ts": 1797457295,
+              "commit_count": 21,
+              "ended": "2026-12-14T10:52:01Z",
+              "ended_ts": 1797245521,
               "first_revision": 1,
-              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 2,
-              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "started": "2026-12-16T21:27:53Z",
-              "started_ts": 1797456473
+              "first_sha": "23cf1802a0576c88e298b78da28aba9fe6a4042f",
+              "last_revision": 21,
+              "last_sha": "3cef5f7a2f98a099862bf3029bf5c6edfb88aa36",
+              "started": "2026-12-14T09:07:57Z",
+              "started_ts": 1797239277
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-14T12:18:00Z",
+              "ended_ts": 1797250680,
+              "first_revision": 22,
+              "first_sha": "72eed258ef3a65652c7a243ed02ef70cf04a3e9a",
+              "last_revision": 23,
+              "last_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "started": "2026-12-14T12:07:35Z",
+              "started_ts": 1797250055
             }
           ],
           "resolution": "1h",
@@ -69,28 +93,28 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:59:33Z",
-              "period_end_ts": 1797458373,
-              "period_start": "2026-12-16T21:27:53Z",
-              "period_start_ts": 1797456473,
-              "revision_id": 2,
-              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "short": "26493a20",
-              "state": "2026-12-16T21:41:35Z",
-              "state_ts": 1797457295
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:07:57Z",
+              "period_start_ts": 1797239277,
+              "revision_id": 23,
+              "sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "short": "3d99d79f",
+              "state": "2026-12-14T12:18:00Z",
+              "state_ts": 1797250680
             }
           ],
           "bursts": [
             {
-              "commit_count": 2,
-              "ended": "2026-12-16T21:41:35Z",
-              "ended_ts": 1797457295,
+              "commit_count": 23,
+              "ended": "2026-12-14T12:18:00Z",
+              "ended_ts": 1797250680,
               "first_revision": 1,
-              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 2,
-              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "started": "2026-12-16T21:27:53Z",
-              "started_ts": 1797456473
+              "first_sha": "23cf1802a0576c88e298b78da28aba9fe6a4042f",
+              "last_revision": 23,
+              "last_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "started": "2026-12-14T09:07:57Z",
+              "started_ts": 1797239277
             }
           ],
           "resolution": "1d",
@@ -101,28 +125,28 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:59:33Z",
-              "period_end_ts": 1797458373,
-              "period_start": "2026-12-16T21:27:53Z",
-              "period_start_ts": 1797456473,
-              "revision_id": 2,
-              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "short": "26493a20",
-              "state": "2026-12-16T21:41:35Z",
-              "state_ts": 1797457295
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:07:57Z",
+              "period_start_ts": 1797239277,
+              "revision_id": 23,
+              "sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "short": "3d99d79f",
+              "state": "2026-12-14T12:18:00Z",
+              "state_ts": 1797250680
             }
           ],
           "bursts": [
             {
-              "commit_count": 2,
-              "ended": "2026-12-16T21:41:35Z",
-              "ended_ts": 1797457295,
+              "commit_count": 23,
+              "ended": "2026-12-14T12:18:00Z",
+              "ended_ts": 1797250680,
               "first_revision": 1,
-              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 2,
-              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "started": "2026-12-16T21:27:53Z",
-              "started_ts": 1797456473
+              "first_sha": "23cf1802a0576c88e298b78da28aba9fe6a4042f",
+              "last_revision": 23,
+              "last_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "started": "2026-12-14T09:07:57Z",
+              "started_ts": 1797239277
             }
           ],
           "resolution": "2d",
@@ -133,28 +157,28 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:59:33Z",
-              "period_end_ts": 1797458373,
-              "period_start": "2026-12-16T21:27:53Z",
-              "period_start_ts": 1797456473,
-              "revision_id": 2,
-              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "short": "26493a20",
-              "state": "2026-12-16T21:41:35Z",
-              "state_ts": 1797457295
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:07:57Z",
+              "period_start_ts": 1797239277,
+              "revision_id": 23,
+              "sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "short": "3d99d79f",
+              "state": "2026-12-14T12:18:00Z",
+              "state_ts": 1797250680
             }
           ],
           "bursts": [
             {
-              "commit_count": 2,
-              "ended": "2026-12-16T21:41:35Z",
-              "ended_ts": 1797457295,
+              "commit_count": 23,
+              "ended": "2026-12-14T12:18:00Z",
+              "ended_ts": 1797250680,
               "first_revision": 1,
-              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 2,
-              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "started": "2026-12-16T21:27:53Z",
-              "started_ts": 1797456473
+              "first_sha": "23cf1802a0576c88e298b78da28aba9fe6a4042f",
+              "last_revision": 23,
+              "last_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "started": "2026-12-14T09:07:57Z",
+              "started_ts": 1797239277
             }
           ],
           "resolution": "7d",
@@ -165,28 +189,28 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:59:33Z",
-              "period_end_ts": 1797458373,
-              "period_start": "2026-12-16T21:27:53Z",
-              "period_start_ts": 1797456473,
-              "revision_id": 2,
-              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "short": "26493a20",
-              "state": "2026-12-16T21:41:35Z",
-              "state_ts": 1797457295
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:07:57Z",
+              "period_start_ts": 1797239277,
+              "revision_id": 23,
+              "sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "short": "3d99d79f",
+              "state": "2026-12-14T12:18:00Z",
+              "state_ts": 1797250680
             }
           ],
           "bursts": [
             {
-              "commit_count": 2,
-              "ended": "2026-12-16T21:41:35Z",
-              "ended_ts": 1797457295,
+              "commit_count": 23,
+              "ended": "2026-12-14T12:18:00Z",
+              "ended_ts": 1797250680,
               "first_revision": 1,
-              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 2,
-              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "started": "2026-12-16T21:27:53Z",
-              "started_ts": 1797456473
+              "first_sha": "23cf1802a0576c88e298b78da28aba9fe6a4042f",
+              "last_revision": 23,
+              "last_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "started": "2026-12-14T09:07:57Z",
+              "started_ts": 1797239277
             }
           ],
           "resolution": "30d",
@@ -197,28 +221,28 @@
             {
               "burst_index": 0,
               "is_genesis": true,
-              "period_end": "2026-12-16T21:59:33Z",
-              "period_end_ts": 1797458373,
-              "period_start": "2026-12-16T21:27:53Z",
-              "period_start_ts": 1797456473,
-              "revision_id": 2,
-              "sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "short": "26493a20",
-              "state": "2026-12-16T21:41:35Z",
-              "state_ts": 1797457295
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:07:57Z",
+              "period_start_ts": 1797239277,
+              "revision_id": 23,
+              "sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "short": "3d99d79f",
+              "state": "2026-12-14T12:18:00Z",
+              "state_ts": 1797250680
             }
           ],
           "bursts": [
             {
-              "commit_count": 2,
-              "ended": "2026-12-16T21:41:35Z",
-              "ended_ts": 1797457295,
+              "commit_count": 23,
+              "ended": "2026-12-14T12:18:00Z",
+              "ended_ts": 1797250680,
               "first_revision": 1,
-              "first_sha": "a4215113b912f790697e465253a2690584ffb9c8",
-              "last_revision": 2,
-              "last_sha": "26493a20ffe68d1493a5292478ac83305a647d2d",
-              "started": "2026-12-16T21:27:53Z",
-              "started_ts": 1797456473
+              "first_sha": "23cf1802a0576c88e298b78da28aba9fe6a4042f",
+              "last_revision": 23,
+              "last_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+              "started": "2026-12-14T09:07:57Z",
+              "started_ts": 1797239277
             }
           ],
           "resolution": "90d",
@@ -227,35 +251,5330 @@
       ],
       "revisions": [
         {
-          "author": "2026-12-16T21:27:53Z",
-          "author_ts": 1797456473,
-          "committer": "2026-12-16T21:27:53Z",
-          "committer_ts": 1797456473,
+          "author": "2026-12-14T09:07:57Z",
+          "author_ts": 1797239277,
+          "committer": "2026-12-14T09:07:57Z",
+          "committer_ts": 1797239277,
           "id": 1,
           "parent_ids": [],
           "parents": [],
           "revision_id": 1,
-          "sha": "a4215113b912f790697e465253a2690584ffb9c8"
+          "sha": "23cf1802a0576c88e298b78da28aba9fe6a4042f"
         },
         {
-          "author": "2026-12-16T21:41:35Z",
-          "author_ts": 1797457295,
-          "committer": "2026-12-16T21:41:35Z",
-          "committer_ts": 1797457295,
+          "author": "2026-12-14T09:12:46Z",
+          "author_ts": 1797239566,
+          "committer": "2026-12-14T09:12:46Z",
+          "committer_ts": 1797239566,
           "id": 2,
           "parent_ids": [
             1
           ],
           "parents": [
-            "a4215113b912f790697e465253a2690584ffb9c8"
+            "23cf1802a0576c88e298b78da28aba9fe6a4042f"
           ],
           "revision_id": 2,
-          "sha": "26493a20ffe68d1493a5292478ac83305a647d2d"
+          "sha": "57d1e5e5aaccbe39a36811b931151fe7dbde4655"
+        },
+        {
+          "author": "2026-12-14T09:23:43Z",
+          "author_ts": 1797240223,
+          "committer": "2026-12-14T09:23:43Z",
+          "committer_ts": 1797240223,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "57d1e5e5aaccbe39a36811b931151fe7dbde4655"
+          ],
+          "revision_id": 3,
+          "sha": "c5b3d5dd0f3ab662153dfb10284e1c7873a4a59d"
+        },
+        {
+          "author": "2026-12-14T10:16:45Z",
+          "author_ts": 1797243405,
+          "committer": "2026-12-14T10:16:45Z",
+          "committer_ts": 1797243405,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "c5b3d5dd0f3ab662153dfb10284e1c7873a4a59d"
+          ],
+          "revision_id": 4,
+          "sha": "d8533718a8e87dc173e1173a92f3293e46650a49"
+        },
+        {
+          "author": "2026-12-14T10:31:54Z",
+          "author_ts": 1797244314,
+          "committer": "2026-12-14T10:32:13Z",
+          "committer_ts": 1797244333,
+          "id": 5,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "c5b3d5dd0f3ab662153dfb10284e1c7873a4a59d"
+          ],
+          "revision_id": 5,
+          "sha": "055954a566ebbe852e54c57c44aed8602fca992c"
+        },
+        {
+          "author": "2026-12-14T10:32:49Z",
+          "author_ts": 1797244369,
+          "committer": "2026-12-14T10:32:49Z",
+          "committer_ts": 1797244369,
+          "id": 6,
+          "parent_ids": [
+            5,
+            4
+          ],
+          "parents": [
+            "055954a566ebbe852e54c57c44aed8602fca992c",
+            "d8533718a8e87dc173e1173a92f3293e46650a49"
+          ],
+          "revision_id": 6,
+          "sha": "be7ae93d36340132bf73522acfacb43219bdc781"
+        },
+        {
+          "author": "2026-12-14T10:36:17Z",
+          "author_ts": 1797244577,
+          "committer": "2026-12-14T10:36:17Z",
+          "committer_ts": 1797244577,
+          "id": 7,
+          "parent_ids": [
+            5
+          ],
+          "parents": [
+            "055954a566ebbe852e54c57c44aed8602fca992c"
+          ],
+          "revision_id": 7,
+          "sha": "c2fd4b913029cb7ab3ae513ebf374acd43155862"
+        },
+        {
+          "author": "2026-12-14T10:36:31Z",
+          "author_ts": 1797244591,
+          "committer": "2026-12-14T10:36:31Z",
+          "committer_ts": 1797244591,
+          "id": 8,
+          "parent_ids": [
+            6,
+            7
+          ],
+          "parents": [
+            "be7ae93d36340132bf73522acfacb43219bdc781",
+            "c2fd4b913029cb7ab3ae513ebf374acd43155862"
+          ],
+          "revision_id": 8,
+          "sha": "dc0c410fdbf1724e7037e2df31a99e83f8e060d7"
+        },
+        {
+          "author": "2026-12-14T10:38:08Z",
+          "author_ts": 1797244688,
+          "committer": "2026-12-14T10:38:08Z",
+          "committer_ts": 1797244688,
+          "id": 9,
+          "parent_ids": [
+            4
+          ],
+          "parents": [
+            "d8533718a8e87dc173e1173a92f3293e46650a49"
+          ],
+          "revision_id": 9,
+          "sha": "14f50ac3457bc67588c66adbb22ba05065135a66"
+        },
+        {
+          "author": "2026-12-14T10:38:22Z",
+          "author_ts": 1797244702,
+          "committer": "2026-12-14T10:38:22Z",
+          "committer_ts": 1797244702,
+          "id": 10,
+          "parent_ids": [
+            8,
+            9
+          ],
+          "parents": [
+            "dc0c410fdbf1724e7037e2df31a99e83f8e060d7",
+            "14f50ac3457bc67588c66adbb22ba05065135a66"
+          ],
+          "revision_id": 10,
+          "sha": "d9e24fb87b375581c4a02c326390d4cb5115bfb8"
+        },
+        {
+          "author": "2026-12-14T10:38:26Z",
+          "author_ts": 1797244706,
+          "committer": "2026-12-14T10:38:26Z",
+          "committer_ts": 1797244706,
+          "id": 11,
+          "parent_ids": [
+            7
+          ],
+          "parents": [
+            "c2fd4b913029cb7ab3ae513ebf374acd43155862"
+          ],
+          "revision_id": 11,
+          "sha": "ad07bcd65aab8f39cae1952a48d2c976e2668f54"
+        },
+        {
+          "author": "2026-12-14T10:39:00Z",
+          "author_ts": 1797244740,
+          "committer": "2026-12-14T10:39:00Z",
+          "committer_ts": 1797244740,
+          "id": 12,
+          "parent_ids": [
+            10,
+            11
+          ],
+          "parents": [
+            "d9e24fb87b375581c4a02c326390d4cb5115bfb8",
+            "ad07bcd65aab8f39cae1952a48d2c976e2668f54"
+          ],
+          "revision_id": 12,
+          "sha": "cb1ad13d355e98ea181a8ca1bbfbe56965c6a838"
+        },
+        {
+          "author": "2026-12-14T10:39:10Z",
+          "author_ts": 1797244750,
+          "committer": "2026-12-14T10:39:10Z",
+          "committer_ts": 1797244750,
+          "id": 13,
+          "parent_ids": [
+            11
+          ],
+          "parents": [
+            "ad07bcd65aab8f39cae1952a48d2c976e2668f54"
+          ],
+          "revision_id": 13,
+          "sha": "3d3300179fe0530708d85604b482b7bfc9ff986c"
+        },
+        {
+          "author": "2026-12-14T10:39:22Z",
+          "author_ts": 1797244762,
+          "committer": "2026-12-14T10:39:22Z",
+          "committer_ts": 1797244762,
+          "id": 14,
+          "parent_ids": [
+            12,
+            13
+          ],
+          "parents": [
+            "cb1ad13d355e98ea181a8ca1bbfbe56965c6a838",
+            "3d3300179fe0530708d85604b482b7bfc9ff986c"
+          ],
+          "revision_id": 14,
+          "sha": "ad39ed6766961f482abf798ea0dbea2f9ac54c4c"
+        },
+        {
+          "author": "2026-12-14T10:40:17Z",
+          "author_ts": 1797244817,
+          "committer": "2026-12-14T10:40:17Z",
+          "committer_ts": 1797244817,
+          "id": 15,
+          "parent_ids": [
+            9
+          ],
+          "parents": [
+            "14f50ac3457bc67588c66adbb22ba05065135a66"
+          ],
+          "revision_id": 15,
+          "sha": "475acd5475134cb7048dafbeebbc2f99bef2b522"
+        },
+        {
+          "author": "2026-12-14T10:40:43Z",
+          "author_ts": 1797244843,
+          "committer": "2026-12-14T10:40:43Z",
+          "committer_ts": 1797244843,
+          "id": 16,
+          "parent_ids": [
+            14,
+            15
+          ],
+          "parents": [
+            "ad39ed6766961f482abf798ea0dbea2f9ac54c4c",
+            "475acd5475134cb7048dafbeebbc2f99bef2b522"
+          ],
+          "revision_id": 16,
+          "sha": "31b83a11fb8fbf5e8898e4f8e4240a73204f4c94"
+        },
+        {
+          "author": "2026-12-14T10:41:28Z",
+          "author_ts": 1797244888,
+          "committer": "2026-12-14T10:41:28Z",
+          "committer_ts": 1797244888,
+          "id": 17,
+          "parent_ids": [
+            15
+          ],
+          "parents": [
+            "475acd5475134cb7048dafbeebbc2f99bef2b522"
+          ],
+          "revision_id": 17,
+          "sha": "fc2b4f2a691ef36ad1d55a66886127ab2bd7c9e2"
+        },
+        {
+          "author": "2026-12-14T10:41:58Z",
+          "author_ts": 1797244918,
+          "committer": "2026-12-14T10:41:58Z",
+          "committer_ts": 1797244918,
+          "id": 18,
+          "parent_ids": [
+            16,
+            17
+          ],
+          "parents": [
+            "31b83a11fb8fbf5e8898e4f8e4240a73204f4c94",
+            "fc2b4f2a691ef36ad1d55a66886127ab2bd7c9e2"
+          ],
+          "revision_id": 18,
+          "sha": "589d38aeb14a92b10e6bde81838c09d9a259d66d"
+        },
+        {
+          "author": "2026-12-14T10:48:08Z",
+          "author_ts": 1797245288,
+          "committer": "2026-12-14T10:48:08Z",
+          "committer_ts": 1797245288,
+          "id": 19,
+          "parent_ids": [
+            17
+          ],
+          "parents": [
+            "fc2b4f2a691ef36ad1d55a66886127ab2bd7c9e2"
+          ],
+          "revision_id": 19,
+          "sha": "d006c95805fc51eb421c83802776668fc0120ed6"
+        },
+        {
+          "author": "2026-12-14T10:48:28Z",
+          "author_ts": 1797245308,
+          "committer": "2026-12-14T10:48:28Z",
+          "committer_ts": 1797245308,
+          "id": 20,
+          "parent_ids": [
+            18,
+            19
+          ],
+          "parents": [
+            "589d38aeb14a92b10e6bde81838c09d9a259d66d",
+            "d006c95805fc51eb421c83802776668fc0120ed6"
+          ],
+          "revision_id": 20,
+          "sha": "0849389637c43ce1d0190f28ad8183374cf238e1"
+        },
+        {
+          "author": "2026-12-14T10:52:01Z",
+          "author_ts": 1797245521,
+          "committer": "2026-12-14T10:52:01Z",
+          "committer_ts": 1797245521,
+          "id": 21,
+          "parent_ids": [
+            20
+          ],
+          "parents": [
+            "0849389637c43ce1d0190f28ad8183374cf238e1"
+          ],
+          "revision_id": 21,
+          "sha": "3cef5f7a2f98a099862bf3029bf5c6edfb88aa36"
+        },
+        {
+          "author": "2026-12-14T12:07:35Z",
+          "author_ts": 1797250055,
+          "committer": "2026-12-14T12:07:35Z",
+          "committer_ts": 1797250055,
+          "id": 22,
+          "parent_ids": [
+            21
+          ],
+          "parents": [
+            "3cef5f7a2f98a099862bf3029bf5c6edfb88aa36"
+          ],
+          "revision_id": 22,
+          "sha": "72eed258ef3a65652c7a243ed02ef70cf04a3e9a"
+        },
+        {
+          "author": "2026-12-14T12:18:00Z",
+          "author_ts": 1797250680,
+          "committer": "2026-12-14T12:18:00Z",
+          "committer_ts": 1797250680,
+          "id": 23,
+          "parent_ids": [
+            22
+          ],
+          "parents": [
+            "72eed258ef3a65652c7a243ed02ef70cf04a3e9a"
+          ],
+          "revision_id": 23,
+          "sha": "3d99d79f579bed4062f66adb73312926adbe0a14"
         }
       ],
       "shallow": false,
-      "slug": "ldlt-grail",
-      "traversal": "git log HEAD (full ancestry)"
+      "slug": "ldlt-arm",
+      "traversal": "git log 3d99d79f579bed4062f66adb73312926adbe0a14 (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "d80825c9d358f8c2e11be06bba802d4f00e44e0f6f3f8b6a508e62ec364e1009",
+          "cache_key": {
+            "commit_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-brix",
+            "repo_identity": "ldlt-brix",
+            "repository": "ldlt-brix",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517"
+          },
+          "measured_at": "2026-12-16T22:14:12Z",
+          "measured_at_ts": 1797459252,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-brix",
+      "path": "/Users/jarad/git/ldlt-brix",
+      "ref": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-14T09:34:26Z",
+              "period_end_ts": 1797240866,
+              "period_start": "2026-12-13T19:12:09Z",
+              "period_start_ts": 1797189129,
+              "revision_id": 23,
+              "sha": "f740e4850c352b1238498d464d4e7cc0b22e4e8a",
+              "short": "f740e485",
+              "state": "2026-12-13T20:47:04Z",
+              "state_ts": 1797194824
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-14T10:48:09Z",
+              "period_end_ts": 1797245289,
+              "period_start": "2026-12-14T09:34:26Z",
+              "period_start_ts": 1797240866,
+              "revision_id": 24,
+              "sha": "a3881828ac7511401294586554466cf31559eaf1",
+              "short": "a3881828",
+              "state": "2026-12-14T09:34:26Z",
+              "state_ts": 1797240866
+            },
+            {
+              "burst_index": 2,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T10:48:09Z",
+              "period_start_ts": 1797245289,
+              "revision_id": 25,
+              "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "short": "1844cb62",
+              "state": "2026-12-14T10:48:09Z",
+              "state_ts": 1797245289
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 23,
+              "ended": "2026-12-13T20:47:04Z",
+              "ended_ts": 1797194824,
+              "first_revision": 1,
+              "first_sha": "d19bbc428ea41a97356b54a840a4530ae8c92943",
+              "last_revision": 23,
+              "last_sha": "f740e4850c352b1238498d464d4e7cc0b22e4e8a",
+              "started": "2026-12-13T19:12:09Z",
+              "started_ts": 1797189129
+            },
+            {
+              "commit_count": 1,
+              "ended": "2026-12-14T09:34:26Z",
+              "ended_ts": 1797240866,
+              "first_revision": 24,
+              "first_sha": "a3881828ac7511401294586554466cf31559eaf1",
+              "last_revision": 24,
+              "last_sha": "a3881828ac7511401294586554466cf31559eaf1",
+              "started": "2026-12-14T09:34:26Z",
+              "started_ts": 1797240866
+            },
+            {
+              "commit_count": 1,
+              "ended": "2026-12-14T10:48:09Z",
+              "ended_ts": 1797245289,
+              "first_revision": 25,
+              "first_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "last_revision": 25,
+              "last_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "started": "2026-12-14T10:48:09Z",
+              "started_ts": 1797245289
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:09Z",
+              "period_start_ts": 1797189129,
+              "revision_id": 25,
+              "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "short": "1844cb62",
+              "state": "2026-12-14T10:48:09Z",
+              "state_ts": 1797245289
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 25,
+              "ended": "2026-12-14T10:48:09Z",
+              "ended_ts": 1797245289,
+              "first_revision": 1,
+              "first_sha": "d19bbc428ea41a97356b54a840a4530ae8c92943",
+              "last_revision": 25,
+              "last_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "started": "2026-12-13T19:12:09Z",
+              "started_ts": 1797189129
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:09Z",
+              "period_start_ts": 1797189129,
+              "revision_id": 25,
+              "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "short": "1844cb62",
+              "state": "2026-12-14T10:48:09Z",
+              "state_ts": 1797245289
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 25,
+              "ended": "2026-12-14T10:48:09Z",
+              "ended_ts": 1797245289,
+              "first_revision": 1,
+              "first_sha": "d19bbc428ea41a97356b54a840a4530ae8c92943",
+              "last_revision": 25,
+              "last_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "started": "2026-12-13T19:12:09Z",
+              "started_ts": 1797189129
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:09Z",
+              "period_start_ts": 1797189129,
+              "revision_id": 25,
+              "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "short": "1844cb62",
+              "state": "2026-12-14T10:48:09Z",
+              "state_ts": 1797245289
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 25,
+              "ended": "2026-12-14T10:48:09Z",
+              "ended_ts": 1797245289,
+              "first_revision": 1,
+              "first_sha": "d19bbc428ea41a97356b54a840a4530ae8c92943",
+              "last_revision": 25,
+              "last_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "started": "2026-12-13T19:12:09Z",
+              "started_ts": 1797189129
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:09Z",
+              "period_start_ts": 1797189129,
+              "revision_id": 25,
+              "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "short": "1844cb62",
+              "state": "2026-12-14T10:48:09Z",
+              "state_ts": 1797245289
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 25,
+              "ended": "2026-12-14T10:48:09Z",
+              "ended_ts": 1797245289,
+              "first_revision": 1,
+              "first_sha": "d19bbc428ea41a97356b54a840a4530ae8c92943",
+              "last_revision": 25,
+              "last_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "started": "2026-12-13T19:12:09Z",
+              "started_ts": 1797189129
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:09Z",
+              "period_start_ts": 1797189129,
+              "revision_id": 25,
+              "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "short": "1844cb62",
+              "state": "2026-12-14T10:48:09Z",
+              "state_ts": 1797245289
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 25,
+              "ended": "2026-12-14T10:48:09Z",
+              "ended_ts": 1797245289,
+              "first_revision": 1,
+              "first_sha": "d19bbc428ea41a97356b54a840a4530ae8c92943",
+              "last_revision": 25,
+              "last_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+              "started": "2026-12-13T19:12:09Z",
+              "started_ts": 1797189129
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-13T19:12:09Z",
+          "author_ts": 1797189129,
+          "committer": "2026-12-13T19:12:09Z",
+          "committer_ts": 1797189129,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "d19bbc428ea41a97356b54a840a4530ae8c92943"
+        },
+        {
+          "author": "2026-12-13T19:21:38Z",
+          "author_ts": 1797189698,
+          "committer": "2026-12-13T19:21:38Z",
+          "committer_ts": 1797189698,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "d19bbc428ea41a97356b54a840a4530ae8c92943"
+          ],
+          "revision_id": 2,
+          "sha": "cd7adb20682fddf24c7e0035ea63962f2cd375b1"
+        },
+        {
+          "author": "2026-12-13T19:26:15Z",
+          "author_ts": 1797189975,
+          "committer": "2026-12-13T19:26:15Z",
+          "committer_ts": 1797189975,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "cd7adb20682fddf24c7e0035ea63962f2cd375b1"
+          ],
+          "revision_id": 3,
+          "sha": "6f0019418ee7d0661506b67956fcd9715d08fc60"
+        },
+        {
+          "author": "2026-12-13T19:30:25Z",
+          "author_ts": 1797190225,
+          "committer": "2026-12-13T19:30:25Z",
+          "committer_ts": 1797190225,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "6f0019418ee7d0661506b67956fcd9715d08fc60"
+          ],
+          "revision_id": 4,
+          "sha": "84cc13bde9597a158bc00b687a27ff7467e248e9"
+        },
+        {
+          "author": "2026-12-13T19:33:06Z",
+          "author_ts": 1797190386,
+          "committer": "2026-12-13T19:33:06Z",
+          "committer_ts": 1797190386,
+          "id": 5,
+          "parent_ids": [
+            4
+          ],
+          "parents": [
+            "84cc13bde9597a158bc00b687a27ff7467e248e9"
+          ],
+          "revision_id": 5,
+          "sha": "efbb75d7d46f6fc0f4909de27110870d766a5b35"
+        },
+        {
+          "author": "2026-12-13T19:33:58Z",
+          "author_ts": 1797190438,
+          "committer": "2026-12-13T19:33:58Z",
+          "committer_ts": 1797190438,
+          "id": 6,
+          "parent_ids": [
+            5
+          ],
+          "parents": [
+            "efbb75d7d46f6fc0f4909de27110870d766a5b35"
+          ],
+          "revision_id": 6,
+          "sha": "4a2910cfb1d288a05bc8a48bdf6219271c77063d"
+        },
+        {
+          "author": "2026-12-13T19:35:19Z",
+          "author_ts": 1797190519,
+          "committer": "2026-12-13T19:35:19Z",
+          "committer_ts": 1797190519,
+          "id": 7,
+          "parent_ids": [
+            6
+          ],
+          "parents": [
+            "4a2910cfb1d288a05bc8a48bdf6219271c77063d"
+          ],
+          "revision_id": 7,
+          "sha": "869ea929b2cb0852c51ded4a3225dd3bee48e0f3"
+        },
+        {
+          "author": "2026-12-13T19:38:11Z",
+          "author_ts": 1797190691,
+          "committer": "2026-12-13T19:38:11Z",
+          "committer_ts": 1797190691,
+          "id": 8,
+          "parent_ids": [
+            7
+          ],
+          "parents": [
+            "869ea929b2cb0852c51ded4a3225dd3bee48e0f3"
+          ],
+          "revision_id": 8,
+          "sha": "c13bb02062d033d3ef7aaf78559b18a19439947c"
+        },
+        {
+          "author": "2026-12-13T19:39:07Z",
+          "author_ts": 1797190747,
+          "committer": "2026-12-13T19:39:07Z",
+          "committer_ts": 1797190747,
+          "id": 9,
+          "parent_ids": [
+            8
+          ],
+          "parents": [
+            "c13bb02062d033d3ef7aaf78559b18a19439947c"
+          ],
+          "revision_id": 9,
+          "sha": "b9984a406a214d9b2894e419d7458ef6af2c8c4e"
+        },
+        {
+          "author": "2026-12-13T19:39:59Z",
+          "author_ts": 1797190799,
+          "committer": "2026-12-13T19:39:59Z",
+          "committer_ts": 1797190799,
+          "id": 10,
+          "parent_ids": [
+            9
+          ],
+          "parents": [
+            "b9984a406a214d9b2894e419d7458ef6af2c8c4e"
+          ],
+          "revision_id": 10,
+          "sha": "ef4f0f8462b16cef472f3805a6015c748cd658e0"
+        },
+        {
+          "author": "2026-12-13T19:41:51Z",
+          "author_ts": 1797190911,
+          "committer": "2026-12-13T19:41:51Z",
+          "committer_ts": 1797190911,
+          "id": 11,
+          "parent_ids": [
+            10
+          ],
+          "parents": [
+            "ef4f0f8462b16cef472f3805a6015c748cd658e0"
+          ],
+          "revision_id": 11,
+          "sha": "28acfc93595c26539a90ee739f3fdb6bd23b3535"
+        },
+        {
+          "author": "2026-12-13T19:43:29Z",
+          "author_ts": 1797191009,
+          "committer": "2026-12-13T19:43:29Z",
+          "committer_ts": 1797191009,
+          "id": 12,
+          "parent_ids": [
+            11
+          ],
+          "parents": [
+            "28acfc93595c26539a90ee739f3fdb6bd23b3535"
+          ],
+          "revision_id": 12,
+          "sha": "bceef08f4c85927fc19d8f8ecce4a4e2e72ca2ee"
+        },
+        {
+          "author": "2026-12-13T19:47:02Z",
+          "author_ts": 1797191222,
+          "committer": "2026-12-13T19:47:02Z",
+          "committer_ts": 1797191222,
+          "id": 13,
+          "parent_ids": [
+            12
+          ],
+          "parents": [
+            "bceef08f4c85927fc19d8f8ecce4a4e2e72ca2ee"
+          ],
+          "revision_id": 13,
+          "sha": "fa9119b1aad9f574e3238d6c1d4088f3789b3536"
+        },
+        {
+          "author": "2026-12-13T19:50:10Z",
+          "author_ts": 1797191410,
+          "committer": "2026-12-13T19:50:10Z",
+          "committer_ts": 1797191410,
+          "id": 14,
+          "parent_ids": [
+            13
+          ],
+          "parents": [
+            "fa9119b1aad9f574e3238d6c1d4088f3789b3536"
+          ],
+          "revision_id": 14,
+          "sha": "9cdd1144925687fa9574a0c512bb1af55952b1a1"
+        },
+        {
+          "author": "2026-12-13T19:54:59Z",
+          "author_ts": 1797191699,
+          "committer": "2026-12-13T19:54:59Z",
+          "committer_ts": 1797191699,
+          "id": 15,
+          "parent_ids": [
+            14
+          ],
+          "parents": [
+            "9cdd1144925687fa9574a0c512bb1af55952b1a1"
+          ],
+          "revision_id": 15,
+          "sha": "368023f4178aef8446f1d31e70bb9e1e33512535"
+        },
+        {
+          "author": "2026-12-13T20:01:04Z",
+          "author_ts": 1797192064,
+          "committer": "2026-12-13T20:01:04Z",
+          "committer_ts": 1797192064,
+          "id": 16,
+          "parent_ids": [
+            15
+          ],
+          "parents": [
+            "368023f4178aef8446f1d31e70bb9e1e33512535"
+          ],
+          "revision_id": 16,
+          "sha": "0a791d7c48e7c81686b2f56977fbe28d25b6ecb6"
+        },
+        {
+          "author": "2026-12-13T20:04:08Z",
+          "author_ts": 1797192248,
+          "committer": "2026-12-13T20:04:08Z",
+          "committer_ts": 1797192248,
+          "id": 17,
+          "parent_ids": [
+            16
+          ],
+          "parents": [
+            "0a791d7c48e7c81686b2f56977fbe28d25b6ecb6"
+          ],
+          "revision_id": 17,
+          "sha": "dd72de081d57da103889a111f1c70b01ce7a79d6"
+        },
+        {
+          "author": "2026-12-13T20:10:24Z",
+          "author_ts": 1797192624,
+          "committer": "2026-12-13T20:10:24Z",
+          "committer_ts": 1797192624,
+          "id": 18,
+          "parent_ids": [
+            17
+          ],
+          "parents": [
+            "dd72de081d57da103889a111f1c70b01ce7a79d6"
+          ],
+          "revision_id": 18,
+          "sha": "f36dd19794585067157e5d50ae08c582b1faecd0"
+        },
+        {
+          "author": "2026-12-13T20:11:26Z",
+          "author_ts": 1797192686,
+          "committer": "2026-12-13T20:11:26Z",
+          "committer_ts": 1797192686,
+          "id": 19,
+          "parent_ids": [
+            18
+          ],
+          "parents": [
+            "f36dd19794585067157e5d50ae08c582b1faecd0"
+          ],
+          "revision_id": 19,
+          "sha": "6cc93ef8d0471a5cd5b53ba23772dd6f41b6686f"
+        },
+        {
+          "author": "2026-12-13T20:20:22Z",
+          "author_ts": 1797193222,
+          "committer": "2026-12-13T20:20:22Z",
+          "committer_ts": 1797193222,
+          "id": 20,
+          "parent_ids": [
+            19
+          ],
+          "parents": [
+            "6cc93ef8d0471a5cd5b53ba23772dd6f41b6686f"
+          ],
+          "revision_id": 20,
+          "sha": "83bd026c39362677f3c9b7edf9f41cc7655a20d7"
+        },
+        {
+          "author": "2026-12-13T20:33:45Z",
+          "author_ts": 1797194025,
+          "committer": "2026-12-13T20:33:45Z",
+          "committer_ts": 1797194025,
+          "id": 21,
+          "parent_ids": [
+            20
+          ],
+          "parents": [
+            "83bd026c39362677f3c9b7edf9f41cc7655a20d7"
+          ],
+          "revision_id": 21,
+          "sha": "00603fe89e0fbb94d63565aab8b023e02f80d5f9"
+        },
+        {
+          "author": "2026-12-13T20:39:21Z",
+          "author_ts": 1797194361,
+          "committer": "2026-12-13T20:39:21Z",
+          "committer_ts": 1797194361,
+          "id": 22,
+          "parent_ids": [
+            21
+          ],
+          "parents": [
+            "00603fe89e0fbb94d63565aab8b023e02f80d5f9"
+          ],
+          "revision_id": 22,
+          "sha": "17eb820452866c028076ad7612e5f8c2e7b70e6a"
+        },
+        {
+          "author": "2026-12-13T20:47:04Z",
+          "author_ts": 1797194824,
+          "committer": "2026-12-13T20:47:04Z",
+          "committer_ts": 1797194824,
+          "id": 23,
+          "parent_ids": [
+            22
+          ],
+          "parents": [
+            "17eb820452866c028076ad7612e5f8c2e7b70e6a"
+          ],
+          "revision_id": 23,
+          "sha": "f740e4850c352b1238498d464d4e7cc0b22e4e8a"
+        },
+        {
+          "author": "2026-12-14T09:34:26Z",
+          "author_ts": 1797240866,
+          "committer": "2026-12-14T09:34:26Z",
+          "committer_ts": 1797240866,
+          "id": 24,
+          "parent_ids": [
+            23
+          ],
+          "parents": [
+            "f740e4850c352b1238498d464d4e7cc0b22e4e8a"
+          ],
+          "revision_id": 24,
+          "sha": "a3881828ac7511401294586554466cf31559eaf1"
+        },
+        {
+          "author": "2026-12-14T10:48:09Z",
+          "author_ts": 1797245289,
+          "committer": "2026-12-14T10:48:09Z",
+          "committer_ts": 1797245289,
+          "id": 25,
+          "parent_ids": [
+            24
+          ],
+          "parents": [
+            "a3881828ac7511401294586554466cf31559eaf1"
+          ],
+          "revision_id": 25,
+          "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-brix",
+      "traversal": "git log 1844cb62c75f50ef1ec3bca0c32997bda41c2517 (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "d6c23f3e5457ae08674d770eabb95433f08b607e3172cbf55b733a26b2753729",
+          "cache_key": {
+            "commit_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-fiveseven",
+            "repo_identity": "ldlt-fiveseven",
+            "repository": "ldlt-fiveseven",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a"
+          },
+          "measured_at": "2026-12-16T22:14:13Z",
+          "measured_at_ts": 1797459253,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-fiveseven",
+      "path": "/Users/jarad/git/ldlt-fiveseven",
+      "ref": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T03:43:54Z",
+              "period_end_ts": 1797306234,
+              "period_start": "2026-12-11T23:13:06Z",
+              "period_start_ts": 1797030786,
+              "revision_id": 1,
+              "sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "short": "23a32ae6",
+              "state": "2026-12-11T23:13:06Z",
+              "state_ts": 1797030786
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T03:43:54Z",
+              "period_start_ts": 1797306234,
+              "revision_id": 3,
+              "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "short": "f6aa9bf8",
+              "state": "2026-12-15T03:43:54Z",
+              "state_ts": 1797306234
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-11T23:13:06Z",
+              "ended_ts": 1797030786,
+              "first_revision": 1,
+              "first_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "last_revision": 1,
+              "last_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "started": "2026-12-11T23:13:06Z",
+              "started_ts": 1797030786
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-15T03:43:54Z",
+              "ended_ts": 1797306234,
+              "first_revision": 2,
+              "first_sha": "a7d970c63c2e59ba3cea276130b1ebf528d11460",
+              "last_revision": 3,
+              "last_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "started": "2026-12-15T03:40:24Z",
+              "started_ts": 1797306024
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T03:43:54Z",
+              "period_end_ts": 1797306234,
+              "period_start": "2026-12-11T23:13:06Z",
+              "period_start_ts": 1797030786,
+              "revision_id": 1,
+              "sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "short": "23a32ae6",
+              "state": "2026-12-11T23:13:06Z",
+              "state_ts": 1797030786
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T03:43:54Z",
+              "period_start_ts": 1797306234,
+              "revision_id": 3,
+              "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "short": "f6aa9bf8",
+              "state": "2026-12-15T03:43:54Z",
+              "state_ts": 1797306234
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-11T23:13:06Z",
+              "ended_ts": 1797030786,
+              "first_revision": 1,
+              "first_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "last_revision": 1,
+              "last_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "started": "2026-12-11T23:13:06Z",
+              "started_ts": 1797030786
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-15T03:43:54Z",
+              "ended_ts": 1797306234,
+              "first_revision": 2,
+              "first_sha": "a7d970c63c2e59ba3cea276130b1ebf528d11460",
+              "last_revision": 3,
+              "last_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "started": "2026-12-15T03:40:24Z",
+              "started_ts": 1797306024
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T03:43:54Z",
+              "period_end_ts": 1797306234,
+              "period_start": "2026-12-11T23:13:06Z",
+              "period_start_ts": 1797030786,
+              "revision_id": 1,
+              "sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "short": "23a32ae6",
+              "state": "2026-12-11T23:13:06Z",
+              "state_ts": 1797030786
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T03:43:54Z",
+              "period_start_ts": 1797306234,
+              "revision_id": 3,
+              "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "short": "f6aa9bf8",
+              "state": "2026-12-15T03:43:54Z",
+              "state_ts": 1797306234
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 1,
+              "ended": "2026-12-11T23:13:06Z",
+              "ended_ts": 1797030786,
+              "first_revision": 1,
+              "first_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "last_revision": 1,
+              "last_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "started": "2026-12-11T23:13:06Z",
+              "started_ts": 1797030786
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-15T03:43:54Z",
+              "ended_ts": 1797306234,
+              "first_revision": 2,
+              "first_sha": "a7d970c63c2e59ba3cea276130b1ebf528d11460",
+              "last_revision": 3,
+              "last_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "started": "2026-12-15T03:40:24Z",
+              "started_ts": 1797306024
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-11T23:13:06Z",
+              "period_start_ts": 1797030786,
+              "revision_id": 3,
+              "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "short": "f6aa9bf8",
+              "state": "2026-12-15T03:43:54Z",
+              "state_ts": 1797306234
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-15T03:43:54Z",
+              "ended_ts": 1797306234,
+              "first_revision": 1,
+              "first_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "last_revision": 3,
+              "last_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "started": "2026-12-11T23:13:06Z",
+              "started_ts": 1797030786
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-11T23:13:06Z",
+              "period_start_ts": 1797030786,
+              "revision_id": 3,
+              "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "short": "f6aa9bf8",
+              "state": "2026-12-15T03:43:54Z",
+              "state_ts": 1797306234
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-15T03:43:54Z",
+              "ended_ts": 1797306234,
+              "first_revision": 1,
+              "first_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "last_revision": 3,
+              "last_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "started": "2026-12-11T23:13:06Z",
+              "started_ts": 1797030786
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-11T23:13:06Z",
+              "period_start_ts": 1797030786,
+              "revision_id": 3,
+              "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "short": "f6aa9bf8",
+              "state": "2026-12-15T03:43:54Z",
+              "state_ts": 1797306234
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-15T03:43:54Z",
+              "ended_ts": 1797306234,
+              "first_revision": 1,
+              "first_sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f",
+              "last_revision": 3,
+              "last_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+              "started": "2026-12-11T23:13:06Z",
+              "started_ts": 1797030786
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-11T23:13:06Z",
+          "author_ts": 1797030786,
+          "committer": "2026-12-11T23:13:06Z",
+          "committer_ts": 1797030786,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "23a32ae6630781e08e7183cfbadaf799d8703a7f"
+        },
+        {
+          "author": "2026-12-15T03:40:24Z",
+          "author_ts": 1797306024,
+          "committer": "2026-12-15T03:40:24Z",
+          "committer_ts": 1797306024,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "23a32ae6630781e08e7183cfbadaf799d8703a7f"
+          ],
+          "revision_id": 2,
+          "sha": "a7d970c63c2e59ba3cea276130b1ebf528d11460"
+        },
+        {
+          "author": "2026-12-15T03:43:54Z",
+          "author_ts": 1797306234,
+          "committer": "2026-12-15T03:43:54Z",
+          "committer_ts": 1797306234,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "a7d970c63c2e59ba3cea276130b1ebf528d11460"
+          ],
+          "revision_id": 3,
+          "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-fiveseven",
+      "traversal": "git log f6aa9bf8ca4a658d544dce817f292e1f4ea3067a (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "58e968917f351c939638974dafd729e69a72ba10b17b2905965479971f191372",
+          "cache_key": {
+            "commit_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-games",
+            "repo_identity": "ldlt-games",
+            "repository": "ldlt-games",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "1d137954d863b3cab04f63678c9eb580274617af"
+          },
+          "measured_at": "2026-12-16T22:14:13Z",
+          "measured_at_ts": 1797459253,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-games",
+      "path": "/Users/jarad/git/ldlt-games",
+      "ref": "1d137954d863b3cab04f63678c9eb580274617af",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:10:55Z",
+              "period_start_ts": 1797239455,
+              "revision_id": 3,
+              "sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "short": "1d137954",
+              "state": "2026-12-14T09:23:43Z",
+              "state_ts": 1797240223
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-14T09:23:43Z",
+              "ended_ts": 1797240223,
+              "first_revision": 1,
+              "first_sha": "fd3b392a699eb41ae366c8652c5d3c03172f9871",
+              "last_revision": 3,
+              "last_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "started": "2026-12-14T09:10:55Z",
+              "started_ts": 1797239455
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:10:55Z",
+              "period_start_ts": 1797239455,
+              "revision_id": 3,
+              "sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "short": "1d137954",
+              "state": "2026-12-14T09:23:43Z",
+              "state_ts": 1797240223
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-14T09:23:43Z",
+              "ended_ts": 1797240223,
+              "first_revision": 1,
+              "first_sha": "fd3b392a699eb41ae366c8652c5d3c03172f9871",
+              "last_revision": 3,
+              "last_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "started": "2026-12-14T09:10:55Z",
+              "started_ts": 1797239455
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:10:55Z",
+              "period_start_ts": 1797239455,
+              "revision_id": 3,
+              "sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "short": "1d137954",
+              "state": "2026-12-14T09:23:43Z",
+              "state_ts": 1797240223
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-14T09:23:43Z",
+              "ended_ts": 1797240223,
+              "first_revision": 1,
+              "first_sha": "fd3b392a699eb41ae366c8652c5d3c03172f9871",
+              "last_revision": 3,
+              "last_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "started": "2026-12-14T09:10:55Z",
+              "started_ts": 1797239455
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:10:55Z",
+              "period_start_ts": 1797239455,
+              "revision_id": 3,
+              "sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "short": "1d137954",
+              "state": "2026-12-14T09:23:43Z",
+              "state_ts": 1797240223
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-14T09:23:43Z",
+              "ended_ts": 1797240223,
+              "first_revision": 1,
+              "first_sha": "fd3b392a699eb41ae366c8652c5d3c03172f9871",
+              "last_revision": 3,
+              "last_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "started": "2026-12-14T09:10:55Z",
+              "started_ts": 1797239455
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:10:55Z",
+              "period_start_ts": 1797239455,
+              "revision_id": 3,
+              "sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "short": "1d137954",
+              "state": "2026-12-14T09:23:43Z",
+              "state_ts": 1797240223
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-14T09:23:43Z",
+              "ended_ts": 1797240223,
+              "first_revision": 1,
+              "first_sha": "fd3b392a699eb41ae366c8652c5d3c03172f9871",
+              "last_revision": 3,
+              "last_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "started": "2026-12-14T09:10:55Z",
+              "started_ts": 1797239455
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T09:10:55Z",
+              "period_start_ts": 1797239455,
+              "revision_id": 3,
+              "sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "short": "1d137954",
+              "state": "2026-12-14T09:23:43Z",
+              "state_ts": 1797240223
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-14T09:23:43Z",
+              "ended_ts": 1797240223,
+              "first_revision": 1,
+              "first_sha": "fd3b392a699eb41ae366c8652c5d3c03172f9871",
+              "last_revision": 3,
+              "last_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+              "started": "2026-12-14T09:10:55Z",
+              "started_ts": 1797239455
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-14T09:10:55Z",
+          "author_ts": 1797239455,
+          "committer": "2026-12-14T09:10:55Z",
+          "committer_ts": 1797239455,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "fd3b392a699eb41ae366c8652c5d3c03172f9871"
+        },
+        {
+          "author": "2026-12-14T09:12:46Z",
+          "author_ts": 1797239566,
+          "committer": "2026-12-14T09:12:46Z",
+          "committer_ts": 1797239566,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "fd3b392a699eb41ae366c8652c5d3c03172f9871"
+          ],
+          "revision_id": 2,
+          "sha": "a2c448939b30814b2014c43eab815a623590eb5b"
+        },
+        {
+          "author": "2026-12-14T09:23:43Z",
+          "author_ts": 1797240223,
+          "committer": "2026-12-14T09:23:43Z",
+          "committer_ts": 1797240223,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "a2c448939b30814b2014c43eab815a623590eb5b"
+          ],
+          "revision_id": 3,
+          "sha": "1d137954d863b3cab04f63678c9eb580274617af"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-games",
+      "traversal": "git log 1d137954d863b3cab04f63678c9eb580274617af (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "094d450168f54bbbc3fd83fe82eb2824304092d58941828483da0bbfaa5b8002",
+          "cache_key": {
+            "commit_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-gkern",
+            "repo_identity": "ldlt-gkern",
+            "repository": "ldlt-gkern",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851"
+          },
+          "measured_at": "2026-12-16T22:14:14Z",
+          "measured_at_ts": 1797459254,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-gkern",
+      "path": "/Users/jarad/git/ldlt-gkern",
+      "ref": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T01:15:58Z",
+              "period_end_ts": 1797297358,
+              "period_start": "2026-12-14T22:19:43Z",
+              "period_start_ts": 1797286783,
+              "revision_id": 3,
+              "sha": "16f61fcf296c59f7f94b0c11b6de651673b2414e",
+              "short": "16f61fcf",
+              "state": "2026-12-14T23:23:27Z",
+              "state_ts": 1797290607
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-15T03:43:31Z",
+              "period_end_ts": 1797306211,
+              "period_start": "2026-12-15T01:15:58Z",
+              "period_start_ts": 1797297358,
+              "revision_id": 4,
+              "sha": "2f33ac11ff292927417b6101dd249dee853b5989",
+              "short": "2f33ac11",
+              "state": "2026-12-15T01:15:58Z",
+              "state_ts": 1797297358
+            },
+            {
+              "burst_index": 2,
+              "is_genesis": false,
+              "period_end": "2026-12-15T10:23:49Z",
+              "period_end_ts": 1797330229,
+              "period_start": "2026-12-15T03:43:31Z",
+              "period_start_ts": 1797306211,
+              "revision_id": 8,
+              "sha": "4c3e83db062f63d6757ed658bf6f351343e42195",
+              "short": "4c3e83db",
+              "state": "2026-12-15T03:43:31Z",
+              "state_ts": 1797306211
+            },
+            {
+              "burst_index": 3,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T10:23:49Z",
+              "period_start_ts": 1797330229,
+              "revision_id": 9,
+              "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "short": "820887fd",
+              "state": "2026-12-15T10:23:49Z",
+              "state_ts": 1797330229
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 3,
+              "ended": "2026-12-14T23:23:27Z",
+              "ended_ts": 1797290607,
+              "first_revision": 1,
+              "first_sha": "ce46e4e181c1f78c11b1e6036777370f24c18a66",
+              "last_revision": 3,
+              "last_sha": "16f61fcf296c59f7f94b0c11b6de651673b2414e",
+              "started": "2026-12-14T22:19:43Z",
+              "started_ts": 1797286783
+            },
+            {
+              "commit_count": 1,
+              "ended": "2026-12-15T01:15:58Z",
+              "ended_ts": 1797297358,
+              "first_revision": 4,
+              "first_sha": "2f33ac11ff292927417b6101dd249dee853b5989",
+              "last_revision": 4,
+              "last_sha": "2f33ac11ff292927417b6101dd249dee853b5989",
+              "started": "2026-12-15T01:15:58Z",
+              "started_ts": 1797297358
+            },
+            {
+              "commit_count": 4,
+              "ended": "2026-12-15T03:43:31Z",
+              "ended_ts": 1797306211,
+              "first_revision": 5,
+              "first_sha": "eb2d62d1c84d792cffdd8fe9bf13a6a4f798e076",
+              "last_revision": 8,
+              "last_sha": "4c3e83db062f63d6757ed658bf6f351343e42195",
+              "started": "2026-12-15T02:26:18Z",
+              "started_ts": 1797301578
+            },
+            {
+              "commit_count": 1,
+              "ended": "2026-12-15T10:23:49Z",
+              "ended_ts": 1797330229,
+              "first_revision": 9,
+              "first_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "last_revision": 9,
+              "last_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "started": "2026-12-15T10:23:49Z",
+              "started_ts": 1797330229
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T22:19:43Z",
+              "period_start_ts": 1797286783,
+              "revision_id": 9,
+              "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "short": "820887fd",
+              "state": "2026-12-15T10:23:49Z",
+              "state_ts": 1797330229
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-15T10:23:49Z",
+              "ended_ts": 1797330229,
+              "first_revision": 1,
+              "first_sha": "ce46e4e181c1f78c11b1e6036777370f24c18a66",
+              "last_revision": 9,
+              "last_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "started": "2026-12-14T22:19:43Z",
+              "started_ts": 1797286783
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T22:19:43Z",
+              "period_start_ts": 1797286783,
+              "revision_id": 9,
+              "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "short": "820887fd",
+              "state": "2026-12-15T10:23:49Z",
+              "state_ts": 1797330229
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-15T10:23:49Z",
+              "ended_ts": 1797330229,
+              "first_revision": 1,
+              "first_sha": "ce46e4e181c1f78c11b1e6036777370f24c18a66",
+              "last_revision": 9,
+              "last_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "started": "2026-12-14T22:19:43Z",
+              "started_ts": 1797286783
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T22:19:43Z",
+              "period_start_ts": 1797286783,
+              "revision_id": 9,
+              "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "short": "820887fd",
+              "state": "2026-12-15T10:23:49Z",
+              "state_ts": 1797330229
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-15T10:23:49Z",
+              "ended_ts": 1797330229,
+              "first_revision": 1,
+              "first_sha": "ce46e4e181c1f78c11b1e6036777370f24c18a66",
+              "last_revision": 9,
+              "last_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "started": "2026-12-14T22:19:43Z",
+              "started_ts": 1797286783
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T22:19:43Z",
+              "period_start_ts": 1797286783,
+              "revision_id": 9,
+              "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "short": "820887fd",
+              "state": "2026-12-15T10:23:49Z",
+              "state_ts": 1797330229
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-15T10:23:49Z",
+              "ended_ts": 1797330229,
+              "first_revision": 1,
+              "first_sha": "ce46e4e181c1f78c11b1e6036777370f24c18a66",
+              "last_revision": 9,
+              "last_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "started": "2026-12-14T22:19:43Z",
+              "started_ts": 1797286783
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T22:19:43Z",
+              "period_start_ts": 1797286783,
+              "revision_id": 9,
+              "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "short": "820887fd",
+              "state": "2026-12-15T10:23:49Z",
+              "state_ts": 1797330229
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-15T10:23:49Z",
+              "ended_ts": 1797330229,
+              "first_revision": 1,
+              "first_sha": "ce46e4e181c1f78c11b1e6036777370f24c18a66",
+              "last_revision": 9,
+              "last_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+              "started": "2026-12-14T22:19:43Z",
+              "started_ts": 1797286783
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-14T22:19:43Z",
+          "author_ts": 1797286783,
+          "committer": "2026-12-14T22:19:43Z",
+          "committer_ts": 1797286783,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "ce46e4e181c1f78c11b1e6036777370f24c18a66"
+        },
+        {
+          "author": "2026-12-14T22:35:57Z",
+          "author_ts": 1797287757,
+          "committer": "2026-12-14T22:35:57Z",
+          "committer_ts": 1797287757,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "ce46e4e181c1f78c11b1e6036777370f24c18a66"
+          ],
+          "revision_id": 2,
+          "sha": "a9c40312a8d7382df03f5b3b4683a9c0d6854502"
+        },
+        {
+          "author": "2026-12-14T23:23:27Z",
+          "author_ts": 1797290607,
+          "committer": "2026-12-14T23:23:27Z",
+          "committer_ts": 1797290607,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "a9c40312a8d7382df03f5b3b4683a9c0d6854502"
+          ],
+          "revision_id": 3,
+          "sha": "16f61fcf296c59f7f94b0c11b6de651673b2414e"
+        },
+        {
+          "author": "2026-12-15T01:15:58Z",
+          "author_ts": 1797297358,
+          "committer": "2026-12-15T01:15:58Z",
+          "committer_ts": 1797297358,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "16f61fcf296c59f7f94b0c11b6de651673b2414e"
+          ],
+          "revision_id": 4,
+          "sha": "2f33ac11ff292927417b6101dd249dee853b5989"
+        },
+        {
+          "author": "2026-12-15T02:26:18Z",
+          "author_ts": 1797301578,
+          "committer": "2026-12-15T02:26:18Z",
+          "committer_ts": 1797301578,
+          "id": 5,
+          "parent_ids": [
+            4
+          ],
+          "parents": [
+            "2f33ac11ff292927417b6101dd249dee853b5989"
+          ],
+          "revision_id": 5,
+          "sha": "eb2d62d1c84d792cffdd8fe9bf13a6a4f798e076"
+        },
+        {
+          "author": "2026-12-15T02:58:53Z",
+          "author_ts": 1797303533,
+          "committer": "2026-12-15T02:58:53Z",
+          "committer_ts": 1797303533,
+          "id": 6,
+          "parent_ids": [
+            5
+          ],
+          "parents": [
+            "eb2d62d1c84d792cffdd8fe9bf13a6a4f798e076"
+          ],
+          "revision_id": 6,
+          "sha": "ec1f7313e2be0780e42cb45f2e43c1082e5e4b17"
+        },
+        {
+          "author": "2026-12-15T03:07:53Z",
+          "author_ts": 1797304073,
+          "committer": "2026-12-15T03:07:53Z",
+          "committer_ts": 1797304073,
+          "id": 7,
+          "parent_ids": [
+            6
+          ],
+          "parents": [
+            "ec1f7313e2be0780e42cb45f2e43c1082e5e4b17"
+          ],
+          "revision_id": 7,
+          "sha": "787ebff29f96586a6700d37d903ca75803da4024"
+        },
+        {
+          "author": "2026-12-15T03:43:31Z",
+          "author_ts": 1797306211,
+          "committer": "2026-12-15T03:43:31Z",
+          "committer_ts": 1797306211,
+          "id": 8,
+          "parent_ids": [
+            7
+          ],
+          "parents": [
+            "787ebff29f96586a6700d37d903ca75803da4024"
+          ],
+          "revision_id": 8,
+          "sha": "4c3e83db062f63d6757ed658bf6f351343e42195"
+        },
+        {
+          "author": "2026-12-15T10:23:49Z",
+          "author_ts": 1797330229,
+          "committer": "2026-12-15T10:23:49Z",
+          "committer_ts": 1797330229,
+          "id": 9,
+          "parent_ids": [
+            8
+          ],
+          "parents": [
+            "4c3e83db062f63d6757ed658bf6f351343e42195"
+          ],
+          "revision_id": 9,
+          "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-gkern",
+      "traversal": "git log 820887fd4b69f12dd250e86ca71570a7d5bd3851 (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "a8e32f777afe845a96b0779e09352bc7f6ade947169bc472621adbd449e0f0e1",
+          "cache_key": {
+            "commit_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-gpu",
+            "repo_identity": "ldlt-gpu",
+            "repository": "ldlt-gpu",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86"
+          },
+          "measured_at": "2026-12-16T22:14:27Z",
+          "measured_at_ts": 1797459267,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-gpu",
+      "path": "/Users/jarad/git/ldlt-gpu",
+      "ref": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T04:20:31Z",
+              "period_start_ts": 1797049231,
+              "revision_id": 4,
+              "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "short": "5e7c99b4",
+              "state": "2026-12-12T04:34:53Z",
+              "state_ts": 1797050093
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-12T04:34:53Z",
+              "ended_ts": 1797050093,
+              "first_revision": 1,
+              "first_sha": "724bf6f35db7eaf441c2611eff33053b2d9ebb12",
+              "last_revision": 4,
+              "last_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "started": "2026-12-12T04:20:31Z",
+              "started_ts": 1797049231
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T04:20:31Z",
+              "period_start_ts": 1797049231,
+              "revision_id": 4,
+              "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "short": "5e7c99b4",
+              "state": "2026-12-12T04:34:53Z",
+              "state_ts": 1797050093
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-12T04:34:53Z",
+              "ended_ts": 1797050093,
+              "first_revision": 1,
+              "first_sha": "724bf6f35db7eaf441c2611eff33053b2d9ebb12",
+              "last_revision": 4,
+              "last_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "started": "2026-12-12T04:20:31Z",
+              "started_ts": 1797049231
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T04:20:31Z",
+              "period_start_ts": 1797049231,
+              "revision_id": 4,
+              "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "short": "5e7c99b4",
+              "state": "2026-12-12T04:34:53Z",
+              "state_ts": 1797050093
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-12T04:34:53Z",
+              "ended_ts": 1797050093,
+              "first_revision": 1,
+              "first_sha": "724bf6f35db7eaf441c2611eff33053b2d9ebb12",
+              "last_revision": 4,
+              "last_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "started": "2026-12-12T04:20:31Z",
+              "started_ts": 1797049231
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T04:20:31Z",
+              "period_start_ts": 1797049231,
+              "revision_id": 4,
+              "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "short": "5e7c99b4",
+              "state": "2026-12-12T04:34:53Z",
+              "state_ts": 1797050093
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-12T04:34:53Z",
+              "ended_ts": 1797050093,
+              "first_revision": 1,
+              "first_sha": "724bf6f35db7eaf441c2611eff33053b2d9ebb12",
+              "last_revision": 4,
+              "last_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "started": "2026-12-12T04:20:31Z",
+              "started_ts": 1797049231
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T04:20:31Z",
+              "period_start_ts": 1797049231,
+              "revision_id": 4,
+              "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "short": "5e7c99b4",
+              "state": "2026-12-12T04:34:53Z",
+              "state_ts": 1797050093
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-12T04:34:53Z",
+              "ended_ts": 1797050093,
+              "first_revision": 1,
+              "first_sha": "724bf6f35db7eaf441c2611eff33053b2d9ebb12",
+              "last_revision": 4,
+              "last_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "started": "2026-12-12T04:20:31Z",
+              "started_ts": 1797049231
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T04:20:31Z",
+              "period_start_ts": 1797049231,
+              "revision_id": 4,
+              "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "short": "5e7c99b4",
+              "state": "2026-12-12T04:34:53Z",
+              "state_ts": 1797050093
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-12T04:34:53Z",
+              "ended_ts": 1797050093,
+              "first_revision": 1,
+              "first_sha": "724bf6f35db7eaf441c2611eff33053b2d9ebb12",
+              "last_revision": 4,
+              "last_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+              "started": "2026-12-12T04:20:31Z",
+              "started_ts": 1797049231
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-12T04:20:31Z",
+          "author_ts": 1797049231,
+          "committer": "2026-12-12T04:20:31Z",
+          "committer_ts": 1797049231,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "724bf6f35db7eaf441c2611eff33053b2d9ebb12"
+        },
+        {
+          "author": "2026-12-12T04:21:01Z",
+          "author_ts": 1797049261,
+          "committer": "2026-12-12T04:21:01Z",
+          "committer_ts": 1797049261,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "724bf6f35db7eaf441c2611eff33053b2d9ebb12"
+          ],
+          "revision_id": 2,
+          "sha": "03baf5eb52312a7fa1b592b147034b17e299e2b8"
+        },
+        {
+          "author": "2026-12-12T04:28:37Z",
+          "author_ts": 1797049717,
+          "committer": "2026-12-12T04:28:37Z",
+          "committer_ts": 1797049717,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "03baf5eb52312a7fa1b592b147034b17e299e2b8"
+          ],
+          "revision_id": 3,
+          "sha": "0bf5163b93deb046ae2f70ba15cfbb303b55ee07"
+        },
+        {
+          "author": "2026-12-12T04:34:53Z",
+          "author_ts": 1797050093,
+          "committer": "2026-12-12T04:34:53Z",
+          "committer_ts": 1797050093,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "0bf5163b93deb046ae2f70ba15cfbb303b55ee07"
+          ],
+          "revision_id": 4,
+          "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-gpu",
+      "traversal": "git log 5e7c99b4bc2254169ccad2a801a2757037831c86 (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "25e735e885ab913fcdc1174e6fad22a85afdc592b89f623200a6d4eba33cdd6f",
+          "cache_key": {
+            "commit_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-kiln",
+            "repo_identity": "ldlt-kiln",
+            "repository": "ldlt-kiln",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba"
+          },
+          "measured_at": "2026-12-16T22:14:29Z",
+          "measured_at_ts": 1797459269,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-kiln",
+      "path": "/Users/jarad/git/ldlt-kiln",
+      "ref": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:41Z",
+              "period_start_ts": 1797189161,
+              "revision_id": 9,
+              "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "short": "525f1839",
+              "state": "2026-12-13T21:07:19Z",
+              "state_ts": 1797196039
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-13T21:07:19Z",
+              "ended_ts": 1797196039,
+              "first_revision": 1,
+              "first_sha": "95f841b9fbb61051fbbc58314af363f5549c52a6",
+              "last_revision": 9,
+              "last_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "started": "2026-12-13T19:12:41Z",
+              "started_ts": 1797189161
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:41Z",
+              "period_start_ts": 1797189161,
+              "revision_id": 9,
+              "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "short": "525f1839",
+              "state": "2026-12-13T21:07:19Z",
+              "state_ts": 1797196039
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-13T21:07:19Z",
+              "ended_ts": 1797196039,
+              "first_revision": 1,
+              "first_sha": "95f841b9fbb61051fbbc58314af363f5549c52a6",
+              "last_revision": 9,
+              "last_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "started": "2026-12-13T19:12:41Z",
+              "started_ts": 1797189161
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:41Z",
+              "period_start_ts": 1797189161,
+              "revision_id": 9,
+              "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "short": "525f1839",
+              "state": "2026-12-13T21:07:19Z",
+              "state_ts": 1797196039
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-13T21:07:19Z",
+              "ended_ts": 1797196039,
+              "first_revision": 1,
+              "first_sha": "95f841b9fbb61051fbbc58314af363f5549c52a6",
+              "last_revision": 9,
+              "last_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "started": "2026-12-13T19:12:41Z",
+              "started_ts": 1797189161
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:41Z",
+              "period_start_ts": 1797189161,
+              "revision_id": 9,
+              "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "short": "525f1839",
+              "state": "2026-12-13T21:07:19Z",
+              "state_ts": 1797196039
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-13T21:07:19Z",
+              "ended_ts": 1797196039,
+              "first_revision": 1,
+              "first_sha": "95f841b9fbb61051fbbc58314af363f5549c52a6",
+              "last_revision": 9,
+              "last_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "started": "2026-12-13T19:12:41Z",
+              "started_ts": 1797189161
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:41Z",
+              "period_start_ts": 1797189161,
+              "revision_id": 9,
+              "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "short": "525f1839",
+              "state": "2026-12-13T21:07:19Z",
+              "state_ts": 1797196039
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-13T21:07:19Z",
+              "ended_ts": 1797196039,
+              "first_revision": 1,
+              "first_sha": "95f841b9fbb61051fbbc58314af363f5549c52a6",
+              "last_revision": 9,
+              "last_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "started": "2026-12-13T19:12:41Z",
+              "started_ts": 1797189161
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-13T19:12:41Z",
+              "period_start_ts": 1797189161,
+              "revision_id": 9,
+              "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "short": "525f1839",
+              "state": "2026-12-13T21:07:19Z",
+              "state_ts": 1797196039
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 9,
+              "ended": "2026-12-13T21:07:19Z",
+              "ended_ts": 1797196039,
+              "first_revision": 1,
+              "first_sha": "95f841b9fbb61051fbbc58314af363f5549c52a6",
+              "last_revision": 9,
+              "last_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+              "started": "2026-12-13T19:12:41Z",
+              "started_ts": 1797189161
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-13T19:12:41Z",
+          "author_ts": 1797189161,
+          "committer": "2026-12-13T19:12:41Z",
+          "committer_ts": 1797189161,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "95f841b9fbb61051fbbc58314af363f5549c52a6"
+        },
+        {
+          "author": "2026-12-13T19:16:42Z",
+          "author_ts": 1797189402,
+          "committer": "2026-12-13T19:16:42Z",
+          "committer_ts": 1797189402,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "95f841b9fbb61051fbbc58314af363f5549c52a6"
+          ],
+          "revision_id": 2,
+          "sha": "ab39909c04a1cdf1e9110dce687a36fbd7e2594c"
+        },
+        {
+          "author": "2026-12-13T19:21:24Z",
+          "author_ts": 1797189684,
+          "committer": "2026-12-13T19:21:24Z",
+          "committer_ts": 1797189684,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "ab39909c04a1cdf1e9110dce687a36fbd7e2594c"
+          ],
+          "revision_id": 3,
+          "sha": "cef9303f13a9b7db61cd5ebb731c59121dbb7bb7"
+        },
+        {
+          "author": "2026-12-13T20:17:43Z",
+          "author_ts": 1797193063,
+          "committer": "2026-12-13T20:17:43Z",
+          "committer_ts": 1797193063,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "cef9303f13a9b7db61cd5ebb731c59121dbb7bb7"
+          ],
+          "revision_id": 4,
+          "sha": "6ab01c0db8ad8101adc710a1811d39c8f61cf52f"
+        },
+        {
+          "author": "2026-12-13T20:20:28Z",
+          "author_ts": 1797193228,
+          "committer": "2026-12-13T20:20:28Z",
+          "committer_ts": 1797193228,
+          "id": 5,
+          "parent_ids": [
+            4
+          ],
+          "parents": [
+            "6ab01c0db8ad8101adc710a1811d39c8f61cf52f"
+          ],
+          "revision_id": 5,
+          "sha": "a7014c0b1b65d5c1e8a3c6dc1102e475113025cc"
+        },
+        {
+          "author": "2026-12-13T20:34:42Z",
+          "author_ts": 1797194082,
+          "committer": "2026-12-13T20:34:42Z",
+          "committer_ts": 1797194082,
+          "id": 6,
+          "parent_ids": [
+            5
+          ],
+          "parents": [
+            "a7014c0b1b65d5c1e8a3c6dc1102e475113025cc"
+          ],
+          "revision_id": 6,
+          "sha": "54c332a872587f489a3a6dcda7f08458b8f732f5"
+        },
+        {
+          "author": "2026-12-13T20:40:33Z",
+          "author_ts": 1797194433,
+          "committer": "2026-12-13T20:40:33Z",
+          "committer_ts": 1797194433,
+          "id": 7,
+          "parent_ids": [
+            6
+          ],
+          "parents": [
+            "54c332a872587f489a3a6dcda7f08458b8f732f5"
+          ],
+          "revision_id": 7,
+          "sha": "6e8e9e2fb021e594679f0f67519d5bda841eae86"
+        },
+        {
+          "author": "2026-12-13T20:50:28Z",
+          "author_ts": 1797195028,
+          "committer": "2026-12-13T20:50:28Z",
+          "committer_ts": 1797195028,
+          "id": 8,
+          "parent_ids": [
+            7
+          ],
+          "parents": [
+            "6e8e9e2fb021e594679f0f67519d5bda841eae86"
+          ],
+          "revision_id": 8,
+          "sha": "8758f1f661c41ccad918d4fc6109e03d319d618e"
+        },
+        {
+          "author": "2026-12-13T21:07:19Z",
+          "author_ts": 1797196039,
+          "committer": "2026-12-13T21:07:19Z",
+          "committer_ts": 1797196039,
+          "id": 9,
+          "parent_ids": [
+            8
+          ],
+          "parents": [
+            "8758f1f661c41ccad918d4fc6109e03d319d618e"
+          ],
+          "revision_id": 9,
+          "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-kiln",
+      "traversal": "git log 525f18399d87e4f23bd8ff8ea621015b6abf7cba (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "85dcb7cf6e17631777ac321c4cece4a2bd4d2d3bf1c1bd4c2c1e5c82b44c3e52",
+          "cache_key": {
+            "commit_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-limpia-rs",
+            "repo_identity": "ldlt-limpia-rs",
+            "repository": "ldlt-limpia-rs",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135"
+          },
+          "measured_at": "2026-12-16T22:14:30Z",
+          "measured_at_ts": 1797459270,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-limpia-rs",
+      "path": "/Users/jarad/git/ldlt-limpia-rs",
+      "ref": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T02:07:34Z",
+              "period_end_ts": 1797300454,
+              "period_start": "2026-12-14T20:44:59Z",
+              "period_start_ts": 1797281099,
+              "revision_id": 14,
+              "sha": "e4da222866ddb11903b626e56dabb6305cf7bf6a",
+              "short": "e4da2228",
+              "state": "2026-12-14T23:49:08Z",
+              "state_ts": 1797292148
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-15T05:07:57Z",
+              "period_end_ts": 1797311277,
+              "period_start": "2026-12-15T02:07:34Z",
+              "period_start_ts": 1797300454,
+              "revision_id": 17,
+              "sha": "faf0f5318aecc72bd9878d8513ea8273979e51a4",
+              "short": "faf0f531",
+              "state": "2026-12-15T02:07:34Z",
+              "state_ts": 1797300454
+            },
+            {
+              "burst_index": 2,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T05:07:57Z",
+              "period_start_ts": 1797311277,
+              "revision_id": 18,
+              "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "short": "2303e8bc",
+              "state": "2026-12-15T05:07:57Z",
+              "state_ts": 1797311277
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 14,
+              "ended": "2026-12-14T23:49:08Z",
+              "ended_ts": 1797292148,
+              "first_revision": 1,
+              "first_sha": "a989a4cb3b3a0175146d7f9ac4ea5b121de21225",
+              "last_revision": 14,
+              "last_sha": "e4da222866ddb11903b626e56dabb6305cf7bf6a",
+              "started": "2026-12-14T20:44:59Z",
+              "started_ts": 1797281099
+            },
+            {
+              "commit_count": 3,
+              "ended": "2026-12-15T02:07:34Z",
+              "ended_ts": 1797300454,
+              "first_revision": 15,
+              "first_sha": "2f1e7b8543be0bdd2b1380bb9efbd4c48df95e76",
+              "last_revision": 17,
+              "last_sha": "faf0f5318aecc72bd9878d8513ea8273979e51a4",
+              "started": "2026-12-15T02:05:29Z",
+              "started_ts": 1797300329
+            },
+            {
+              "commit_count": 1,
+              "ended": "2026-12-15T05:07:57Z",
+              "ended_ts": 1797311277,
+              "first_revision": 18,
+              "first_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "last_revision": 18,
+              "last_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "started": "2026-12-15T05:07:57Z",
+              "started_ts": 1797311277
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T20:44:59Z",
+              "period_start_ts": 1797281099,
+              "revision_id": 18,
+              "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "short": "2303e8bc",
+              "state": "2026-12-15T05:07:57Z",
+              "state_ts": 1797311277
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 18,
+              "ended": "2026-12-15T05:07:57Z",
+              "ended_ts": 1797311277,
+              "first_revision": 1,
+              "first_sha": "a989a4cb3b3a0175146d7f9ac4ea5b121de21225",
+              "last_revision": 18,
+              "last_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "started": "2026-12-14T20:44:59Z",
+              "started_ts": 1797281099
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T20:44:59Z",
+              "period_start_ts": 1797281099,
+              "revision_id": 18,
+              "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "short": "2303e8bc",
+              "state": "2026-12-15T05:07:57Z",
+              "state_ts": 1797311277
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 18,
+              "ended": "2026-12-15T05:07:57Z",
+              "ended_ts": 1797311277,
+              "first_revision": 1,
+              "first_sha": "a989a4cb3b3a0175146d7f9ac4ea5b121de21225",
+              "last_revision": 18,
+              "last_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "started": "2026-12-14T20:44:59Z",
+              "started_ts": 1797281099
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T20:44:59Z",
+              "period_start_ts": 1797281099,
+              "revision_id": 18,
+              "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "short": "2303e8bc",
+              "state": "2026-12-15T05:07:57Z",
+              "state_ts": 1797311277
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 18,
+              "ended": "2026-12-15T05:07:57Z",
+              "ended_ts": 1797311277,
+              "first_revision": 1,
+              "first_sha": "a989a4cb3b3a0175146d7f9ac4ea5b121de21225",
+              "last_revision": 18,
+              "last_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "started": "2026-12-14T20:44:59Z",
+              "started_ts": 1797281099
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T20:44:59Z",
+              "period_start_ts": 1797281099,
+              "revision_id": 18,
+              "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "short": "2303e8bc",
+              "state": "2026-12-15T05:07:57Z",
+              "state_ts": 1797311277
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 18,
+              "ended": "2026-12-15T05:07:57Z",
+              "ended_ts": 1797311277,
+              "first_revision": 1,
+              "first_sha": "a989a4cb3b3a0175146d7f9ac4ea5b121de21225",
+              "last_revision": 18,
+              "last_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "started": "2026-12-14T20:44:59Z",
+              "started_ts": 1797281099
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T20:44:59Z",
+              "period_start_ts": 1797281099,
+              "revision_id": 18,
+              "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "short": "2303e8bc",
+              "state": "2026-12-15T05:07:57Z",
+              "state_ts": 1797311277
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 18,
+              "ended": "2026-12-15T05:07:57Z",
+              "ended_ts": 1797311277,
+              "first_revision": 1,
+              "first_sha": "a989a4cb3b3a0175146d7f9ac4ea5b121de21225",
+              "last_revision": 18,
+              "last_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+              "started": "2026-12-14T20:44:59Z",
+              "started_ts": 1797281099
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-14T20:44:59Z",
+          "author_ts": 1797281099,
+          "committer": "2026-12-14T20:44:59Z",
+          "committer_ts": 1797281099,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "a989a4cb3b3a0175146d7f9ac4ea5b121de21225"
+        },
+        {
+          "author": "2026-12-14T21:01:39Z",
+          "author_ts": 1797282099,
+          "committer": "2026-12-14T21:01:39Z",
+          "committer_ts": 1797282099,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "a989a4cb3b3a0175146d7f9ac4ea5b121de21225"
+          ],
+          "revision_id": 2,
+          "sha": "2eef13977c911a3cd494644ffee7e4d4378e7f12"
+        },
+        {
+          "author": "2026-12-14T21:07:42Z",
+          "author_ts": 1797282462,
+          "committer": "2026-12-14T21:07:42Z",
+          "committer_ts": 1797282462,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "2eef13977c911a3cd494644ffee7e4d4378e7f12"
+          ],
+          "revision_id": 3,
+          "sha": "17b3ed1b2882ec25c85444284fd65e14f21099bc"
+        },
+        {
+          "author": "2026-12-14T21:09:49Z",
+          "author_ts": 1797282589,
+          "committer": "2026-12-14T21:09:49Z",
+          "committer_ts": 1797282589,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "17b3ed1b2882ec25c85444284fd65e14f21099bc"
+          ],
+          "revision_id": 4,
+          "sha": "e237429728c5b500b1a3cf0d429a065d1c71986e"
+        },
+        {
+          "author": "2026-12-14T22:02:34Z",
+          "author_ts": 1797285754,
+          "committer": "2026-12-14T22:02:34Z",
+          "committer_ts": 1797285754,
+          "id": 5,
+          "parent_ids": [
+            4
+          ],
+          "parents": [
+            "e237429728c5b500b1a3cf0d429a065d1c71986e"
+          ],
+          "revision_id": 5,
+          "sha": "51e73d9513020b8ce731a8a26135b74babda9dc6"
+        },
+        {
+          "author": "2026-12-14T22:06:24Z",
+          "author_ts": 1797285984,
+          "committer": "2026-12-14T22:06:24Z",
+          "committer_ts": 1797285984,
+          "id": 6,
+          "parent_ids": [
+            5
+          ],
+          "parents": [
+            "51e73d9513020b8ce731a8a26135b74babda9dc6"
+          ],
+          "revision_id": 6,
+          "sha": "8dcbe3a07575beea217bf65ef90cc3656bf4bd8c"
+        },
+        {
+          "author": "2026-12-14T22:07:28Z",
+          "author_ts": 1797286048,
+          "committer": "2026-12-14T22:07:28Z",
+          "committer_ts": 1797286048,
+          "id": 7,
+          "parent_ids": [
+            6
+          ],
+          "parents": [
+            "8dcbe3a07575beea217bf65ef90cc3656bf4bd8c"
+          ],
+          "revision_id": 7,
+          "sha": "87d02903146448011359cb2899395c2532dc608d"
+        },
+        {
+          "author": "2026-12-14T22:56:31Z",
+          "author_ts": 1797288991,
+          "committer": "2026-12-14T22:56:31Z",
+          "committer_ts": 1797288991,
+          "id": 8,
+          "parent_ids": [
+            7
+          ],
+          "parents": [
+            "87d02903146448011359cb2899395c2532dc608d"
+          ],
+          "revision_id": 8,
+          "sha": "b31e7e674b11683b27531d13fd1f3457f6d2663e"
+        },
+        {
+          "author": "2026-12-14T22:59:47Z",
+          "author_ts": 1797289187,
+          "committer": "2026-12-14T22:59:47Z",
+          "committer_ts": 1797289187,
+          "id": 9,
+          "parent_ids": [
+            8
+          ],
+          "parents": [
+            "b31e7e674b11683b27531d13fd1f3457f6d2663e"
+          ],
+          "revision_id": 9,
+          "sha": "0917833c826a36e77554ed78920a374d7cb94ccb"
+        },
+        {
+          "author": "2026-12-14T22:59:52Z",
+          "author_ts": 1797289192,
+          "committer": "2026-12-14T22:59:52Z",
+          "committer_ts": 1797289192,
+          "id": 10,
+          "parent_ids": [
+            9
+          ],
+          "parents": [
+            "0917833c826a36e77554ed78920a374d7cb94ccb"
+          ],
+          "revision_id": 10,
+          "sha": "170007a6b2f7dc99626387428efe7b4e323abc6d"
+        },
+        {
+          "author": "2026-12-14T23:36:07Z",
+          "author_ts": 1797291367,
+          "committer": "2026-12-14T23:36:07Z",
+          "committer_ts": 1797291367,
+          "id": 11,
+          "parent_ids": [
+            10
+          ],
+          "parents": [
+            "170007a6b2f7dc99626387428efe7b4e323abc6d"
+          ],
+          "revision_id": 11,
+          "sha": "8308f4a770ad8cc10a2afdbd85d0f6c3e9d0ea47"
+        },
+        {
+          "author": "2026-12-14T23:42:26Z",
+          "author_ts": 1797291746,
+          "committer": "2026-12-14T23:42:26Z",
+          "committer_ts": 1797291746,
+          "id": 12,
+          "parent_ids": [
+            11
+          ],
+          "parents": [
+            "8308f4a770ad8cc10a2afdbd85d0f6c3e9d0ea47"
+          ],
+          "revision_id": 12,
+          "sha": "be92a771719c00abcc79f8fe294af8f53382c6f8"
+        },
+        {
+          "author": "2026-12-14T23:46:22Z",
+          "author_ts": 1797291982,
+          "committer": "2026-12-14T23:46:22Z",
+          "committer_ts": 1797291982,
+          "id": 13,
+          "parent_ids": [
+            12
+          ],
+          "parents": [
+            "be92a771719c00abcc79f8fe294af8f53382c6f8"
+          ],
+          "revision_id": 13,
+          "sha": "4acab92155b0775f37a574b3a2021c590d1cec66"
+        },
+        {
+          "author": "2026-12-14T23:49:08Z",
+          "author_ts": 1797292148,
+          "committer": "2026-12-14T23:49:08Z",
+          "committer_ts": 1797292148,
+          "id": 14,
+          "parent_ids": [
+            13
+          ],
+          "parents": [
+            "4acab92155b0775f37a574b3a2021c590d1cec66"
+          ],
+          "revision_id": 14,
+          "sha": "e4da222866ddb11903b626e56dabb6305cf7bf6a"
+        },
+        {
+          "author": "2026-12-15T02:05:29Z",
+          "author_ts": 1797300329,
+          "committer": "2026-12-15T02:05:29Z",
+          "committer_ts": 1797300329,
+          "id": 15,
+          "parent_ids": [
+            14
+          ],
+          "parents": [
+            "e4da222866ddb11903b626e56dabb6305cf7bf6a"
+          ],
+          "revision_id": 15,
+          "sha": "2f1e7b8543be0bdd2b1380bb9efbd4c48df95e76"
+        },
+        {
+          "author": "2026-12-15T02:06:26Z",
+          "author_ts": 1797300386,
+          "committer": "2026-12-15T02:06:26Z",
+          "committer_ts": 1797300386,
+          "id": 16,
+          "parent_ids": [
+            15
+          ],
+          "parents": [
+            "2f1e7b8543be0bdd2b1380bb9efbd4c48df95e76"
+          ],
+          "revision_id": 16,
+          "sha": "268d26bc3ba75bdd30140e8daa2313c01af18f38"
+        },
+        {
+          "author": "2026-12-15T02:07:34Z",
+          "author_ts": 1797300454,
+          "committer": "2026-12-15T02:07:34Z",
+          "committer_ts": 1797300454,
+          "id": 17,
+          "parent_ids": [
+            16
+          ],
+          "parents": [
+            "268d26bc3ba75bdd30140e8daa2313c01af18f38"
+          ],
+          "revision_id": 17,
+          "sha": "faf0f5318aecc72bd9878d8513ea8273979e51a4"
+        },
+        {
+          "author": "2026-12-15T05:07:57Z",
+          "author_ts": 1797311277,
+          "committer": "2026-12-15T05:07:57Z",
+          "committer_ts": 1797311277,
+          "id": 18,
+          "parent_ids": [
+            17
+          ],
+          "parents": [
+            "faf0f5318aecc72bd9878d8513ea8273979e51a4"
+          ],
+          "revision_id": 18,
+          "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-limpia-rs",
+      "traversal": "git log 2303e8bcc01a6c612bf31d311d5b0ab268a56135 (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "5305465d4cebccf8ab1e888ca64b80a3a379fc3203cfd72d0502c10ea698709a",
+          "cache_key": {
+            "commit_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-npu",
+            "repo_identity": "ldlt-npu",
+            "repository": "ldlt-npu",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c"
+          },
+          "measured_at": "2026-12-16T22:14:32Z",
+          "measured_at_ts": 1797459272,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-npu",
+      "path": "/Users/jarad/git/ldlt-npu",
+      "ref": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T02:29:05Z",
+              "period_end_ts": 1797301745,
+              "period_start": "2026-12-11T21:39:55Z",
+              "period_start_ts": 1797025195,
+              "revision_id": 5,
+              "sha": "d5018d7561ee4449c5f1197359f936fa5ea196a9",
+              "short": "d5018d75",
+              "state": "2026-12-11T21:50:38Z",
+              "state_ts": 1797025838
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-15T11:01:06Z",
+              "period_end_ts": 1797332466,
+              "period_start": "2026-12-15T02:29:05Z",
+              "period_start_ts": 1797301745,
+              "revision_id": 6,
+              "sha": "f0681c9e4a82d41fa5fd28391e67b2a56aa75c5e",
+              "short": "f0681c9e",
+              "state": "2026-12-15T02:29:05Z",
+              "state_ts": 1797301745
+            },
+            {
+              "burst_index": 2,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T11:01:06Z",
+              "period_start_ts": 1797332466,
+              "revision_id": 7,
+              "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "short": "0f0e8490",
+              "state": "2026-12-15T11:01:06Z",
+              "state_ts": 1797332466
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 5,
+              "ended": "2026-12-11T21:50:38Z",
+              "ended_ts": 1797025838,
+              "first_revision": 1,
+              "first_sha": "c822b489b119b41b030a69f7423afc666476053c",
+              "last_revision": 5,
+              "last_sha": "d5018d7561ee4449c5f1197359f936fa5ea196a9",
+              "started": "2026-12-11T21:39:55Z",
+              "started_ts": 1797025195
+            },
+            {
+              "commit_count": 1,
+              "ended": "2026-12-15T02:29:05Z",
+              "ended_ts": 1797301745,
+              "first_revision": 6,
+              "first_sha": "f0681c9e4a82d41fa5fd28391e67b2a56aa75c5e",
+              "last_revision": 6,
+              "last_sha": "f0681c9e4a82d41fa5fd28391e67b2a56aa75c5e",
+              "started": "2026-12-15T02:29:05Z",
+              "started_ts": 1797301745
+            },
+            {
+              "commit_count": 1,
+              "ended": "2026-12-15T11:01:06Z",
+              "ended_ts": 1797332466,
+              "first_revision": 7,
+              "first_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "last_revision": 7,
+              "last_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "started": "2026-12-15T11:01:06Z",
+              "started_ts": 1797332466
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T11:01:06Z",
+              "period_end_ts": 1797332466,
+              "period_start": "2026-12-11T21:39:55Z",
+              "period_start_ts": 1797025195,
+              "revision_id": 5,
+              "sha": "d5018d7561ee4449c5f1197359f936fa5ea196a9",
+              "short": "d5018d75",
+              "state": "2026-12-11T21:50:38Z",
+              "state_ts": 1797025838
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T11:01:06Z",
+              "period_start_ts": 1797332466,
+              "revision_id": 7,
+              "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "short": "0f0e8490",
+              "state": "2026-12-15T11:01:06Z",
+              "state_ts": 1797332466
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 5,
+              "ended": "2026-12-11T21:50:38Z",
+              "ended_ts": 1797025838,
+              "first_revision": 1,
+              "first_sha": "c822b489b119b41b030a69f7423afc666476053c",
+              "last_revision": 5,
+              "last_sha": "d5018d7561ee4449c5f1197359f936fa5ea196a9",
+              "started": "2026-12-11T21:39:55Z",
+              "started_ts": 1797025195
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-15T11:01:06Z",
+              "ended_ts": 1797332466,
+              "first_revision": 6,
+              "first_sha": "f0681c9e4a82d41fa5fd28391e67b2a56aa75c5e",
+              "last_revision": 7,
+              "last_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "started": "2026-12-15T02:29:05Z",
+              "started_ts": 1797301745
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T11:01:06Z",
+              "period_end_ts": 1797332466,
+              "period_start": "2026-12-11T21:39:55Z",
+              "period_start_ts": 1797025195,
+              "revision_id": 5,
+              "sha": "d5018d7561ee4449c5f1197359f936fa5ea196a9",
+              "short": "d5018d75",
+              "state": "2026-12-11T21:50:38Z",
+              "state_ts": 1797025838
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T11:01:06Z",
+              "period_start_ts": 1797332466,
+              "revision_id": 7,
+              "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "short": "0f0e8490",
+              "state": "2026-12-15T11:01:06Z",
+              "state_ts": 1797332466
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 5,
+              "ended": "2026-12-11T21:50:38Z",
+              "ended_ts": 1797025838,
+              "first_revision": 1,
+              "first_sha": "c822b489b119b41b030a69f7423afc666476053c",
+              "last_revision": 5,
+              "last_sha": "d5018d7561ee4449c5f1197359f936fa5ea196a9",
+              "started": "2026-12-11T21:39:55Z",
+              "started_ts": 1797025195
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-15T11:01:06Z",
+              "ended_ts": 1797332466,
+              "first_revision": 6,
+              "first_sha": "f0681c9e4a82d41fa5fd28391e67b2a56aa75c5e",
+              "last_revision": 7,
+              "last_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "started": "2026-12-15T02:29:05Z",
+              "started_ts": 1797301745
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-11T21:39:55Z",
+              "period_start_ts": 1797025195,
+              "revision_id": 7,
+              "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "short": "0f0e8490",
+              "state": "2026-12-15T11:01:06Z",
+              "state_ts": 1797332466
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 7,
+              "ended": "2026-12-15T11:01:06Z",
+              "ended_ts": 1797332466,
+              "first_revision": 1,
+              "first_sha": "c822b489b119b41b030a69f7423afc666476053c",
+              "last_revision": 7,
+              "last_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "started": "2026-12-11T21:39:55Z",
+              "started_ts": 1797025195
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-11T21:39:55Z",
+              "period_start_ts": 1797025195,
+              "revision_id": 7,
+              "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "short": "0f0e8490",
+              "state": "2026-12-15T11:01:06Z",
+              "state_ts": 1797332466
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 7,
+              "ended": "2026-12-15T11:01:06Z",
+              "ended_ts": 1797332466,
+              "first_revision": 1,
+              "first_sha": "c822b489b119b41b030a69f7423afc666476053c",
+              "last_revision": 7,
+              "last_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "started": "2026-12-11T21:39:55Z",
+              "started_ts": 1797025195
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-11T21:39:55Z",
+              "period_start_ts": 1797025195,
+              "revision_id": 7,
+              "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "short": "0f0e8490",
+              "state": "2026-12-15T11:01:06Z",
+              "state_ts": 1797332466
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 7,
+              "ended": "2026-12-15T11:01:06Z",
+              "ended_ts": 1797332466,
+              "first_revision": 1,
+              "first_sha": "c822b489b119b41b030a69f7423afc666476053c",
+              "last_revision": 7,
+              "last_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+              "started": "2026-12-11T21:39:55Z",
+              "started_ts": 1797025195
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-11T21:39:55Z",
+          "author_ts": 1797025195,
+          "committer": "2026-12-11T21:39:55Z",
+          "committer_ts": 1797025195,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "c822b489b119b41b030a69f7423afc666476053c"
+        },
+        {
+          "author": "2026-12-11T21:40:58Z",
+          "author_ts": 1797025258,
+          "committer": "2026-12-11T21:40:58Z",
+          "committer_ts": 1797025258,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "c822b489b119b41b030a69f7423afc666476053c"
+          ],
+          "revision_id": 2,
+          "sha": "1a788885641c11e34c4ad9c67eb3329782bbe7ba"
+        },
+        {
+          "author": "2026-12-11T21:49:46Z",
+          "author_ts": 1797025786,
+          "committer": "2026-12-11T21:49:46Z",
+          "committer_ts": 1797025786,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "1a788885641c11e34c4ad9c67eb3329782bbe7ba"
+          ],
+          "revision_id": 3,
+          "sha": "f67f6039009572d23a34dc31cf319d899ab46f65"
+        },
+        {
+          "author": "2026-12-11T21:50:22Z",
+          "author_ts": 1797025822,
+          "committer": "2026-12-11T21:50:22Z",
+          "committer_ts": 1797025822,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "f67f6039009572d23a34dc31cf319d899ab46f65"
+          ],
+          "revision_id": 4,
+          "sha": "5d06e2984e1500642e00b323b769abd6cc0955af"
+        },
+        {
+          "author": "2026-12-11T21:50:38Z",
+          "author_ts": 1797025838,
+          "committer": "2026-12-11T21:50:38Z",
+          "committer_ts": 1797025838,
+          "id": 5,
+          "parent_ids": [
+            4
+          ],
+          "parents": [
+            "5d06e2984e1500642e00b323b769abd6cc0955af"
+          ],
+          "revision_id": 5,
+          "sha": "d5018d7561ee4449c5f1197359f936fa5ea196a9"
+        },
+        {
+          "author": "2026-12-15T02:29:05Z",
+          "author_ts": 1797301745,
+          "committer": "2026-12-15T02:29:05Z",
+          "committer_ts": 1797301745,
+          "id": 6,
+          "parent_ids": [
+            5
+          ],
+          "parents": [
+            "d5018d7561ee4449c5f1197359f936fa5ea196a9"
+          ],
+          "revision_id": 6,
+          "sha": "f0681c9e4a82d41fa5fd28391e67b2a56aa75c5e"
+        },
+        {
+          "author": "2026-12-15T11:01:06Z",
+          "author_ts": 1797332466,
+          "committer": "2026-12-15T11:01:06Z",
+          "committer_ts": 1797332466,
+          "id": 7,
+          "parent_ids": [
+            6
+          ],
+          "parents": [
+            "f0681c9e4a82d41fa5fd28391e67b2a56aa75c5e"
+          ],
+          "revision_id": 7,
+          "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-npu",
+      "traversal": "git log 0f0e84908eb5d6843b99a60191d9d99a2fd7b68c (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "f0222b81839acaf77f3f5e076b6578fc2058307267f7d931caca620c3ff5042d",
+          "cache_key": {
+            "commit_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-numrust",
+            "repo_identity": "ldlt-numrust",
+            "repository": "ldlt-numrust",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2"
+          },
+          "measured_at": "2026-12-16T22:14:32Z",
+          "measured_at_ts": 1797459272,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-numrust",
+      "path": "/Users/jarad/git/ldlt-numrust",
+      "ref": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T02:43:50Z",
+              "period_end_ts": 1797302630,
+              "period_start": "2026-12-14T19:40:20Z",
+              "period_start_ts": 1797277220,
+              "revision_id": 2,
+              "sha": "6bd147a6daa8972ebaee82b90962a4f58b754a8b",
+              "short": "6bd147a6",
+              "state": "2026-12-14T19:42:38Z",
+              "state_ts": 1797277358
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T02:43:50Z",
+              "period_start_ts": 1797302630,
+              "revision_id": 38,
+              "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "short": "133f371c",
+              "state": "2026-12-15T02:43:50Z",
+              "state_ts": 1797302630
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 2,
+              "ended": "2026-12-14T19:42:38Z",
+              "ended_ts": 1797277358,
+              "first_revision": 1,
+              "first_sha": "29590d1197f8ed23656e819d5f622c8c5d5de288",
+              "last_revision": 2,
+              "last_sha": "6bd147a6daa8972ebaee82b90962a4f58b754a8b",
+              "started": "2026-12-14T19:40:20Z",
+              "started_ts": 1797277220
+            },
+            {
+              "commit_count": 36,
+              "ended": "2026-12-15T02:43:50Z",
+              "ended_ts": 1797302630,
+              "first_revision": 3,
+              "first_sha": "f734bce9d0eac9a33c9df5dd90c03154df0bbb34",
+              "last_revision": 38,
+              "last_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "started": "2026-12-14T21:06:14Z",
+              "started_ts": 1797282374
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:40:20Z",
+              "period_start_ts": 1797277220,
+              "revision_id": 38,
+              "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "short": "133f371c",
+              "state": "2026-12-15T02:43:50Z",
+              "state_ts": 1797302630
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 38,
+              "ended": "2026-12-15T02:43:50Z",
+              "ended_ts": 1797302630,
+              "first_revision": 1,
+              "first_sha": "29590d1197f8ed23656e819d5f622c8c5d5de288",
+              "last_revision": 38,
+              "last_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "started": "2026-12-14T19:40:20Z",
+              "started_ts": 1797277220
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:40:20Z",
+              "period_start_ts": 1797277220,
+              "revision_id": 38,
+              "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "short": "133f371c",
+              "state": "2026-12-15T02:43:50Z",
+              "state_ts": 1797302630
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 38,
+              "ended": "2026-12-15T02:43:50Z",
+              "ended_ts": 1797302630,
+              "first_revision": 1,
+              "first_sha": "29590d1197f8ed23656e819d5f622c8c5d5de288",
+              "last_revision": 38,
+              "last_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "started": "2026-12-14T19:40:20Z",
+              "started_ts": 1797277220
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:40:20Z",
+              "period_start_ts": 1797277220,
+              "revision_id": 38,
+              "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "short": "133f371c",
+              "state": "2026-12-15T02:43:50Z",
+              "state_ts": 1797302630
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 38,
+              "ended": "2026-12-15T02:43:50Z",
+              "ended_ts": 1797302630,
+              "first_revision": 1,
+              "first_sha": "29590d1197f8ed23656e819d5f622c8c5d5de288",
+              "last_revision": 38,
+              "last_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "started": "2026-12-14T19:40:20Z",
+              "started_ts": 1797277220
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:40:20Z",
+              "period_start_ts": 1797277220,
+              "revision_id": 38,
+              "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "short": "133f371c",
+              "state": "2026-12-15T02:43:50Z",
+              "state_ts": 1797302630
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 38,
+              "ended": "2026-12-15T02:43:50Z",
+              "ended_ts": 1797302630,
+              "first_revision": 1,
+              "first_sha": "29590d1197f8ed23656e819d5f622c8c5d5de288",
+              "last_revision": 38,
+              "last_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "started": "2026-12-14T19:40:20Z",
+              "started_ts": 1797277220
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:40:20Z",
+              "period_start_ts": 1797277220,
+              "revision_id": 38,
+              "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "short": "133f371c",
+              "state": "2026-12-15T02:43:50Z",
+              "state_ts": 1797302630
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 38,
+              "ended": "2026-12-15T02:43:50Z",
+              "ended_ts": 1797302630,
+              "first_revision": 1,
+              "first_sha": "29590d1197f8ed23656e819d5f622c8c5d5de288",
+              "last_revision": 38,
+              "last_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+              "started": "2026-12-14T19:40:20Z",
+              "started_ts": 1797277220
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-14T19:40:20Z",
+          "author_ts": 1797277220,
+          "committer": "2026-12-14T19:40:20Z",
+          "committer_ts": 1797277220,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "29590d1197f8ed23656e819d5f622c8c5d5de288"
+        },
+        {
+          "author": "2026-12-14T19:42:38Z",
+          "author_ts": 1797277358,
+          "committer": "2026-12-14T19:42:38Z",
+          "committer_ts": 1797277358,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "29590d1197f8ed23656e819d5f622c8c5d5de288"
+          ],
+          "revision_id": 2,
+          "sha": "6bd147a6daa8972ebaee82b90962a4f58b754a8b"
+        },
+        {
+          "author": "2026-12-14T21:06:14Z",
+          "author_ts": 1797282374,
+          "committer": "2026-12-14T21:06:14Z",
+          "committer_ts": 1797282374,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "6bd147a6daa8972ebaee82b90962a4f58b754a8b"
+          ],
+          "revision_id": 3,
+          "sha": "f734bce9d0eac9a33c9df5dd90c03154df0bbb34"
+        },
+        {
+          "author": "2026-12-14T22:06:03Z",
+          "author_ts": 1797285963,
+          "committer": "2026-12-14T22:06:03Z",
+          "committer_ts": 1797285963,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "f734bce9d0eac9a33c9df5dd90c03154df0bbb34"
+          ],
+          "revision_id": 4,
+          "sha": "033fa2297565c6953488828deb32b446a0588e06"
+        },
+        {
+          "author": "2026-12-14T22:07:28Z",
+          "author_ts": 1797286048,
+          "committer": "2026-12-14T22:07:28Z",
+          "committer_ts": 1797286048,
+          "id": 5,
+          "parent_ids": [
+            4
+          ],
+          "parents": [
+            "033fa2297565c6953488828deb32b446a0588e06"
+          ],
+          "revision_id": 5,
+          "sha": "f930bdc18e59646e26da4ed8879ab54e21043b9d"
+        },
+        {
+          "author": "2026-12-14T22:32:58Z",
+          "author_ts": 1797287578,
+          "committer": "2026-12-14T22:32:58Z",
+          "committer_ts": 1797287578,
+          "id": 6,
+          "parent_ids": [
+            5
+          ],
+          "parents": [
+            "f930bdc18e59646e26da4ed8879ab54e21043b9d"
+          ],
+          "revision_id": 6,
+          "sha": "9f142dbafc6b410fcd1656df18e677100d6821a5"
+        },
+        {
+          "author": "2026-12-14T22:33:50Z",
+          "author_ts": 1797287630,
+          "committer": "2026-12-14T22:33:50Z",
+          "committer_ts": 1797287630,
+          "id": 7,
+          "parent_ids": [
+            6
+          ],
+          "parents": [
+            "9f142dbafc6b410fcd1656df18e677100d6821a5"
+          ],
+          "revision_id": 7,
+          "sha": "922dcbd10c070a72e885c932ad77f3fce9a813bd"
+        },
+        {
+          "author": "2026-12-14T22:37:42Z",
+          "author_ts": 1797287862,
+          "committer": "2026-12-14T22:37:42Z",
+          "committer_ts": 1797287862,
+          "id": 8,
+          "parent_ids": [
+            7
+          ],
+          "parents": [
+            "922dcbd10c070a72e885c932ad77f3fce9a813bd"
+          ],
+          "revision_id": 8,
+          "sha": "c47d9c434439f0888fbf0ed8786c077f8c4d8111"
+        },
+        {
+          "author": "2026-12-14T22:39:41Z",
+          "author_ts": 1797287981,
+          "committer": "2026-12-14T22:39:41Z",
+          "committer_ts": 1797287981,
+          "id": 9,
+          "parent_ids": [
+            8
+          ],
+          "parents": [
+            "c47d9c434439f0888fbf0ed8786c077f8c4d8111"
+          ],
+          "revision_id": 9,
+          "sha": "01a55f2607b5e1f730a2d8cdaeb46488eadf3150"
+        },
+        {
+          "author": "2026-12-14T22:44:21Z",
+          "author_ts": 1797288261,
+          "committer": "2026-12-14T22:44:21Z",
+          "committer_ts": 1797288261,
+          "id": 10,
+          "parent_ids": [
+            9
+          ],
+          "parents": [
+            "01a55f2607b5e1f730a2d8cdaeb46488eadf3150"
+          ],
+          "revision_id": 10,
+          "sha": "f108eb51e0904936766c2576a01b2324064ff2b3"
+        },
+        {
+          "author": "2026-12-14T22:46:44Z",
+          "author_ts": 1797288404,
+          "committer": "2026-12-14T22:46:44Z",
+          "committer_ts": 1797288404,
+          "id": 11,
+          "parent_ids": [
+            10
+          ],
+          "parents": [
+            "f108eb51e0904936766c2576a01b2324064ff2b3"
+          ],
+          "revision_id": 11,
+          "sha": "908e3a64493e308f22fe46aba0e05956724135a7"
+        },
+        {
+          "author": "2026-12-14T22:52:29Z",
+          "author_ts": 1797288749,
+          "committer": "2026-12-14T22:52:29Z",
+          "committer_ts": 1797288749,
+          "id": 12,
+          "parent_ids": [
+            11
+          ],
+          "parents": [
+            "908e3a64493e308f22fe46aba0e05956724135a7"
+          ],
+          "revision_id": 12,
+          "sha": "9019cc0eafac76dab0e06768c1efa66f7436b12a"
+        },
+        {
+          "author": "2026-12-14T23:01:30Z",
+          "author_ts": 1797289290,
+          "committer": "2026-12-14T23:01:30Z",
+          "committer_ts": 1797289290,
+          "id": 13,
+          "parent_ids": [
+            12
+          ],
+          "parents": [
+            "9019cc0eafac76dab0e06768c1efa66f7436b12a"
+          ],
+          "revision_id": 13,
+          "sha": "e7a030c50b3df65ddf995bb3c2929112f4f463ff"
+        },
+        {
+          "author": "2026-12-14T23:07:21Z",
+          "author_ts": 1797289641,
+          "committer": "2026-12-14T23:07:21Z",
+          "committer_ts": 1797289641,
+          "id": 14,
+          "parent_ids": [
+            13
+          ],
+          "parents": [
+            "e7a030c50b3df65ddf995bb3c2929112f4f463ff"
+          ],
+          "revision_id": 14,
+          "sha": "22e3ed0b091f42d0b9524354cb1ebbe2dfc693a9"
+        },
+        {
+          "author": "2026-12-14T23:16:48Z",
+          "author_ts": 1797290208,
+          "committer": "2026-12-14T23:16:48Z",
+          "committer_ts": 1797290208,
+          "id": 15,
+          "parent_ids": [
+            14
+          ],
+          "parents": [
+            "22e3ed0b091f42d0b9524354cb1ebbe2dfc693a9"
+          ],
+          "revision_id": 15,
+          "sha": "1e48e0333f6ff004b1c33b65f8aeadff57133941"
+        },
+        {
+          "author": "2026-12-14T23:17:40Z",
+          "author_ts": 1797290260,
+          "committer": "2026-12-14T23:17:40Z",
+          "committer_ts": 1797290260,
+          "id": 16,
+          "parent_ids": [
+            15
+          ],
+          "parents": [
+            "1e48e0333f6ff004b1c33b65f8aeadff57133941"
+          ],
+          "revision_id": 16,
+          "sha": "56bc88e25d97c011a0cc1b65d07ef9cd364fc859"
+        },
+        {
+          "author": "2026-12-14T23:25:26Z",
+          "author_ts": 1797290726,
+          "committer": "2026-12-14T23:25:26Z",
+          "committer_ts": 1797290726,
+          "id": 17,
+          "parent_ids": [
+            16
+          ],
+          "parents": [
+            "56bc88e25d97c011a0cc1b65d07ef9cd364fc859"
+          ],
+          "revision_id": 17,
+          "sha": "92d039eb2c9dc426b9759f5f8c0d8d4999c0d92b"
+        },
+        {
+          "author": "2026-12-14T23:25:41Z",
+          "author_ts": 1797290741,
+          "committer": "2026-12-14T23:25:41Z",
+          "committer_ts": 1797290741,
+          "id": 18,
+          "parent_ids": [
+            17
+          ],
+          "parents": [
+            "92d039eb2c9dc426b9759f5f8c0d8d4999c0d92b"
+          ],
+          "revision_id": 18,
+          "sha": "7c2cef26cf9dede3e51307eaa8142fc9def15fb7"
+        },
+        {
+          "author": "2026-12-14T23:27:13Z",
+          "author_ts": 1797290833,
+          "committer": "2026-12-14T23:27:13Z",
+          "committer_ts": 1797290833,
+          "id": 19,
+          "parent_ids": [
+            18
+          ],
+          "parents": [
+            "7c2cef26cf9dede3e51307eaa8142fc9def15fb7"
+          ],
+          "revision_id": 19,
+          "sha": "cefc654128ffe461fec0ea1edd086b4dd29b0be0"
+        },
+        {
+          "author": "2026-12-14T23:36:23Z",
+          "author_ts": 1797291383,
+          "committer": "2026-12-14T23:36:23Z",
+          "committer_ts": 1797291383,
+          "id": 20,
+          "parent_ids": [
+            19
+          ],
+          "parents": [
+            "cefc654128ffe461fec0ea1edd086b4dd29b0be0"
+          ],
+          "revision_id": 20,
+          "sha": "9795fa0a4a812228d4257d950dc7f6f2b876c521"
+        },
+        {
+          "author": "2026-12-14T23:45:55Z",
+          "author_ts": 1797291955,
+          "committer": "2026-12-14T23:45:55Z",
+          "committer_ts": 1797291955,
+          "id": 21,
+          "parent_ids": [
+            20
+          ],
+          "parents": [
+            "9795fa0a4a812228d4257d950dc7f6f2b876c521"
+          ],
+          "revision_id": 21,
+          "sha": "8577b1179387019b0f65d94eba5edc4ad0cf66ff"
+        },
+        {
+          "author": "2026-12-14T23:56:32Z",
+          "author_ts": 1797292592,
+          "committer": "2026-12-14T23:56:32Z",
+          "committer_ts": 1797292592,
+          "id": 22,
+          "parent_ids": [
+            21
+          ],
+          "parents": [
+            "8577b1179387019b0f65d94eba5edc4ad0cf66ff"
+          ],
+          "revision_id": 22,
+          "sha": "c2f3409d11d4b81fb92d30f0a8fcaf79fa3b4256"
+        },
+        {
+          "author": "2026-12-14T23:57:35Z",
+          "author_ts": 1797292655,
+          "committer": "2026-12-14T23:57:35Z",
+          "committer_ts": 1797292655,
+          "id": 23,
+          "parent_ids": [
+            22
+          ],
+          "parents": [
+            "c2f3409d11d4b81fb92d30f0a8fcaf79fa3b4256"
+          ],
+          "revision_id": 23,
+          "sha": "d912f1be45c92564d064fe4687cd145b4acc760c"
+        },
+        {
+          "author": "2026-12-15T00:06:45Z",
+          "author_ts": 1797293205,
+          "committer": "2026-12-15T00:06:45Z",
+          "committer_ts": 1797293205,
+          "id": 24,
+          "parent_ids": [
+            23
+          ],
+          "parents": [
+            "d912f1be45c92564d064fe4687cd145b4acc760c"
+          ],
+          "revision_id": 24,
+          "sha": "00d16d143bd2e9b00e2a66abfba00900bbe594b2"
+        },
+        {
+          "author": "2026-12-15T00:11:53Z",
+          "author_ts": 1797293513,
+          "committer": "2026-12-15T00:11:53Z",
+          "committer_ts": 1797293513,
+          "id": 25,
+          "parent_ids": [
+            24
+          ],
+          "parents": [
+            "00d16d143bd2e9b00e2a66abfba00900bbe594b2"
+          ],
+          "revision_id": 25,
+          "sha": "342ba3f4d4eaa87ecefbd0962187af85131698da"
+        },
+        {
+          "author": "2026-12-15T00:26:22Z",
+          "author_ts": 1797294382,
+          "committer": "2026-12-15T00:26:22Z",
+          "committer_ts": 1797294382,
+          "id": 26,
+          "parent_ids": [
+            25
+          ],
+          "parents": [
+            "342ba3f4d4eaa87ecefbd0962187af85131698da"
+          ],
+          "revision_id": 26,
+          "sha": "c34a25e47013aae26b91d8dbbffb8ec025a7fbcc"
+        },
+        {
+          "author": "2026-12-15T00:27:40Z",
+          "author_ts": 1797294460,
+          "committer": "2026-12-15T00:27:40Z",
+          "committer_ts": 1797294460,
+          "id": 27,
+          "parent_ids": [
+            26
+          ],
+          "parents": [
+            "c34a25e47013aae26b91d8dbbffb8ec025a7fbcc"
+          ],
+          "revision_id": 27,
+          "sha": "8e5b439de88bde39782c5f1b47c3e8ec1c04f55b"
+        },
+        {
+          "author": "2026-12-15T00:36:39Z",
+          "author_ts": 1797294999,
+          "committer": "2026-12-15T00:36:39Z",
+          "committer_ts": 1797294999,
+          "id": 28,
+          "parent_ids": [
+            27
+          ],
+          "parents": [
+            "8e5b439de88bde39782c5f1b47c3e8ec1c04f55b"
+          ],
+          "revision_id": 28,
+          "sha": "fb9a11519dfa763a9cf2faac4aea57c9be1d0176"
+        },
+        {
+          "author": "2026-12-15T00:43:36Z",
+          "author_ts": 1797295416,
+          "committer": "2026-12-15T00:43:36Z",
+          "committer_ts": 1797295416,
+          "id": 29,
+          "parent_ids": [
+            28
+          ],
+          "parents": [
+            "fb9a11519dfa763a9cf2faac4aea57c9be1d0176"
+          ],
+          "revision_id": 29,
+          "sha": "b40dd59bf0e86e502055e12976206f36822598c6"
+        },
+        {
+          "author": "2026-12-15T00:53:30Z",
+          "author_ts": 1797296010,
+          "committer": "2026-12-15T00:53:30Z",
+          "committer_ts": 1797296010,
+          "id": 30,
+          "parent_ids": [
+            29
+          ],
+          "parents": [
+            "b40dd59bf0e86e502055e12976206f36822598c6"
+          ],
+          "revision_id": 30,
+          "sha": "5f2f6aacb83f8f71bc56b54ead645e92bc593cca"
+        },
+        {
+          "author": "2026-12-15T00:54:37Z",
+          "author_ts": 1797296077,
+          "committer": "2026-12-15T00:54:37Z",
+          "committer_ts": 1797296077,
+          "id": 31,
+          "parent_ids": [
+            30
+          ],
+          "parents": [
+            "5f2f6aacb83f8f71bc56b54ead645e92bc593cca"
+          ],
+          "revision_id": 31,
+          "sha": "a8d67d22b0ea59741d5ac81fb8712932f7b46586"
+        },
+        {
+          "author": "2026-12-15T01:10:25Z",
+          "author_ts": 1797297025,
+          "committer": "2026-12-15T01:10:25Z",
+          "committer_ts": 1797297025,
+          "id": 32,
+          "parent_ids": [
+            31
+          ],
+          "parents": [
+            "a8d67d22b0ea59741d5ac81fb8712932f7b46586"
+          ],
+          "revision_id": 32,
+          "sha": "389edce0e41e0e2a9d2f0ba30a1fb537d84ca880"
+        },
+        {
+          "author": "2026-12-15T01:11:32Z",
+          "author_ts": 1797297092,
+          "committer": "2026-12-15T01:11:32Z",
+          "committer_ts": 1797297092,
+          "id": 33,
+          "parent_ids": [
+            32
+          ],
+          "parents": [
+            "389edce0e41e0e2a9d2f0ba30a1fb537d84ca880"
+          ],
+          "revision_id": 33,
+          "sha": "69b9a2b4df15ce8d668b8465be272650c1b41e25"
+        },
+        {
+          "author": "2026-12-15T01:23:06Z",
+          "author_ts": 1797297786,
+          "committer": "2026-12-15T01:23:06Z",
+          "committer_ts": 1797297786,
+          "id": 34,
+          "parent_ids": [
+            33
+          ],
+          "parents": [
+            "69b9a2b4df15ce8d668b8465be272650c1b41e25"
+          ],
+          "revision_id": 34,
+          "sha": "5ba6566132d39130e07d191e759cb134ce504d5b"
+        },
+        {
+          "author": "2026-12-15T01:44:25Z",
+          "author_ts": 1797299065,
+          "committer": "2026-12-15T01:44:25Z",
+          "committer_ts": 1797299065,
+          "id": 35,
+          "parent_ids": [
+            34
+          ],
+          "parents": [
+            "5ba6566132d39130e07d191e759cb134ce504d5b"
+          ],
+          "revision_id": 35,
+          "sha": "9c2e41b4b120c970aa71d04aa00126ec90f40c4d"
+        },
+        {
+          "author": "2026-12-15T01:46:25Z",
+          "author_ts": 1797299185,
+          "committer": "2026-12-15T01:46:25Z",
+          "committer_ts": 1797299185,
+          "id": 36,
+          "parent_ids": [
+            35
+          ],
+          "parents": [
+            "9c2e41b4b120c970aa71d04aa00126ec90f40c4d"
+          ],
+          "revision_id": 36,
+          "sha": "b7e5be093304741be8121b54648108f51a0a1fb2"
+        },
+        {
+          "author": "2026-12-15T01:54:35Z",
+          "author_ts": 1797299675,
+          "committer": "2026-12-15T01:54:35Z",
+          "committer_ts": 1797299675,
+          "id": 37,
+          "parent_ids": [
+            36
+          ],
+          "parents": [
+            "b7e5be093304741be8121b54648108f51a0a1fb2"
+          ],
+          "revision_id": 37,
+          "sha": "3c21b3b2b73bbfa1d3f5cfbeabbf5d80d11889de"
+        },
+        {
+          "author": "2026-12-15T02:43:50Z",
+          "author_ts": 1797302630,
+          "committer": "2026-12-15T02:43:50Z",
+          "committer_ts": 1797302630,
+          "id": 38,
+          "parent_ids": [
+            37
+          ],
+          "parents": [
+            "3c21b3b2b73bbfa1d3f5cfbeabbf5d80d11889de"
+          ],
+          "revision_id": 38,
+          "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-numrust",
+      "traversal": "git log 133f371c30fcd17aeb6d24332f56038f8d68b3a2 (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "a8b0ed3ca10908ecaeccf7ad64e35567746dc8c73a4654587f1b8d42a2654a1f",
+          "cache_key": {
+            "commit_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-pacn",
+            "repo_identity": "ldlt-pacn",
+            "repository": "ldlt-pacn",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5"
+          },
+          "measured_at": "2026-12-16T22:14:41Z",
+          "measured_at_ts": 1797459281,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-pacn",
+      "path": "/Users/jarad/git/ldlt-pacn",
+      "ref": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:57:17Z",
+              "period_start_ts": 1797278237,
+              "revision_id": 15,
+              "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "short": "b9a150fb",
+              "state": "2026-12-14T20:30:38Z",
+              "state_ts": 1797280238
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 15,
+              "ended": "2026-12-14T20:30:38Z",
+              "ended_ts": 1797280238,
+              "first_revision": 1,
+              "first_sha": "98cd0229b25437c6b1b6a36a335e5d99fac24536",
+              "last_revision": 15,
+              "last_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "started": "2026-12-14T19:57:17Z",
+              "started_ts": 1797278237
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:57:17Z",
+              "period_start_ts": 1797278237,
+              "revision_id": 15,
+              "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "short": "b9a150fb",
+              "state": "2026-12-14T20:30:38Z",
+              "state_ts": 1797280238
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 15,
+              "ended": "2026-12-14T20:30:38Z",
+              "ended_ts": 1797280238,
+              "first_revision": 1,
+              "first_sha": "98cd0229b25437c6b1b6a36a335e5d99fac24536",
+              "last_revision": 15,
+              "last_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "started": "2026-12-14T19:57:17Z",
+              "started_ts": 1797278237
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:57:17Z",
+              "period_start_ts": 1797278237,
+              "revision_id": 15,
+              "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "short": "b9a150fb",
+              "state": "2026-12-14T20:30:38Z",
+              "state_ts": 1797280238
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 15,
+              "ended": "2026-12-14T20:30:38Z",
+              "ended_ts": 1797280238,
+              "first_revision": 1,
+              "first_sha": "98cd0229b25437c6b1b6a36a335e5d99fac24536",
+              "last_revision": 15,
+              "last_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "started": "2026-12-14T19:57:17Z",
+              "started_ts": 1797278237
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:57:17Z",
+              "period_start_ts": 1797278237,
+              "revision_id": 15,
+              "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "short": "b9a150fb",
+              "state": "2026-12-14T20:30:38Z",
+              "state_ts": 1797280238
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 15,
+              "ended": "2026-12-14T20:30:38Z",
+              "ended_ts": 1797280238,
+              "first_revision": 1,
+              "first_sha": "98cd0229b25437c6b1b6a36a335e5d99fac24536",
+              "last_revision": 15,
+              "last_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "started": "2026-12-14T19:57:17Z",
+              "started_ts": 1797278237
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:57:17Z",
+              "period_start_ts": 1797278237,
+              "revision_id": 15,
+              "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "short": "b9a150fb",
+              "state": "2026-12-14T20:30:38Z",
+              "state_ts": 1797280238
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 15,
+              "ended": "2026-12-14T20:30:38Z",
+              "ended_ts": 1797280238,
+              "first_revision": 1,
+              "first_sha": "98cd0229b25437c6b1b6a36a335e5d99fac24536",
+              "last_revision": 15,
+              "last_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "started": "2026-12-14T19:57:17Z",
+              "started_ts": 1797278237
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-14T19:57:17Z",
+              "period_start_ts": 1797278237,
+              "revision_id": 15,
+              "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "short": "b9a150fb",
+              "state": "2026-12-14T20:30:38Z",
+              "state_ts": 1797280238
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 15,
+              "ended": "2026-12-14T20:30:38Z",
+              "ended_ts": 1797280238,
+              "first_revision": 1,
+              "first_sha": "98cd0229b25437c6b1b6a36a335e5d99fac24536",
+              "last_revision": 15,
+              "last_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+              "started": "2026-12-14T19:57:17Z",
+              "started_ts": 1797278237
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-14T19:57:17Z",
+          "author_ts": 1797278237,
+          "committer": "2026-12-14T19:57:17Z",
+          "committer_ts": 1797278237,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "98cd0229b25437c6b1b6a36a335e5d99fac24536"
+        },
+        {
+          "author": "2026-12-14T20:00:21Z",
+          "author_ts": 1797278421,
+          "committer": "2026-12-14T20:00:21Z",
+          "committer_ts": 1797278421,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "98cd0229b25437c6b1b6a36a335e5d99fac24536"
+          ],
+          "revision_id": 2,
+          "sha": "d441a771ddca7cb1a934658a572b7f11dfc6797b"
+        },
+        {
+          "author": "2026-12-14T20:01:57Z",
+          "author_ts": 1797278517,
+          "committer": "2026-12-14T20:01:57Z",
+          "committer_ts": 1797278517,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "d441a771ddca7cb1a934658a572b7f11dfc6797b"
+          ],
+          "revision_id": 3,
+          "sha": "55eb0aebd0c2cb4813715faaf6251d0f03ad416f"
+        },
+        {
+          "author": "2026-12-14T20:03:13Z",
+          "author_ts": 1797278593,
+          "committer": "2026-12-14T20:03:13Z",
+          "committer_ts": 1797278593,
+          "id": 4,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "d441a771ddca7cb1a934658a572b7f11dfc6797b"
+          ],
+          "revision_id": 4,
+          "sha": "802e15c9aede4b19d68ab77f0206b9ea4f0daa2b"
+        },
+        {
+          "author": "2026-12-14T20:06:01Z",
+          "author_ts": 1797278761,
+          "committer": "2026-12-14T20:06:01Z",
+          "committer_ts": 1797278761,
+          "id": 5,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "d441a771ddca7cb1a934658a572b7f11dfc6797b"
+          ],
+          "revision_id": 5,
+          "sha": "97c08d589d0594a78046444ea648434e5e84bae4"
+        },
+        {
+          "author": "2026-12-14T20:06:13Z",
+          "author_ts": 1797278773,
+          "committer": "2026-12-14T20:06:13Z",
+          "committer_ts": 1797278773,
+          "id": 6,
+          "parent_ids": [
+            7,
+            5
+          ],
+          "parents": [
+            "ac479f9d3e56d13fe85daf23e625a5c5f208ea38",
+            "97c08d589d0594a78046444ea648434e5e84bae4"
+          ],
+          "revision_id": 6,
+          "sha": "9bf39189e5ebf464685fc790cd67201886157e90"
+        },
+        {
+          "author": "2026-12-14T20:06:13Z",
+          "author_ts": 1797278773,
+          "committer": "2026-12-14T20:06:13Z",
+          "committer_ts": 1797278773,
+          "id": 7,
+          "parent_ids": [
+            8,
+            4
+          ],
+          "parents": [
+            "dbf41c9930b84a20e4b230b623bae3742d6c2ece",
+            "802e15c9aede4b19d68ab77f0206b9ea4f0daa2b"
+          ],
+          "revision_id": 7,
+          "sha": "ac479f9d3e56d13fe85daf23e625a5c5f208ea38"
+        },
+        {
+          "author": "2026-12-14T20:06:13Z",
+          "author_ts": 1797278773,
+          "committer": "2026-12-14T20:06:13Z",
+          "committer_ts": 1797278773,
+          "id": 8,
+          "parent_ids": [
+            2,
+            3
+          ],
+          "parents": [
+            "d441a771ddca7cb1a934658a572b7f11dfc6797b",
+            "55eb0aebd0c2cb4813715faaf6251d0f03ad416f"
+          ],
+          "revision_id": 8,
+          "sha": "dbf41c9930b84a20e4b230b623bae3742d6c2ece"
+        },
+        {
+          "author": "2026-12-14T20:06:29Z",
+          "author_ts": 1797278789,
+          "committer": "2026-12-14T20:06:29Z",
+          "committer_ts": 1797278789,
+          "id": 9,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "d441a771ddca7cb1a934658a572b7f11dfc6797b"
+          ],
+          "revision_id": 9,
+          "sha": "a1258a046b6424e7fde85bcea05c71781a1dbb79"
+        },
+        {
+          "author": "2026-12-14T20:06:43Z",
+          "author_ts": 1797278803,
+          "committer": "2026-12-14T20:06:43Z",
+          "committer_ts": 1797278803,
+          "id": 10,
+          "parent_ids": [
+            6,
+            9
+          ],
+          "parents": [
+            "9bf39189e5ebf464685fc790cd67201886157e90",
+            "a1258a046b6424e7fde85bcea05c71781a1dbb79"
+          ],
+          "revision_id": 10,
+          "sha": "644bffbaca3504c87116b658fef4c6141a02a955"
+        },
+        {
+          "author": "2026-12-14T20:07:07Z",
+          "author_ts": 1797278827,
+          "committer": "2026-12-14T20:07:07Z",
+          "committer_ts": 1797278827,
+          "id": 11,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "d441a771ddca7cb1a934658a572b7f11dfc6797b"
+          ],
+          "revision_id": 11,
+          "sha": "cedf9dca140a8ad01aa4e0dc566bab7904aedb41"
+        },
+        {
+          "author": "2026-12-14T20:07:49Z",
+          "author_ts": 1797278869,
+          "committer": "2026-12-14T20:07:49Z",
+          "committer_ts": 1797278869,
+          "id": 12,
+          "parent_ids": [
+            10,
+            11
+          ],
+          "parents": [
+            "644bffbaca3504c87116b658fef4c6141a02a955",
+            "cedf9dca140a8ad01aa4e0dc566bab7904aedb41"
+          ],
+          "revision_id": 12,
+          "sha": "daf2af79698eeec8807d33247af32434678b0b3f"
+        },
+        {
+          "author": "2026-12-14T20:09:05Z",
+          "author_ts": 1797278945,
+          "committer": "2026-12-14T20:09:05Z",
+          "committer_ts": 1797278945,
+          "id": 13,
+          "parent_ids": [
+            12
+          ],
+          "parents": [
+            "daf2af79698eeec8807d33247af32434678b0b3f"
+          ],
+          "revision_id": 13,
+          "sha": "40348f78d5fb2f3f7f6bcdee11c3de46531ecbdf"
+        },
+        {
+          "author": "2026-12-14T20:13:29Z",
+          "author_ts": 1797279209,
+          "committer": "2026-12-14T20:13:29Z",
+          "committer_ts": 1797279209,
+          "id": 14,
+          "parent_ids": [
+            13
+          ],
+          "parents": [
+            "40348f78d5fb2f3f7f6bcdee11c3de46531ecbdf"
+          ],
+          "revision_id": 14,
+          "sha": "58a4d52a35a1d7013fcb96c441f2bf77fda19333"
+        },
+        {
+          "author": "2026-12-14T20:30:38Z",
+          "author_ts": 1797280238,
+          "committer": "2026-12-14T20:30:38Z",
+          "committer_ts": 1797280238,
+          "id": 15,
+          "parent_ids": [
+            14
+          ],
+          "parents": [
+            "58a4d52a35a1d7013fcb96c441f2bf77fda19333"
+          ],
+          "revision_id": 15,
+          "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-pacn",
+      "traversal": "git log b9a150fb2431720548fa93d314d2cb2dda6aafd5 (full ancestry)"
+    },
+    {
+      "empty": false,
+      "head_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+      "horizon": "2026-12-16T22:02:56Z",
+      "horizon_ts": 1797458576,
+      "measurements": [
+        {
+          "artifact_digest": "e0f8a448a4b1f70bb9900b83e20a896e88ad4c617a8f7562f5eb6553e877104f",
+          "cache_key": {
+            "commit_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-sql",
+            "repo_identity": "ldlt-sql",
+            "repository": "ldlt-sql",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "24639c317fbc190645eaeb7e98aff8baf4704745"
+          },
+          "measured_at": "2026-12-16T22:14:41Z",
+          "measured_at_ts": 1797459281,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-sql",
+      "path": "/Users/jarad/git/ldlt-sql",
+      "ref": "24639c317fbc190645eaeb7e98aff8baf4704745",
+      "resolutions": [
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T09:21:59Z",
+              "period_end_ts": 1797326519,
+              "period_start": "2026-12-12T00:43:56Z",
+              "period_start_ts": 1797036236,
+              "revision_id": 2,
+              "sha": "b4d0b94676d595fcb6fa5f83f4d1577a36336457",
+              "short": "b4d0b946",
+              "state": "2026-12-12T00:45:10Z",
+              "state_ts": 1797036310
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T09:21:59Z",
+              "period_start_ts": 1797326519,
+              "revision_id": 4,
+              "sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "short": "24639c31",
+              "state": "2026-12-15T09:21:59Z",
+              "state_ts": 1797326519
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 2,
+              "ended": "2026-12-12T00:45:10Z",
+              "ended_ts": 1797036310,
+              "first_revision": 1,
+              "first_sha": "b597379f5be61e22500537bea6c702d58a0f780c",
+              "last_revision": 2,
+              "last_sha": "b4d0b94676d595fcb6fa5f83f4d1577a36336457",
+              "started": "2026-12-12T00:43:56Z",
+              "started_ts": 1797036236
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-15T09:21:59Z",
+              "ended_ts": 1797326519,
+              "first_revision": 3,
+              "first_sha": "0392211eab95cc6863d3b56444f58990994291e0",
+              "last_revision": 4,
+              "last_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "started": "2026-12-15T09:10:32Z",
+              "started_ts": 1797325832
+            }
+          ],
+          "resolution": "1h",
+          "seconds": 3600
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T09:21:59Z",
+              "period_end_ts": 1797326519,
+              "period_start": "2026-12-12T00:43:56Z",
+              "period_start_ts": 1797036236,
+              "revision_id": 2,
+              "sha": "b4d0b94676d595fcb6fa5f83f4d1577a36336457",
+              "short": "b4d0b946",
+              "state": "2026-12-12T00:45:10Z",
+              "state_ts": 1797036310
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T09:21:59Z",
+              "period_start_ts": 1797326519,
+              "revision_id": 4,
+              "sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "short": "24639c31",
+              "state": "2026-12-15T09:21:59Z",
+              "state_ts": 1797326519
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 2,
+              "ended": "2026-12-12T00:45:10Z",
+              "ended_ts": 1797036310,
+              "first_revision": 1,
+              "first_sha": "b597379f5be61e22500537bea6c702d58a0f780c",
+              "last_revision": 2,
+              "last_sha": "b4d0b94676d595fcb6fa5f83f4d1577a36336457",
+              "started": "2026-12-12T00:43:56Z",
+              "started_ts": 1797036236
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-15T09:21:59Z",
+              "ended_ts": 1797326519,
+              "first_revision": 3,
+              "first_sha": "0392211eab95cc6863d3b56444f58990994291e0",
+              "last_revision": 4,
+              "last_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "started": "2026-12-15T09:10:32Z",
+              "started_ts": 1797325832
+            }
+          ],
+          "resolution": "1d",
+          "seconds": 86400
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-15T09:21:59Z",
+              "period_end_ts": 1797326519,
+              "period_start": "2026-12-12T00:43:56Z",
+              "period_start_ts": 1797036236,
+              "revision_id": 2,
+              "sha": "b4d0b94676d595fcb6fa5f83f4d1577a36336457",
+              "short": "b4d0b946",
+              "state": "2026-12-12T00:45:10Z",
+              "state_ts": 1797036310
+            },
+            {
+              "burst_index": 1,
+              "is_genesis": false,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-15T09:21:59Z",
+              "period_start_ts": 1797326519,
+              "revision_id": 4,
+              "sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "short": "24639c31",
+              "state": "2026-12-15T09:21:59Z",
+              "state_ts": 1797326519
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 2,
+              "ended": "2026-12-12T00:45:10Z",
+              "ended_ts": 1797036310,
+              "first_revision": 1,
+              "first_sha": "b597379f5be61e22500537bea6c702d58a0f780c",
+              "last_revision": 2,
+              "last_sha": "b4d0b94676d595fcb6fa5f83f4d1577a36336457",
+              "started": "2026-12-12T00:43:56Z",
+              "started_ts": 1797036236
+            },
+            {
+              "commit_count": 2,
+              "ended": "2026-12-15T09:21:59Z",
+              "ended_ts": 1797326519,
+              "first_revision": 3,
+              "first_sha": "0392211eab95cc6863d3b56444f58990994291e0",
+              "last_revision": 4,
+              "last_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "started": "2026-12-15T09:10:32Z",
+              "started_ts": 1797325832
+            }
+          ],
+          "resolution": "2d",
+          "seconds": 172800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T00:43:56Z",
+              "period_start_ts": 1797036236,
+              "revision_id": 4,
+              "sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "short": "24639c31",
+              "state": "2026-12-15T09:21:59Z",
+              "state_ts": 1797326519
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-15T09:21:59Z",
+              "ended_ts": 1797326519,
+              "first_revision": 1,
+              "first_sha": "b597379f5be61e22500537bea6c702d58a0f780c",
+              "last_revision": 4,
+              "last_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "started": "2026-12-12T00:43:56Z",
+              "started_ts": 1797036236
+            }
+          ],
+          "resolution": "7d",
+          "seconds": 604800
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T00:43:56Z",
+              "period_start_ts": 1797036236,
+              "revision_id": 4,
+              "sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "short": "24639c31",
+              "state": "2026-12-15T09:21:59Z",
+              "state_ts": 1797326519
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-15T09:21:59Z",
+              "ended_ts": 1797326519,
+              "first_revision": 1,
+              "first_sha": "b597379f5be61e22500537bea6c702d58a0f780c",
+              "last_revision": 4,
+              "last_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "started": "2026-12-12T00:43:56Z",
+              "started_ts": 1797036236
+            }
+          ],
+          "resolution": "30d",
+          "seconds": 2592000
+        },
+        {
+          "anchors": [
+            {
+              "burst_index": 0,
+              "is_genesis": true,
+              "period_end": "2026-12-16T22:02:56Z",
+              "period_end_ts": 1797458576,
+              "period_start": "2026-12-12T00:43:56Z",
+              "period_start_ts": 1797036236,
+              "revision_id": 4,
+              "sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "short": "24639c31",
+              "state": "2026-12-15T09:21:59Z",
+              "state_ts": 1797326519
+            }
+          ],
+          "bursts": [
+            {
+              "commit_count": 4,
+              "ended": "2026-12-15T09:21:59Z",
+              "ended_ts": 1797326519,
+              "first_revision": 1,
+              "first_sha": "b597379f5be61e22500537bea6c702d58a0f780c",
+              "last_revision": 4,
+              "last_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+              "started": "2026-12-12T00:43:56Z",
+              "started_ts": 1797036236
+            }
+          ],
+          "resolution": "90d",
+          "seconds": 7776000
+        }
+      ],
+      "revisions": [
+        {
+          "author": "2026-12-12T00:43:56Z",
+          "author_ts": 1797036236,
+          "committer": "2026-12-12T00:43:56Z",
+          "committer_ts": 1797036236,
+          "id": 1,
+          "parent_ids": [],
+          "parents": [],
+          "revision_id": 1,
+          "sha": "b597379f5be61e22500537bea6c702d58a0f780c"
+        },
+        {
+          "author": "2026-12-12T00:45:10Z",
+          "author_ts": 1797036310,
+          "committer": "2026-12-12T00:45:10Z",
+          "committer_ts": 1797036310,
+          "id": 2,
+          "parent_ids": [
+            1
+          ],
+          "parents": [
+            "b597379f5be61e22500537bea6c702d58a0f780c"
+          ],
+          "revision_id": 2,
+          "sha": "b4d0b94676d595fcb6fa5f83f4d1577a36336457"
+        },
+        {
+          "author": "2026-12-15T09:10:32Z",
+          "author_ts": 1797325832,
+          "committer": "2026-12-15T09:10:32Z",
+          "committer_ts": 1797325832,
+          "id": 3,
+          "parent_ids": [
+            2
+          ],
+          "parents": [
+            "b4d0b94676d595fcb6fa5f83f4d1577a36336457"
+          ],
+          "revision_id": 3,
+          "sha": "0392211eab95cc6863d3b56444f58990994291e0"
+        },
+        {
+          "author": "2026-12-15T09:21:59Z",
+          "author_ts": 1797326519,
+          "committer": "2026-12-15T09:21:59Z",
+          "committer_ts": 1797326519,
+          "id": 4,
+          "parent_ids": [
+            3
+          ],
+          "parents": [
+            "0392211eab95cc6863d3b56444f58990994291e0"
+          ],
+          "revision_id": 4,
+          "sha": "24639c317fbc190645eaeb7e98aff8baf4704745"
+        }
+      ],
+      "shallow": false,
+      "slug": "ldlt-sql",
+      "traversal": "git log 24639c317fbc190645eaeb7e98aff8baf4704745 (full ancestry)"
     }
   ],
   "schema": "grail-index-v1"

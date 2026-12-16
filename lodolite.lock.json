@@ -1,0 +1,1176 @@
+{
+  "digest": "5bc8349558810ea13ec6b7ce9245f59849f033cb894b0cf90f1d59b2fc1f552f",
+  "exceptions": [
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-arm"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-brix"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-games"
+    },
+    {
+      "kind": "unavailable",
+      "message": "no local checkout found for github.com/jpeckenpaugh/ldlt-gfy (remote acquisition is not available)",
+      "repo": "ldlt-gfy"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-gkern"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-gpu"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-kiln"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-limpia-rs"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-npu"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-pacn"
+    },
+    {
+      "kind": "release_fallback",
+      "message": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+      "repo": "ldlt-sql"
+    }
+  ],
+  "horizon": "2026-12-16T22:02:56Z",
+  "horizon_ts": 1797458576,
+  "manifest_digest": "53832a6b191f46f3f2f07654b575938ed822951dca6cc0ec0198dd0d11b53216",
+  "manifest_name": "lodolite-v0.2",
+  "measurement_config": {
+    "extractor_version": "0.4.0",
+    "graph_format": "gfy-graph-v1",
+    "rules_hash": "lodolite-v0.2"
+  },
+  "release_line": "0.2",
+  "repositories": [
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 23,
+      "digest": "ec41346d8fdd4823d873e3c1c1323d3fda04f068861f8912de92e789c8be8a9d",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-arm",
+      "measurement": {
+        "artifact_digest": "b508ec15f6e5b0964b61409a5d6afa0b7849590ab3c8c8c1dae3595af591d30d",
+        "cache_key": {
+          "commit_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-arm",
+          "repo_identity": "ldlt-arm",
+          "repository": "ldlt-arm",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "3d99d79f579bed4062f66adb73312926adbe0a14"
+        },
+        "measured_at": "2026-12-16T22:14:10Z",
+        "measured_at_ts": 1797459250,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "b508ec15f6e5b0964b61409a5d6afa0b7849590ab3c8c8c1dae3595af591d30d",
+          "cache_key": {
+            "commit_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-arm",
+            "repo_identity": "ldlt-arm",
+            "repository": "ldlt-arm",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "3d99d79f579bed4062f66adb73312926adbe0a14"
+          },
+          "measured_at": "2026-12-16T22:14:10Z",
+          "measured_at_ts": 1797459250,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-arm",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-arm",
+      "published_at": "2026-12-14T12:18:00Z",
+      "repository": "jpeckenpaugh/ldlt-arm",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-14T12:18:00Z",
+        "published_at_ts": 1797250680,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+        "tag": null
+      },
+      "selected_sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+      "sha": "3d99d79f579bed4062f66adb73312926adbe0a14",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-arm",
+        "kind": "repository",
+        "local_path": "../ldlt-arm",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-arm",
+        "url": "https://github.com/jpeckenpaugh/ldlt-arm"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-arm",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-arm"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 25,
+      "digest": "5d6b3d9cc61e24fe519db381bc98bf1b03d089e33991fc56db866d5f42bc82c1",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-brix",
+      "measurement": {
+        "artifact_digest": "d80825c9d358f8c2e11be06bba802d4f00e44e0f6f3f8b6a508e62ec364e1009",
+        "cache_key": {
+          "commit_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-brix",
+          "repo_identity": "ldlt-brix",
+          "repository": "ldlt-brix",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517"
+        },
+        "measured_at": "2026-12-16T22:14:12Z",
+        "measured_at_ts": 1797459252,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "d80825c9d358f8c2e11be06bba802d4f00e44e0f6f3f8b6a508e62ec364e1009",
+          "cache_key": {
+            "commit_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-brix",
+            "repo_identity": "ldlt-brix",
+            "repository": "ldlt-brix",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517"
+          },
+          "measured_at": "2026-12-16T22:14:12Z",
+          "measured_at_ts": 1797459252,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-brix",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-brix",
+      "published_at": "2026-12-14T10:48:09Z",
+      "repository": "jpeckenpaugh/ldlt-brix",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-14T10:48:09Z",
+        "published_at_ts": 1797245289,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+        "tag": null
+      },
+      "selected_sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+      "sha": "1844cb62c75f50ef1ec3bca0c32997bda41c2517",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-brix",
+        "kind": "repository",
+        "local_path": "../ldlt-brix",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-brix",
+        "url": "https://github.com/jpeckenpaugh/ldlt-brix"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-brix",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-brix"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 3,
+      "digest": "f4ca65e96a4ac68001251e3e61acc98ce018ff90d0c7a3838d988d9cf09c3210",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-fiveseven",
+      "measurement": {
+        "artifact_digest": "d6c23f3e5457ae08674d770eabb95433f08b607e3172cbf55b733a26b2753729",
+        "cache_key": {
+          "commit_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-fiveseven",
+          "repo_identity": "ldlt-fiveseven",
+          "repository": "ldlt-fiveseven",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a"
+        },
+        "measured_at": "2026-12-16T22:14:13Z",
+        "measured_at_ts": 1797459253,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "d6c23f3e5457ae08674d770eabb95433f08b607e3172cbf55b733a26b2753729",
+          "cache_key": {
+            "commit_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-fiveseven",
+            "repo_identity": "ldlt-fiveseven",
+            "repository": "ldlt-fiveseven",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a"
+          },
+          "measured_at": "2026-12-16T22:14:13Z",
+          "measured_at_ts": 1797459253,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-fiveseven",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-fiveseven",
+      "published_at": "2026-12-15T03:44:02Z",
+      "repository": "jpeckenpaugh/ldlt-fiveseven",
+      "selected_revision": {
+        "publication_source": "annotated_tag",
+        "published_at": "2026-12-15T03:44:02Z",
+        "published_at_ts": 1797306242,
+        "reason": "highest stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z",
+        "ref": "v0.2.0",
+        "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+        "tag": "v0.2.0"
+      },
+      "selected_sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+      "sha": "f6aa9bf8ca4a658d544dce817f292e1f4ea3067a",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-fiveseven",
+        "kind": "repository",
+        "local_path": "../ldlt-fiveseven",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-fiveseven",
+        "url": "https://github.com/jpeckenpaugh/ldlt-fiveseven"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-fiveseven",
+      "status": "available",
+      "tag": "v0.2.0",
+      "url": "https://github.com/jpeckenpaugh/ldlt-fiveseven"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 3,
+      "digest": "0b7eb9b0c823cac7efb11bd0ffa47197eeffdade2f430cac5ca5d92b37427452",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-games",
+      "measurement": {
+        "artifact_digest": "58e968917f351c939638974dafd729e69a72ba10b17b2905965479971f191372",
+        "cache_key": {
+          "commit_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-games",
+          "repo_identity": "ldlt-games",
+          "repository": "ldlt-games",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "1d137954d863b3cab04f63678c9eb580274617af"
+        },
+        "measured_at": "2026-12-16T22:14:13Z",
+        "measured_at_ts": 1797459253,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "58e968917f351c939638974dafd729e69a72ba10b17b2905965479971f191372",
+          "cache_key": {
+            "commit_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-games",
+            "repo_identity": "ldlt-games",
+            "repository": "ldlt-games",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "1d137954d863b3cab04f63678c9eb580274617af"
+          },
+          "measured_at": "2026-12-16T22:14:13Z",
+          "measured_at_ts": 1797459253,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-games",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-games",
+      "published_at": "2026-12-14T09:23:43Z",
+      "repository": "jpeckenpaugh/ldlt-games",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-14T09:23:43Z",
+        "published_at_ts": 1797240223,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "1d137954d863b3cab04f63678c9eb580274617af",
+        "tag": null
+      },
+      "selected_sha": "1d137954d863b3cab04f63678c9eb580274617af",
+      "sha": "1d137954d863b3cab04f63678c9eb580274617af",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-games",
+        "kind": "repository",
+        "local_path": "../ldlt-games",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-games",
+        "url": "https://github.com/jpeckenpaugh/ldlt-games"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-games",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-games"
+    },
+    {
+      "availability": {
+        "available": false,
+        "reason": "no local checkout found for github.com/jpeckenpaugh/ldlt-gfy (remote acquisition is not available)",
+        "status": "unavailable"
+      },
+      "available": false,
+      "commit_count": null,
+      "digest": null,
+      "empty": null,
+      "host": "github.com",
+      "local_path": null,
+      "measurement": null,
+      "measurements": [],
+      "name": "ldlt-gfy",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": null,
+      "published_at": null,
+      "repository": "jpeckenpaugh/ldlt-gfy",
+      "selected_revision": null,
+      "selected_sha": null,
+      "sha": null,
+      "shallow": null,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-gfy",
+        "kind": "repository",
+        "local_path": null,
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-gfy",
+        "url": "https://github.com/jpeckenpaugh/ldlt-gfy"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-gfy",
+      "status": "unavailable",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-gfy"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 9,
+      "digest": "0cd42a4112da0419923c5b4844770837d1640211dff16ad6e991b050cb11612f",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-gkern",
+      "measurement": {
+        "artifact_digest": "094d450168f54bbbc3fd83fe82eb2824304092d58941828483da0bbfaa5b8002",
+        "cache_key": {
+          "commit_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-gkern",
+          "repo_identity": "ldlt-gkern",
+          "repository": "ldlt-gkern",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851"
+        },
+        "measured_at": "2026-12-16T22:14:14Z",
+        "measured_at_ts": 1797459254,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "094d450168f54bbbc3fd83fe82eb2824304092d58941828483da0bbfaa5b8002",
+          "cache_key": {
+            "commit_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-gkern",
+            "repo_identity": "ldlt-gkern",
+            "repository": "ldlt-gkern",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851"
+          },
+          "measured_at": "2026-12-16T22:14:14Z",
+          "measured_at_ts": 1797459254,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-gkern",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-gkern",
+      "published_at": "2026-12-15T10:23:49Z",
+      "repository": "jpeckenpaugh/ldlt-gkern",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-15T10:23:49Z",
+        "published_at_ts": 1797330229,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+        "tag": null
+      },
+      "selected_sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+      "sha": "820887fd4b69f12dd250e86ca71570a7d5bd3851",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-gkern",
+        "kind": "repository",
+        "local_path": "../ldlt-gkern",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-gkern",
+        "url": "https://github.com/jpeckenpaugh/ldlt-gkern"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-gkern",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-gkern"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 4,
+      "digest": "ac4e1051098e221d283a138a079a49f4df411d79549b2655f952816b74178041",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-gpu",
+      "measurement": {
+        "artifact_digest": "a8e32f777afe845a96b0779e09352bc7f6ade947169bc472621adbd449e0f0e1",
+        "cache_key": {
+          "commit_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-gpu",
+          "repo_identity": "ldlt-gpu",
+          "repository": "ldlt-gpu",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86"
+        },
+        "measured_at": "2026-12-16T22:14:27Z",
+        "measured_at_ts": 1797459267,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "a8e32f777afe845a96b0779e09352bc7f6ade947169bc472621adbd449e0f0e1",
+          "cache_key": {
+            "commit_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-gpu",
+            "repo_identity": "ldlt-gpu",
+            "repository": "ldlt-gpu",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86"
+          },
+          "measured_at": "2026-12-16T22:14:27Z",
+          "measured_at_ts": 1797459267,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-gpu",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-gpu",
+      "published_at": "2026-12-12T04:34:53Z",
+      "repository": "jpeckenpaugh/ldlt-gpu",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-12T04:34:53Z",
+        "published_at_ts": 1797050093,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+        "tag": null
+      },
+      "selected_sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+      "sha": "5e7c99b4bc2254169ccad2a801a2757037831c86",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-gpu",
+        "kind": "repository",
+        "local_path": "../ldlt-gpu",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-gpu",
+        "url": "https://github.com/jpeckenpaugh/ldlt-gpu"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-gpu",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-gpu"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 9,
+      "digest": "0394250a1afb19a2a9705fc54f8b4614419a6bdd1d2e1b4a9ec3facd487f7bbe",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-kiln",
+      "measurement": {
+        "artifact_digest": "25e735e885ab913fcdc1174e6fad22a85afdc592b89f623200a6d4eba33cdd6f",
+        "cache_key": {
+          "commit_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-kiln",
+          "repo_identity": "ldlt-kiln",
+          "repository": "ldlt-kiln",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba"
+        },
+        "measured_at": "2026-12-16T22:14:29Z",
+        "measured_at_ts": 1797459269,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "25e735e885ab913fcdc1174e6fad22a85afdc592b89f623200a6d4eba33cdd6f",
+          "cache_key": {
+            "commit_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-kiln",
+            "repo_identity": "ldlt-kiln",
+            "repository": "ldlt-kiln",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba"
+          },
+          "measured_at": "2026-12-16T22:14:29Z",
+          "measured_at_ts": 1797459269,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-kiln",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-kiln",
+      "published_at": "2026-12-13T21:07:19Z",
+      "repository": "jpeckenpaugh/ldlt-kiln",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-13T21:07:19Z",
+        "published_at_ts": 1797196039,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+        "tag": null
+      },
+      "selected_sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+      "sha": "525f18399d87e4f23bd8ff8ea621015b6abf7cba",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-kiln",
+        "kind": "repository",
+        "local_path": "../ldlt-kiln",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-kiln",
+        "url": "https://github.com/jpeckenpaugh/ldlt-kiln"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-kiln",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-kiln"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 18,
+      "digest": "8191a47865f1aa5b02c2356853c939d8b1fee5df08383c739242ffbeabfb686d",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-limpia-rs",
+      "measurement": {
+        "artifact_digest": "85dcb7cf6e17631777ac321c4cece4a2bd4d2d3bf1c1bd4c2c1e5c82b44c3e52",
+        "cache_key": {
+          "commit_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-limpia-rs",
+          "repo_identity": "ldlt-limpia-rs",
+          "repository": "ldlt-limpia-rs",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135"
+        },
+        "measured_at": "2026-12-16T22:14:30Z",
+        "measured_at_ts": 1797459270,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "85dcb7cf6e17631777ac321c4cece4a2bd4d2d3bf1c1bd4c2c1e5c82b44c3e52",
+          "cache_key": {
+            "commit_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-limpia-rs",
+            "repo_identity": "ldlt-limpia-rs",
+            "repository": "ldlt-limpia-rs",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135"
+          },
+          "measured_at": "2026-12-16T22:14:30Z",
+          "measured_at_ts": 1797459270,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-limpia-rs",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-limpia-rs",
+      "published_at": "2026-12-15T05:07:57Z",
+      "repository": "jpeckenpaugh/ldlt-limpia-rs",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-15T05:07:57Z",
+        "published_at_ts": 1797311277,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+        "tag": null
+      },
+      "selected_sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+      "sha": "2303e8bcc01a6c612bf31d311d5b0ab268a56135",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-limpia-rs",
+        "kind": "repository",
+        "local_path": "../ldlt-limpia-rs",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-limpia-rs",
+        "url": "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-limpia-rs",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 7,
+      "digest": "5c856c482cbf46f9f5d35d506d22384862ada6ff16411306796b7e540eac062d",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-npu",
+      "measurement": {
+        "artifact_digest": "5305465d4cebccf8ab1e888ca64b80a3a379fc3203cfd72d0502c10ea698709a",
+        "cache_key": {
+          "commit_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-npu",
+          "repo_identity": "ldlt-npu",
+          "repository": "ldlt-npu",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c"
+        },
+        "measured_at": "2026-12-16T22:14:32Z",
+        "measured_at_ts": 1797459272,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "5305465d4cebccf8ab1e888ca64b80a3a379fc3203cfd72d0502c10ea698709a",
+          "cache_key": {
+            "commit_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-npu",
+            "repo_identity": "ldlt-npu",
+            "repository": "ldlt-npu",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c"
+          },
+          "measured_at": "2026-12-16T22:14:32Z",
+          "measured_at_ts": 1797459272,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-npu",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-npu",
+      "published_at": "2026-12-15T11:01:06Z",
+      "repository": "jpeckenpaugh/ldlt-npu",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-15T11:01:06Z",
+        "published_at_ts": 1797332466,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+        "tag": null
+      },
+      "selected_sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+      "sha": "0f0e84908eb5d6843b99a60191d9d99a2fd7b68c",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-npu",
+        "kind": "repository",
+        "local_path": "../ldlt-npu",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-npu",
+        "url": "https://github.com/jpeckenpaugh/ldlt-npu"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-npu",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-npu"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 38,
+      "digest": "5e9b82ac56d6fe014e985e9371d1baefff76fcd86ca8e07d2920d2219aab5372",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-numrust",
+      "measurement": {
+        "artifact_digest": "f0222b81839acaf77f3f5e076b6578fc2058307267f7d931caca620c3ff5042d",
+        "cache_key": {
+          "commit_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-numrust",
+          "repo_identity": "ldlt-numrust",
+          "repository": "ldlt-numrust",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2"
+        },
+        "measured_at": "2026-12-16T22:14:32Z",
+        "measured_at_ts": 1797459272,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "f0222b81839acaf77f3f5e076b6578fc2058307267f7d931caca620c3ff5042d",
+          "cache_key": {
+            "commit_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-numrust",
+            "repo_identity": "ldlt-numrust",
+            "repository": "ldlt-numrust",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2"
+          },
+          "measured_at": "2026-12-16T22:14:32Z",
+          "measured_at_ts": 1797459272,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-numrust",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-numrust",
+      "published_at": "2026-12-15T03:03:47Z",
+      "repository": "jpeckenpaugh/ldlt-numrust",
+      "selected_revision": {
+        "publication_source": "annotated_tag",
+        "published_at": "2026-12-15T03:03:47Z",
+        "published_at_ts": 1797303827,
+        "reason": "highest stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z",
+        "ref": "v0.2.0",
+        "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+        "tag": "v0.2.0"
+      },
+      "selected_sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+      "sha": "133f371c30fcd17aeb6d24332f56038f8d68b3a2",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-numrust",
+        "kind": "repository",
+        "local_path": "../ldlt-numrust",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-numrust",
+        "url": "https://github.com/jpeckenpaugh/ldlt-numrust"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-numrust",
+      "status": "available",
+      "tag": "v0.2.0",
+      "url": "https://github.com/jpeckenpaugh/ldlt-numrust"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 15,
+      "digest": "787eebea4516fc53208d9da8adcef2b61d8257be32fd7a7edabb5c90b0170cb9",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-pacn",
+      "measurement": {
+        "artifact_digest": "a8b0ed3ca10908ecaeccf7ad64e35567746dc8c73a4654587f1b8d42a2654a1f",
+        "cache_key": {
+          "commit_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-pacn",
+          "repo_identity": "ldlt-pacn",
+          "repository": "ldlt-pacn",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5"
+        },
+        "measured_at": "2026-12-16T22:14:41Z",
+        "measured_at_ts": 1797459281,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "a8b0ed3ca10908ecaeccf7ad64e35567746dc8c73a4654587f1b8d42a2654a1f",
+          "cache_key": {
+            "commit_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-pacn",
+            "repo_identity": "ldlt-pacn",
+            "repository": "ldlt-pacn",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5"
+          },
+          "measured_at": "2026-12-16T22:14:41Z",
+          "measured_at_ts": 1797459281,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-pacn",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-pacn",
+      "published_at": "2026-12-14T20:30:38Z",
+      "repository": "jpeckenpaugh/ldlt-pacn",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-14T20:30:38Z",
+        "published_at_ts": 1797280238,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+        "tag": null
+      },
+      "selected_sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+      "sha": "b9a150fb2431720548fa93d314d2cb2dda6aafd5",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-pacn",
+        "kind": "repository",
+        "local_path": "../ldlt-pacn",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-pacn",
+        "url": "https://github.com/jpeckenpaugh/ldlt-pacn"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-pacn",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-pacn"
+    },
+    {
+      "availability": {
+        "available": true,
+        "reason": null,
+        "status": "available"
+      },
+      "available": true,
+      "commit_count": 4,
+      "digest": "87e23ebbc7da5bb3bcd8b69af739b3f5c3716ed1a8efa2a2959e03b580f35cd8",
+      "empty": false,
+      "host": "github.com",
+      "local_path": "../ldlt-sql",
+      "measurement": {
+        "artifact_digest": "e0f8a448a4b1f70bb9900b83e20a896e88ad4c617a8f7562f5eb6553e877104f",
+        "cache_key": {
+          "commit_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+          "extractor_version": "0.4.0",
+          "graph_format": "gfy-graph-v1",
+          "repo": "ldlt-sql",
+          "repo_identity": "ldlt-sql",
+          "repository": "ldlt-sql",
+          "rules_hash": "lodolite-v0.2",
+          "sha": "24639c317fbc190645eaeb7e98aff8baf4704745"
+        },
+        "measured_at": "2026-12-16T22:14:41Z",
+        "measured_at_ts": 1797459281,
+        "origin": null,
+        "publisher": null,
+        "reason": null,
+        "schema": "grail-measurement-v1",
+        "source": "local_build",
+        "verified": false
+      },
+      "measurements": [
+        {
+          "artifact_digest": "e0f8a448a4b1f70bb9900b83e20a896e88ad4c617a8f7562f5eb6553e877104f",
+          "cache_key": {
+            "commit_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+            "extractor_version": "0.4.0",
+            "graph_format": "gfy-graph-v1",
+            "repo": "ldlt-sql",
+            "repo_identity": "ldlt-sql",
+            "repository": "ldlt-sql",
+            "rules_hash": "lodolite-v0.2",
+            "sha": "24639c317fbc190645eaeb7e98aff8baf4704745"
+          },
+          "measured_at": "2026-12-16T22:14:41Z",
+          "measured_at_ts": 1797459281,
+          "origin": null,
+          "publisher": null,
+          "reason": null,
+          "schema": "grail-measurement-v1",
+          "source": "local_build",
+          "verified": false
+        }
+      ],
+      "name": "ldlt-sql",
+      "owner": "jpeckenpaugh",
+      "packages": [],
+      "path": "../ldlt-sql",
+      "published_at": "2026-12-15T09:21:59Z",
+      "repository": "jpeckenpaugh/ldlt-sql",
+      "selected_revision": {
+        "publication_source": "commit_time",
+        "published_at": "2026-12-15T09:21:59Z",
+        "published_at_ts": 1797326519,
+        "reason": "no stable release tag in line 0.2 available by horizon 2026-12-16T22:02:56Z; fell back to latest commit at or before horizon",
+        "ref": "HEAD",
+        "sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+        "tag": null
+      },
+      "selected_sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+      "sha": "24639c317fbc190645eaeb7e98aff8baf4704745",
+      "shallow": false,
+      "source": {
+        "host": "github.com",
+        "identity": "github.com/jpeckenpaugh/ldlt-sql",
+        "kind": "repository",
+        "local_path": "../ldlt-sql",
+        "owner": "jpeckenpaugh",
+        "repository": "jpeckenpaugh/ldlt-sql",
+        "url": "https://github.com/jpeckenpaugh/ldlt-sql"
+      },
+      "source_identity": "github.com/jpeckenpaugh/ldlt-sql",
+      "status": "available",
+      "tag": null,
+      "url": "https://github.com/jpeckenpaugh/ldlt-sql"
+    }
+  ],
+  "revision_policy": "highest-stable-release",
+  "schema": "grail-lock-v1",
+  "tool_versions": {
+    "gfy": "0.4.0",
+    "gfy_version": "0.4.0",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "git_version": "git version 2.54.0 (Apple Git-157)",
+    "grail": "0.2.0",
+    "grail_version": "0.2.0"
+  }
+}
